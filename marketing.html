@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BmLev Services — Marketing Digital que transforma cliques em clientes e investe cada real com precisão cirúrgica.">
+    <title>Marketing Digital — BmLev Services</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --black: #0a0a0a;
+            --white: #ffffff;
+            --gray-100: #f7f7f7;
+            --gray-200: #e8e8e8;
+            --gray-400: #a0a0a0;
+            --gray-600: #555555;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--black); overflow-x: hidden; }
+        h1,h2,h3,h4 { font-family: 'Cormorant Garamond', serif; }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--white); }
+        ::-webkit-scrollbar-thumb { background: var(--black); }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 1.5rem 0;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid transparent;
+            transition: all 0.4s ease;
+        }
+        .navbar.scrolled { padding: 1rem 0; border-bottom: 1px solid var(--gray-200); }
+        .nav-inner {
+            max-width: 1300px; margin: 0 auto; padding: 0 2rem;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 700; color: var(--black); text-decoration: none; letter-spacing: -0.5px; }
+        .nav-logo span { font-weight: 300; }
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--gray-600); font-size: 0.875rem; font-weight: 500; transition: color 0.3s; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: var(--black); transition: width 0.3s ease; }
+        .nav-links a:hover { color: var(--black); }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-back { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--gray-400); text-decoration: none; transition: color 0.3s; }
+        .nav-back:hover { color: var(--black); }
+        .nav-back::after { display: none !important; }
+        .nav-cta { background: var(--black); color: var(--white) !important; padding: 0.6rem 1.4rem; font-size: 0.85rem !important; font-weight: 500 !important; text-decoration: none; border: 1px solid var(--black); transition: all 0.3s ease; }
+        .nav-cta:hover { background: var(--white) !important; color: var(--black) !important; }
+        .nav-cta::after { display: none !important; }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+        .hamburger span { display: block; width: 22px; height: 1.5px; background: var(--black); transition: all 0.3s ease; }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            background: var(--black);
+            display: flex; align-items: center;
+            position: relative; overflow: hidden;
+        }
+        .hero-grid-bg {
+            position: absolute; inset: 0;
+            background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+        .hero-orb { position: absolute; border-radius: 50%; filter: blur(120px); pointer-events: none; }
+        .hero-orb-1 { width: 600px; height: 600px; background: rgba(255,255,255,0.04); top: -150px; right: -150px; animation: orbFloat 12s ease-in-out infinite; }
+        .hero-orb-2 { width: 350px; height: 350px; background: rgba(255,255,255,0.03); bottom: -80px; left: 5%; animation: orbFloat 16s ease-in-out infinite reverse; }
+        @keyframes orbFloat { 0%,100%{transform:translate(0,0);} 50%{transform:translate(30px,-40px);} }
+
+        .hero-breadcrumb {
+            font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase;
+            color: rgba(255,255,255,0.25); margin-bottom: 1.5rem;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .hero-breadcrumb a { color: rgba(255,255,255,0.25); text-decoration: none; transition: color 0.3s; }
+        .hero-breadcrumb a:hover { color: rgba(255,255,255,0.6); }
+
+        .hero-inner {
+            max-width: 1300px; margin: 0 auto;
+            padding: 8rem 2rem 6rem;
+            position: relative; z-index: 2;
+            display: grid; grid-template-columns: 1.1fr 0.9fr;
+            gap: 5rem; align-items: center;
+        }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+            padding: 0.4rem 1rem; font-size: 0.72rem; letter-spacing: 2px;
+            text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 1.5rem;
+        }
+        .hero-badge-dot { width: 6px; height: 6px; background: #fff; border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
+        @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+        .hero-title { font-size: clamp(3rem, 4.5vw, 5.5rem); font-weight: 300; color: var(--white); line-height: 1.05; letter-spacing: -2px; margin-bottom: 1.5rem; }
+        .hero-title strong { font-weight: 700; display: block; }
+        .hero-title em { font-style: italic; font-weight: 300; color: rgba(255,255,255,0.45); }
+        .hero-desc { font-size: 1.05rem; color: rgba(255,255,255,0.5); line-height: 1.85; max-width: 480px; margin-bottom: 2.5rem; font-weight: 300; }
+        .hero-desc strong { color: rgba(255,255,255,0.85); font-weight: 500; }
+        .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn-primary { background: var(--white); color: var(--black); padding: 0.9rem 2rem; font-size: 0.875rem; font-weight: 600; text-decoration: none; letter-spacing: 0.3px; display: inline-flex; align-items: center; gap: 10px; transition: all 0.3s ease; border: 1px solid var(--white); }
+        .btn-primary:hover { background: transparent; color: var(--white); }
+        .btn-secondary { background: transparent; color: rgba(255,255,255,0.65); padding: 0.9rem 2rem; font-size: 0.875rem; font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(255,255,255,0.2); transition: all 0.3s ease; }
+        .btn-secondary:hover { border-color: rgba(255,255,255,0.6); color: var(--white); }
+
+        /* Hero metrics */
+        .hero-metrics {
+            display: flex; flex-direction: column; gap: 1rem;
+        }
+        .metric-card {
+            background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+            padding: 1.5rem 2rem;
+            display: flex; align-items: center; gap: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        .metric-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.15); transform: translateX(6px); }
+        .metric-icon { width: 46px; height: 46px; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; color: rgba(255,255,255,0.7); flex-shrink: 0; }
+        .metric-info {}
+        .metric-num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700; color: var(--white); line-height: 1; letter-spacing: -1px; }
+        .metric-label { font-size: 0.78rem; color: rgba(255,255,255,0.35); margin-top: 2px; font-weight: 300; letter-spacing: 0.5px; }
+
+        /* Scroll indicator */
+        .hero-scroll { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; color: rgba(255,255,255,0.25); font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; z-index: 3; }
+        .hero-scroll-line { width: 1px; height: 40px; background: rgba(255,255,255,0.12); animation: scrollLine 2s ease-in-out infinite; }
+        @keyframes scrollLine { 0%{transform:scaleY(0);transform-origin:top;} 50%{transform:scaleY(1);transform-origin:top;} 51%{transform:scaleY(1);transform-origin:bottom;} 100%{transform:scaleY(0);transform-origin:bottom;} }
+
+        /* ===== MARQUEE ===== */
+        .marquee-section { background: var(--black); border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06); padding: 1.2rem 0; overflow: hidden; }
+        .marquee-track { display: flex; white-space: nowrap; animation: marquee 22s linear infinite; }
+        .marquee-item { display: inline-flex; align-items: center; gap: 1.5rem; padding: 0 2rem; font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.22); font-weight: 500; }
+        .marquee-dot { width: 4px; height: 4px; background: rgba(255,255,255,0.18); border-radius: 50%; }
+        @keyframes marquee { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+        /* ===== PROBLEM / PAIN ===== */
+        .pain-section { padding: 7rem 0; background: var(--gray-100); }
+        .pain-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+        .pain-header { text-align: center; margin-bottom: 4rem; }
+        .section-label { font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gray-400); font-weight: 600; margin-bottom: 0.8rem; }
+        .section-title { font-size: clamp(2.2rem, 3.5vw, 3.8rem); font-weight: 300; letter-spacing: -1.5px; line-height: 1.1; color: var(--black); }
+        .section-title strong { font-weight: 700; }
+        .pain-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .pain-card { background: var(--white); border: 1px solid var(--gray-200); padding: 2.5rem; }
+        .pain-icon { font-size: 1.8rem; margin-bottom: 1.2rem; color: var(--gray-400); }
+        .pain-title { font-size: 1.1rem; font-weight: 600; color: var(--black); margin-bottom: 0.7rem; }
+        .pain-text { font-size: 0.875rem; color: var(--gray-600); line-height: 1.75; font-weight: 300; }
+
+        /* ===== SOLUTION / WHAT WE DO ===== */
+        .solution-section { padding: 8rem 0; background: var(--white); }
+        .solution-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+        .solution-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: end; margin-bottom: 5rem; }
+        .solution-desc { color: var(--gray-600); font-size: 1rem; line-height: 1.85; font-weight: 300; }
+        .solution-desc strong { color: var(--black); font-weight: 600; }
+        .solution-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border: 1px solid var(--gray-200); }
+        .sol-card { padding: 3rem; border-right: 1px solid var(--gray-200); border-bottom: 1px solid var(--gray-200); transition: all 0.4s ease; position: relative; overflow: hidden; }
+        .sol-card::before { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 0; background: var(--black); transition: height 0.4s ease; z-index: 0; }
+        .sol-card:hover::before { height: 100%; }
+        .sol-card * { position: relative; z-index: 1; }
+        .sol-card:hover .sol-num, .sol-card:hover .sol-icon, .sol-card:hover .sol-title, .sol-card:hover .sol-text, .sol-card:hover .sol-list li { color: rgba(255,255,255,0.85) !important; }
+        .sol-card:hover .sol-icon { background: rgba(255,255,255,0.1); }
+        .sol-card:nth-child(2n) { border-right: none; }
+        .sol-num { font-family: 'Cormorant Garamond', serif; font-size: 0.8rem; color: var(--gray-400); letter-spacing: 2px; margin-bottom: 1.5rem; transition: color 0.4s; }
+        .sol-icon { width: 52px; height: 52px; background: var(--gray-100); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: var(--black); margin-bottom: 1.5rem; transition: all 0.4s; }
+        .sol-title { font-size: 1.4rem; font-weight: 600; color: var(--black); margin-bottom: 0.8rem; transition: color 0.4s; }
+        .sol-text { font-size: 0.875rem; color: var(--gray-600); line-height: 1.75; font-weight: 300; margin-bottom: 1.2rem; transition: color 0.4s; }
+        .sol-list { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+        .sol-list li { font-size: 0.8rem; color: var(--gray-400); transition: color 0.4s; display: flex; align-items: center; gap: 8px; }
+        .sol-list li::before { content: '—'; font-size: 0.7rem; color: var(--gray-400); flex-shrink: 0; }
+
+        /* ===== RESULTS SECTION ===== */
+        .results-section { padding: 7rem 0; background: var(--black); position: relative; overflow: hidden; }
+        .results-bg-text { position: absolute; font-family: 'Cormorant Garamond', serif; font-size: 18vw; font-weight: 700; color: rgba(255,255,255,0.02); top: 50%; left: 50%; transform: translate(-50%,-50%); white-space: nowrap; pointer-events: none; }
+        .results-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 2; }
+        .results-header { text-align: center; margin-bottom: 5rem; }
+        .results-header .section-label { color: rgba(255,255,255,0.3); }
+        .results-header .section-title { color: var(--white); }
+        .results-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+        .result-item { text-align: center; padding: 3rem 1.5rem; border-right: 1px solid rgba(255,255,255,0.06); }
+        .result-item:last-child { border-right: none; }
+        .result-num { font-family: 'Cormorant Garamond', serif; font-size: 4.5rem; font-weight: 700; color: var(--white); letter-spacing: -3px; line-height: 1; margin-bottom: 0.5rem; }
+        .result-label { font-size: 0.8rem; color: rgba(255,255,255,0.3); letter-spacing: 1.5px; text-transform: uppercase; }
+
+        /* Case highlight */
+        .case-highlight { margin-top: 4rem; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); padding: 3rem 4rem; display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center; }
+        .case-quote { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-style: italic; font-weight: 300; color: rgba(255,255,255,0.7); line-height: 1.6; }
+        .case-quote strong { font-style: normal; font-weight: 600; color: var(--white); }
+        .case-author { text-align: right; white-space: nowrap; }
+        .case-author-name { font-size: 0.9rem; font-weight: 600; color: var(--white); }
+        .case-author-role { font-size: 0.78rem; color: rgba(255,255,255,0.3); margin-top: 3px; }
+
+        /* ===== PROCESS ===== */
+        .process-section { padding: 8rem 0; background: var(--white); }
+        .process-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+        .process-header { margin-bottom: 5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: end; }
+        .process-steps { display: flex; flex-direction: column; gap: 0; }
+        .process-step { display: grid; grid-template-columns: 80px 1fr; gap: 0; border-bottom: 1px solid var(--gray-200); transition: all 0.3s ease; }
+        .process-step:last-child { border-bottom: none; }
+        .process-step:hover { background: var(--gray-100); }
+        .step-num { padding: 2.5rem 2rem; font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 700; color: var(--gray-200); border-right: 1px solid var(--gray-200); display: flex; align-items: center; justify-content: center; }
+        .step-content { padding: 2.5rem 3rem; }
+        .step-title { font-size: 1.2rem; font-weight: 600; color: var(--black); margin-bottom: 0.5rem; }
+        .step-text { font-size: 0.875rem; color: var(--gray-600); line-height: 1.75; font-weight: 300; }
+
+        /* ===== PRICING ===== */
+        .pricing-section { padding: 8rem 0; background: var(--gray-100); }
+        .pricing-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+        .pricing-header { text-align: center; margin-bottom: 1.5rem; }
+        .pricing-subtitle { text-align: center; font-size: 0.95rem; color: var(--gray-600); max-width: 500px; margin: 0 auto 4rem; line-height: 1.7; font-weight: 300; }
+        .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .pricing-card { background: var(--white); border: 1px solid var(--gray-200); padding: 3rem 2.5rem; position: relative; transition: all 0.4s ease; }
+        .pricing-card:hover { transform: translateY(-6px); box-shadow: 0 25px 60px rgba(0,0,0,0.08); }
+        .pricing-card.featured { background: var(--black); border-color: var(--black); transform: translateY(-12px); box-shadow: 0 30px 70px rgba(0,0,0,0.2); }
+        .featured-badge { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--black); color: var(--white); font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; padding: 0.35rem 1rem; white-space: nowrap; border: 1px solid rgba(255,255,255,0.1); }
+        .pricing-card.featured .featured-badge { background: var(--white); color: var(--black); }
+        .plan-name { font-size: 0.75rem; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gray-400); margin-bottom: 1rem; font-weight: 600; }
+        .pricing-card.featured .plan-name { color: rgba(255,255,255,0.4); }
+        .plan-price { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 700; color: var(--black); letter-spacing: -2px; line-height: 1; margin-bottom: 0.4rem; }
+        .pricing-card.featured .plan-price { color: var(--white); }
+        .plan-period { font-size: 0.78rem; color: var(--gray-400); margin-bottom: 0.5rem; }
+        .pricing-card.featured .plan-period { color: rgba(255,255,255,0.3); }
+        .plan-desc { font-size: 0.875rem; color: var(--gray-600); line-height: 1.6; font-weight: 300; margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--gray-200); }
+        .pricing-card.featured .plan-desc { color: rgba(255,255,255,0.45); border-color: rgba(255,255,255,0.1); }
+        .plan-features { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 2.5rem; }
+        .plan-features li { font-size: 0.875rem; color: var(--gray-600); display: flex; align-items: flex-start; gap: 10px; line-height: 1.5; font-weight: 300; }
+        .pricing-card.featured .plan-features li { color: rgba(255,255,255,0.55); }
+        .plan-features li i { color: var(--black); font-size: 0.75rem; margin-top: 3px; flex-shrink: 0; }
+        .pricing-card.featured .plan-features li i { color: rgba(255,255,255,0.6); }
+        .plan-features li.unavailable { opacity: 0.35; }
+        .plan-features li.unavailable i { color: var(--gray-400); }
+        .btn-plan { display: block; width: 100%; padding: 1rem; background: var(--gray-100); color: var(--black); border: 1px solid var(--gray-200); font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; text-align: center; text-decoration: none; letter-spacing: 0.3px; }
+        .btn-plan:hover { background: var(--black); color: var(--white); border-color: var(--black); }
+        .btn-plan-featured { display: block; width: 100%; padding: 1rem; background: var(--white); color: var(--black); border: none; font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 700; cursor: pointer; transition: all 0.3s ease; text-align: center; text-decoration: none; letter-spacing: 0.3px; }
+        .btn-plan-featured:hover { background: rgba(255,255,255,0.85); }
+
+        .pricing-note { text-align: center; margin-top: 2.5rem; font-size: 0.82rem; color: var(--gray-400); font-weight: 300; }
+        .pricing-note strong { color: var(--gray-600); }
+
+        /* ===== FAQ ===== */
+        .faq-section { padding: 8rem 0; background: var(--white); }
+        .faq-inner { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+        .faq-header { text-align: center; margin-bottom: 4rem; }
+        .faq-item { border-bottom: 1px solid var(--gray-200); }
+        .faq-question { width: 100%; background: none; border: none; padding: 1.8rem 0; display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 500; color: var(--black); text-align: left; transition: color 0.3s; gap: 1rem; }
+        .faq-question:hover { color: var(--gray-600); }
+        .faq-icon { width: 32px; height: 32px; background: var(--gray-100); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; color: var(--black); flex-shrink: 0; transition: all 0.3s ease; }
+        .faq-item.open .faq-icon { background: var(--black); color: var(--white); transform: rotate(45deg); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s ease; }
+        .faq-answer-inner { padding: 0 0 1.5rem; font-size: 0.9rem; color: var(--gray-600); line-height: 1.85; font-weight: 300; max-width: 700px; }
+
+        /* ===== URGENCY BANNER ===== */
+        .urgency-section { padding: 5rem 0; background: var(--black); }
+        .urgency-inner { max-width: 900px; margin: 0 auto; padding: 0 2rem; text-align: center; }
+        .urgency-label { font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .urgency-dot { width: 6px; height: 6px; background: #e8593a; border-radius: 50%; animation: urgencyPulse 1.5s ease-in-out infinite; }
+        @keyframes urgencyPulse { 0%,100%{transform:scale(1);opacity:1;} 50%{transform:scale(1.4);opacity:0.6;} }
+        .urgency-title { font-size: clamp(2rem, 3.5vw, 3.2rem); font-weight: 300; color: var(--white); letter-spacing: -1px; margin-bottom: 1.2rem; line-height: 1.2; }
+        .urgency-title strong { font-weight: 700; }
+        .urgency-text { font-size: 1rem; color: rgba(255,255,255,0.45); line-height: 1.8; font-weight: 300; margin-bottom: 2.5rem; }
+        .urgency-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .urgency-guarantee { margin-top: 1.5rem; font-size: 0.78rem; color: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; gap: 6px; }
+
+        /* ===== FOOTER ===== */
+        footer { background: var(--black); padding: 4rem 0 2rem; border-top: 1px solid rgba(255,255,255,0.05); }
+        .footer-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+        .footer-bottom { display: flex; align-items: center; justify-content: space-between; }
+        .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.2); }
+        .footer-links-row { display: flex; gap: 2rem; }
+        .footer-links-row a { font-size: 0.78rem; color: rgba(255,255,255,0.2); text-decoration: none; transition: color 0.3s; }
+        .footer-links-row a:hover { color: rgba(255,255,255,0.5); }
+
+        /* ===== WHATSAPP FLOAT ===== */
+        .whatsapp-float { position: fixed; bottom: 2rem; right: 2rem; width: 52px; height: 52px; background: var(--black); border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 1.3rem; text-decoration: none; z-index: 999; transition: all 0.3s ease; box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+        .whatsapp-float:hover { transform: scale(1.1); background: #25D366; }
+
+        /* ===== RESPONSIVE ===== */
+        @media(max-width:1024px){
+            .hero-inner{grid-template-columns:1fr;gap:3rem;}
+            .hero-metrics{flex-direction:row;flex-wrap:wrap;}
+            .metric-card{flex:1;min-width:200px;}
+            .solution-intro{grid-template-columns:1fr;gap:1.5rem;}
+            .results-grid{grid-template-columns:1fr 1fr;}
+            .result-item:nth-child(2){border-right:none;}
+            .result-item{border-bottom:1px solid rgba(255,255,255,0.06);}
+            .process-header{grid-template-columns:1fr;gap:1.5rem;}
+            .pricing-grid{grid-template-columns:1fr;max-width:450px;margin:0 auto;}
+            .pricing-card.featured{transform:none;}
+            .case-highlight{grid-template-columns:1fr;gap:1.5rem;}
+            .case-author{text-align:left;}
+            .pain-grid{grid-template-columns:1fr 1fr;}
+        }
+        @media(max-width:768px){
+            .nav-links{display:none;}
+            .hamburger{display:flex;}
+            .nav-links.open{display:flex;flex-direction:column;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--white);align-items:center;justify-content:center;gap:2rem;z-index:999;}
+            .nav-links.open a{font-size:1.5rem;}
+            .hero-title{font-size:2.8rem;}
+            .pain-grid{grid-template-columns:1fr;}
+            .solution-grid{grid-template-columns:1fr;}
+            .sol-card:nth-child(2n){border-right:1px solid var(--gray-200);}
+            .results-grid{grid-template-columns:1fr 1fr;}
+            .footer-bottom{flex-direction:column;gap:1rem;text-align:center;}
+        }
+    
+        /* ===== TOPNAV UNIVERSAL ===== */
+        .navbar { padding: 1.15rem 0; }
+        .nav-inner { max-width: 1320px; }
+        .nav-logo span { font-weight: 300; }
+        .nav-links { align-items: center; gap: 1.4rem; }
+        .nav-menu-item { position: relative; display: flex; align-items: center; }
+        .nav-dropdown-trigger {
+            display: inline-flex; align-items: center; gap: 0.45rem;
+            border: 0; background: transparent; color: var(--gray-600);
+            font: inherit; font-size: 0.875rem; font-weight: 500;
+            letter-spacing: 0.3px; cursor: pointer; padding: 0;
+            transition: color 0.3s ease;
+        }
+        .nav-dropdown-trigger:hover { color: var(--black); }
+        .nav-dropdown-trigger .dropdown-toggle { color: var(--gray-400); }
+        .nav-menu-item.active .nav-dropdown-trigger,
+        .nav-menu-item.active .dropdown-toggle { color: var(--black); }
+        .dropdown-menu {
+            position: absolute; top: calc(100% + 0.95rem); left: 0;
+            min-width: 260px; padding: 0.55rem; background: var(--white);
+            border: 1px solid var(--gray-200); border-radius: 8px;
+            box-shadow: 0 16px 42px rgba(0,0,0,0.09);
+            opacity: 0; visibility: hidden; transform: translateY(-8px);
+            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+            z-index: 1001;
+        }
+        .services-dropdown { min-width: 540px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.25rem; }
+        .areas-dropdown { min-width: 230px; }
+        .nav-menu-item.active .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-item {
+            display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 0.95rem;
+            color: var(--gray-600); text-decoration: none; border-radius: 6px;
+            font-size: 0.86rem; font-weight: 500; transition: background 0.25s ease, color 0.25s ease;
+        }
+        .dropdown-item::after { display: none !important; }
+        .dropdown-item i { width: 1rem; text-align: center; color: var(--gray-400); font-size: 0.9rem; }
+        .dropdown-item:hover { background: var(--gray-100); color: var(--black); }
+        .dropdown-item:hover i { color: var(--black); }
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .nav-links.open {
+                display: flex; flex-direction: column; position: fixed; inset: 0;
+                background: var(--white); align-items: stretch; justify-content: center;
+                gap: 0.75rem; z-index: 999; padding: 5rem 2rem;
+            }
+            .nav-links.open > li { width: min(100%, 360px); margin: 0 auto; }
+            .nav-links.open a,
+            .nav-links.open .nav-dropdown-trigger { font-size: 1.15rem; color: var(--black); width: 100%; justify-content: space-between; }
+            .nav-links.open .dropdown-menu { position: static; display: none; min-width: 0; width: 100%; box-shadow: none; border: 0; border-radius: 0; padding: 0.35rem 0 0 0; margin: 0; opacity: 1; visibility: visible; transform: none; }
+            .nav-links.open .nav-menu-item.active .dropdown-menu { display: grid; }
+            .nav-links.open .services-dropdown { grid-template-columns: 1fr; }
+            .nav-links.open .dropdown-item { font-size: 0.95rem; padding: 0.7rem 0.8rem; }
+            .nav-cta { display: inline-flex; justify-content: center; width: 100%; }
+        }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+    <div class="nav-inner">
+        <a href="index.html" class="nav-logo"><img src="assets/images/logo-principal.png" alt="BmLev"></a>
+        <ul class="nav-links" id="navLinks">
+            <li class="nav-menu-item" id="servicesMenu">
+                <a href="#services">
+                    Serviços
+                    <span class="dropdown-toggle"><i class="fas fa-chevron-down"></i></span>
+                </a>
+                <div class="dropdown-menu">
+                    <a href="marketing.html" class="dropdown-item">
+                        <i class="fas fa-bullseye"></i>
+                        <span>Marketing Digital</span>
+                    </a>
+                    <a href="consultoria.html" class="dropdown-item">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Consultoria Empresarial</span>
+                    </a>
+                    <a href="branding.html" class="dropdown-item">
+                        <i class="fas fa-palette"></i>
+                        <span>Branding & Identidade</span>
+                    </a>
+                    <a href="web.html" class="dropdown-item">
+                        <i class="fas fa-code"></i>
+                        <span>Desenvolvimento Web</span>
+                    </a>
+                    <a href="trafego.html" class="dropdown-item">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Gestão de Tráfego</span>
+                    </a>
+                    <a href="automacao.html" class="dropdown-item">
+                        <i class="fas fa-cogs"></i>
+                        <span>Automação & TI</span>
+                    </a>
+                </div>
+            </li>
+            <li><a href="#about">Sobre</a></li>
+            <li><a href="#team">Equipa</a></li>
+            <li><a href="#products">Produtos</a></li>
+            <li><a href="#process">Processo</a></li>
+            <li><a href="#testimonials">Clientes</a></li>
+            <li><a href="agendamento.html" class="nav-cta">Agendar Grátis</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-inner">
+        <div data-aos="fade-up" data-aos-duration="900">
+            <div class="hero-breadcrumb">
+                <a href="index.html">BmLev Services</a>
+                <span>/</span>
+                <span>Marketing Digital</span>
+            </div>
+            <div class="hero-badge">
+                <div class="hero-badge-dot"></div>
+                Serviço Especializado
+            </div>
+            <h1 class="hero-title">
+                Seu concorrente já está
+                <strong>dominando o digital.</strong>
+                <em>E você?</em>
+            </h1>
+            <p class="hero-desc">
+                Enquanto você lê isso, <strong>clientes em potencial estão escolhendo outra empresa.</strong> Marketing digital feito do jeito certo não é custo — é o investimento com maior retorno que sua empresa pode fazer hoje.
+            </p>
+            <div class="hero-actions">
+                <a href="#contato" class="btn-primary">Quero Mais Clientes <i class="fas fa-arrow-right"></i></a>
+                <a href="#planos" class="btn-secondary">Ver Planos <i class="fas fa-chevron-down"></i></a>
+            </div>
+        </div>
+        <div data-aos="fade-left" data-aos-delay="250" data-aos-duration="900">
+            <div class="hero-metrics">
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fas fa-chart-line"></i></div>
+                    <div class="metric-info">
+                        <div class="metric-num" data-count="320">0</div>
+                        <div class="metric-label">% de aumento médio em leads</div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fas fa-dollar-sign"></i></div>
+                    <div class="metric-info">
+                        <div class="metric-num" data-count="8">0</div>
+                        <div class="metric-label">Reais de retorno por R$1 investido</div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fas fa-clock"></i></div>
+                    <div class="metric-info">
+                        <div class="metric-num">30</div>
+                        <div class="metric-label">Dias para os primeiros resultados</div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fas fa-building"></i></div>
+                    <div class="metric-info">
+                        <div class="metric-num" data-count="150">0</div>
+                        <div class="metric-label">Empresas transformadas</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="hero-scroll">
+        <div class="hero-scroll-line"></div>
+        Scroll
+    </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+    <div class="marquee-track">
+        <span class="marquee-item">Google Ads <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Meta Ads <span class="marquee-dot"></span></span>
+        <span class="marquee-item">SEO Orgânico <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Email Marketing <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Funil de Vendas <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Inbound Marketing <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Marketing de Conteúdo <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Automação <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Analytics & BI <span class="marquee-dot"></span></span>
+        <span class="marquee-item">LinkedIn Ads <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Google Ads <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Meta Ads <span class="marquee-dot"></span></span>
+        <span class="marquee-item">SEO Orgânico <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Email Marketing <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Funil de Vendas <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Inbound Marketing <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Marketing de Conteúdo <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Automação <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Analytics & BI <span class="marquee-dot"></span></span>
+        <span class="marquee-item">LinkedIn Ads <span class="marquee-dot"></span></span>
+    </div>
+</div>
+
+<!-- DOR / PROBLEMA -->
+<section class="pain-section">
+    <div class="pain-inner">
+        <div class="pain-header" data-aos="fade-up">
+            <div class="section-label">A Realidade Que Dói</div>
+            <h2 class="section-title">Você reconhece<br><strong>algum desses cenários?</strong></h2>
+        </div>
+        <div class="pain-grid">
+            <div class="pain-card" data-aos="fade-up">
+                <div class="pain-icon"><i class="far fa-money-bill-alt"></i></div>
+                <div class="pain-title">Dinheiro indo pelo ralo</div>
+                <div class="pain-text">Você investe em anúncios, mas não sabe se está funcionando. Cada real gasto parece desaparecer sem retorno claro — e a conta bancária dá sinal disso.</div>
+            </div>
+            <div class="pain-card" data-aos="fade-up" data-aos-delay="80">
+                <div class="pain-icon"><i class="fas fa-ghost"></i></div>
+                <div class="pain-title">Invisível no digital</div>
+                <div class="pain-text">Seu concorrente aparece no topo do Google, tem 50 mil seguidores e vende todos os dias. Você mal é encontrado. Presença digital fraca = vendas fracas.</div>
+            </div>
+            <div class="pain-card" data-aos="fade-up" data-aos-delay="160">
+                <div class="pain-icon"><i class="fas fa-random"></i></div>
+                <div class="pain-title">Ações sem estratégia</div>
+                <div class="pain-text">Posta nas redes às vezes, faz anúncio quando lembra, não tem funil. Resultado: esforço máximo, retorno mínimo. Marketing sem estratégia é apenas despesa.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SOLUÇÃO -->
+<section class="solution-section" id="servicos">
+    <div class="solution-inner">
+        <div class="solution-intro">
+            <div data-aos="fade-right">
+                <div class="section-label">Nossa Solução</div>
+                <h2 class="section-title">Marketing que<br><strong>vende de verdade</strong></h2>
+            </div>
+            <div data-aos="fade-left">
+                <p class="solution-desc">
+                    Chega de achismo. Na BmLev, cada campanha é construída com base em <strong>dados reais, estratégia precisa e criatividade orientada a resultado.</strong> Você sabe exatamente quanto investiu e quanto retornou.
+                </p>
+            </div>
+        </div>
+        <div class="solution-grid">
+            <div class="sol-card" data-aos="fade-up">
+                <div class="sol-num">01</div>
+                <div class="sol-icon"><i class="fas fa-search-dollar"></i></div>
+                <div class="sol-title">Tráfego Pago (Google & Meta)</div>
+                <div class="sol-text">Campanhas de performance no Google Ads e Meta Ads gerenciadas por especialistas certificados. Segmentação cirúrgica para atingir quem realmente compra.</div>
+                <ul class="sol-list">
+                    <li>Criação e gestão de campanhas completas</li>
+                    <li>A/B testing contínuo de criativos</li>
+                    <li>Otimização diária de CPC e CPA</li>
+                    <li>Relatórios semanais detalhados</li>
+                </ul>
+            </div>
+            <div class="sol-card" data-aos="fade-up" data-aos-delay="80">
+                <div class="sol-num">02</div>
+                <div class="sol-icon"><i class="fas fa-search"></i></div>
+                <div class="sol-title">SEO & Posicionamento Orgânico</div>
+                <div class="sol-text">Apareça no topo do Google quando seu cliente está procurando o que você vende — sem pagar por clique. Tráfego qualificado 24h por dia, 7 dias por semana.</div>
+                <ul class="sol-list">
+                    <li>Auditoria técnica completa do site</li>
+                    <li>Produção de conteúdo estratégico</li>
+                    <li>Link building de autoridade</li>
+                    <li>Monitoramento de rankings mensais</li>
+                </ul>
+            </div>
+            <div class="sol-card" data-aos="fade-up" data-aos-delay="0">
+                <div class="sol-num">03</div>
+                <div class="sol-icon"><i class="fas fa-funnel-dollar"></i></div>
+                <div class="sol-title">Funil de Vendas & Automação</div>
+                <div class="sol-text">Construímos a jornada completa do seu cliente: do primeiro contato à compra repetida. Automações que trabalham por você enquanto você dorme.</div>
+                <ul class="sol-list">
+                    <li>Mapeamento da jornada do cliente</li>
+                    <li>Landing pages otimizadas para conversão</li>
+                    <li>Sequências de email e WhatsApp</li>
+                    <li>Integração com CRM</li>
+                </ul>
+            </div>
+            <div class="sol-card" data-aos="fade-up" data-aos-delay="80">
+                <div class="sol-num">04</div>
+                <div class="sol-icon"><i class="fas fa-pen-nib"></i></div>
+                <div class="sol-title">Marketing de Conteúdo</div>
+                <div class="sol-text">Conteúdo que educa, engaja e converte. Posicionamos sua marca como referência no mercado, gerando confiança antes mesmo da abordagem de vendas.</div>
+                <ul class="sol-list">
+                    <li>Estratégia editorial mensal</li>
+                    <li>Produção de posts, artigos e vídeos</li>
+                    <li>Gestão de redes sociais</li>
+                    <li>Análise de engajamento e alcance</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- RESULTADOS -->
+<section class="results-section">
+    <div class="results-bg-text">ROI</div>
+    <div class="results-inner">
+        <div class="results-header" data-aos="fade-up">
+            <div class="section-label">Números Que Falam</div>
+            <h2 class="section-title" style="color:white;">Resultados <strong>reais</strong> de clientes reais</h2>
+        </div>
+        <div class="results-grid">
+            <div class="result-item" data-aos="fade-up">
+                <div class="result-num" data-count="320">0<span>%</span></div>
+                <div class="result-label">Aumento Médio em Leads</div>
+            </div>
+            <div class="result-item" data-aos="fade-up" data-aos-delay="100">
+                <div class="result-num">400 AOA</div>
+                <div class="result-label">Retorno por 50 AOA Investidos</div>
+            </div>
+            <div class="result-item" data-aos="fade-up" data-aos-delay="200">
+                <div class="result-num" data-count="40">0<span>%</span></div>
+                <div class="result-label">Redução Média no Custo por Lead</div>
+            </div>
+            <div class="result-item" data-aos="fade-up" data-aos-delay="300">
+                <div class="result-num" data-count="98">0<span>%</span></div>
+                <div class="result-label">Taxa de Retenção de Clientes</div>
+            </div>
+        </div>
+        <div class="case-highlight" data-aos="fade-up">
+            <div class="case-quote">
+                "Em 90 dias com a BmLev, nosso custo por lead caiu 52% e as vendas online cresceram <strong>9.000.000 AOA</strong>. Hoje marketing digital é o nosso principal canal de vendas."
+            </div>
+            <div class="case-author">
+                <div class="case-author-name">Carlos Mendez</div>
+                <div class="case-author-role">CEO — Grupo Mendez Atacado</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROCESSO -->
+<section class="process-section" id="processo">
+    <div class="process-inner">
+        <div class="process-header">
+            <div data-aos="fade-right">
+                <div class="section-label">Como Funciona</div>
+                <h2 class="section-title">Do zero ao<br><strong>resultado em 30 dias</strong></h2>
+            </div>
+            <div data-aos="fade-left">
+                <p class="solution-desc">Nenhum contrato de 12 meses assinado às cegas. Você entra no nosso processo estruturado, vê o trabalho sendo feito e acompanha cada resultado em tempo real.</p>
+            </div>
+        </div>
+        <div class="process-steps">
+            <div class="process-step" data-aos="fade-up">
+                <div class="step-num">01</div>
+                <div class="step-content">
+                    <div class="step-title">Diagnóstico Gratuito (Semana 1)</div>
+                    <div class="step-text">Analisamos seu negócio, mercado, concorrentes e presença digital atual. Identificamos as maiores oportunidades e montamos um plano personalizado — sem custo algum para você.</div>
+                </div>
+            </div>
+            <div class="process-step" data-aos="fade-up" data-aos-delay="80">
+                <div class="step-num">02</div>
+                <div class="step-content">
+                    <div class="step-title">Estruturação das Campanhas (Semana 2)</div>
+                    <div class="step-text">Criamos as bases: pixel configurado, públicos segmentados, criativos desenvolvidos, tracking de conversão instalado. Tudo pronto para performar desde o primeiro dia.</div>
+                </div>
+            </div>
+            <div class="process-step" data-aos="fade-up" data-aos-delay="160">
+                <div class="step-num">03</div>
+                <div class="step-content">
+                    <div class="step-title">Lançamento & Otimização (Semana 3–4)</div>
+                    <div class="step-text">Campanhas no ar, monitoramento diário e otimizações constantes. Nas primeiras semanas já identificamos o que converte mais e escalamos o que funciona.</div>
+                </div>
+            </div>
+            <div class="process-step" data-aos="fade-up" data-aos-delay="240">
+                <div class="step-num">04</div>
+                <div class="step-content">
+                    <div class="step-title">Relatório & Escala (Mês 2+)</div>
+                    <div class="step-text">Reunião mensal com relatório completo de ROI, leads, custo por aquisição e próximos passos. Quanto melhor o resultado, mais escalamos o investimento.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PLANOS DE PREÇO -->
+<section class="pricing-section" id="planos">
+    <div class="pricing-inner">
+        <div class="pricing-header" data-aos="fade-up">
+            <div class="section-label">Investimento</div>
+            <h2 class="section-title">Planos <strong>transparentes</strong></h2>
+        </div>
+        <p class="pricing-subtitle" data-aos="fade-up">Sem taxas ocultas. Sem surpresas. Você sabe exatamente o que paga e o que recebe em troca. Invista com confiança.</p>
+        <div class="pricing-grid">
+            <!-- Starter -->
+            <div class="pricing-card" data-aos="fade-up">
+                <div class="plan-name">Starter</div>
+                <div class="plan-price">74.500 AOA</div>
+                <div class="plan-period">/ mês • contrato mensal</div>
+                <p class="plan-desc">Ideal para negócios que estão iniciando no marketing digital e querem resultados rápidos sem investimento alto.</p>
+                <ul class="plan-features">
+                    <li><i class="fas fa-check"></i> Gestão de 1 canal (Google OU Meta)</li>
+                    <li><i class="fas fa-check"></i> Até 150.000 AOA/mês em verba de anúncios</li>
+                    <li><i class="fas fa-check"></i> 2 campanhas ativas simultâneas</li>
+                    <li><i class="fas fa-check"></i> Relatório mensal de resultados</li>
+                    <li><i class="fas fa-check"></i> Suporte via WhatsApp (horário comercial)</li>
+                    <li class="unavailable"><i class="fas fa-times"></i> SEO e conteúdo</li>
+                    <li class="unavailable"><i class="fas fa-times"></i> Funil de vendas automatizado</li>
+                    <li class="unavailable"><i class="fas fa-times"></i> Relatório semanal</li>
+                </ul>
+                <a href="#contato" class="btn-plan">Começar com Starter</a>
+            </div>
+            <!-- Growth (Featured) -->
+            <div class="pricing-card featured" data-aos="fade-up" data-aos-delay="100">
+                <div class="featured-badge">Mais Escolhido</div>
+                <div class="plan-name">Growth</div>
+                <div class="plan-price">164.500 AOA</div>
+                <div class="plan-period">/ mês • contrato mensal</div>
+                <p class="plan-desc">Para empresas que querem crescimento acelerado com estratégia completa e gestão dedicada de múltiplos canais.</p>
+                <ul class="plan-features">
+                    <li><i class="fas fa-check"></i> Gestão de Google + Meta Ads</li>
+                    <li><i class="fas fa-check"></i> Até 500.000 AOA/mês em verba</li>
+                    <li><i class="fas fa-check"></i> Campanhas ilimitadas</li>
+                    <li><i class="fas fa-check"></i> Relatório semanal + dashboard ao vivo</li>
+                    <li><i class="fas fa-check"></i> SEO básico (4 artigos/mês)</li>
+                    <li><i class="fas fa-check"></i> Funil de vendas com automação</li>
+                    <li><i class="fas fa-check"></i> Gestão de redes sociais (2 perfis)</li>
+                    <li><i class="fas fa-check"></i> Suporte prioritário 7 dias/semana</li>
+                </ul>
+                <a href="#contato" class="btn-plan-featured">Quero o Plano Growth</a>
+            </div>
+            <!-- Scale -->
+            <div class="pricing-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="plan-name">Scale</div>
+                <div class="plan-price">349.500 AOA</div>
+                <div class="plan-period">/ mês • contrato mensal</div>
+                <p class="plan-desc">Para empresas consolidadas que precisam de uma agência completa dedicada ao crescimento agressivo e escalável.</p>
+                <ul class="plan-features">
+                    <li><i class="fas fa-check"></i> Todos os canais (Google, Meta, LinkedIn)</li>
+                    <li><i class="fas fa-check"></i> Verba ilimitada (% sobre investimento)</li>
+                    <li><i class="fas fa-check"></i> Equipe dedicada exclusiva</li>
+                    <li><i class="fas fa-check"></i> SEO completo (12+ artigos/mês)</li>
+                    <li><i class="fas fa-check"></i> Produção de vídeo e design</li>
+                    <li><i class="fas fa-check"></i> Funil completo + CRM integrado</li>
+                    <li><i class="fas fa-check"></i> Reunião estratégica quinzenal</li>
+                    <li><i class="fas fa-check"></i> Gerente de conta exclusivo</li>
+                </ul>
+                <a href="#contato" class="btn-plan">Quero o Plano Scale</a>
+            </div>
+        </div>
+        <p class="pricing-note" data-aos="fade-up"><strong>Não tem certeza qual plano escolher?</strong> Fazemos uma análise gratuita e indicamos a melhor opção para o momento do seu negócio. Sem compromisso.</p>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+    <div class="faq-inner">
+        <div class="faq-header" data-aos="fade-up">
+            <div class="section-label">Dúvidas Comuns</div>
+            <h2 class="section-title">Perguntas <strong>frequentes</strong></h2>
+        </div>
+        <div class="faq-item" data-aos="fade-up">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                Em quanto tempo vejo resultados?
+                <div class="faq-icon"><i class="fas fa-plus"></i></div>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">Os primeiros resultados em tráfego pago aparecem entre 7 e 15 dias após o lançamento das campanhas. Resultados consistentes e escaláveis geralmente se consolidam no 2º e 3º mês, quando temos dados suficientes para otimizar com precisão. SEO orgânico tem prazo mais longo: 3 a 6 meses para resultados expressivos.</div>
+            </div>
+        </div>
+        <div class="faq-item" data-aos="fade-up">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                Preciso ter um site para contratar?
+                <div class="faq-icon"><i class="fas fa-plus"></i></div>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">Para campanhas de redes sociais, não é obrigatório — podemos trabalhar com perfis do Instagram e WhatsApp. Para Google Ads e funis de vendas, sim, é necessário ter uma página de destino. Nosso plano Growth inclui a criação de landing pages otimizadas, então você não precisa se preocupar com isso.</div>
+            </div>
+        </div>
+        <div class="faq-item" data-aos="fade-up">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                O investimento em anúncios está incluído no plano?
+                <div class="faq-icon"><i class="fas fa-plus"></i></div>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">Não. O valor dos planos é referente à gestão estratégica e operacional. A verba de anúncios (budget) é paga diretamente para o Google ou Meta por você. Isso garante total transparência: você vê exatamente onde cada real está sendo investido, sem intermediários.</div>
+            </div>
+        </div>
+        <div class="faq-item" data-aos="fade-up">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                E se eu não ficar satisfeito?
+                <div class="faq-icon"><i class="fas fa-plus"></i></div>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">Nossos contratos são mensais e podem ser cancelados a qualquer momento com 30 dias de aviso prévio. Trabalhamos para garantir que você não queira cancelar — nossa taxa de retenção de clientes é de 98%. Mas se por qualquer motivo você não estiver satisfeito, não há multa ou fidelidade forçada.</div>
+            </div>
+        </div>
+        <div class="faq-item" data-aos="fade-up">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                Vocês atendem qual tipo de empresa?
+                <div class="faq-icon"><i class="fas fa-plus"></i></div>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">Atendemos empresas de todos os tamanhos e segmentos — de pequenos negócios locais a grandes corporações. Temos experiência em e-commerce, serviços B2B, saúde, educação, varejo, imobiliária e muito mais. Na reunião de diagnóstico, avaliamos se faz sentido para ambas as partes antes de qualquer compromisso.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- URGENCY / CTA FINAL -->
+<section class="urgency-section" id="contato">
+    <div class="urgency-inner">
+        <div class="urgency-label">
+            <div class="urgency-dot"></div>
+            Vagas Limitadas Este Mês
+        </div>
+        <h2 class="urgency-title">
+            Cada dia sem estratégia digital<br>
+            é <strong>dinheiro deixado na mesa.</strong>
+        </h2>
+        <p class="urgency-text">
+            Aceitamos apenas 8 novos clientes por mês para garantir dedicação total a cada empresa. Agende agora sua consulta estratégica gratuita de 45 minutos — sem compromisso, sem pressão.
+        </p>
+        <div class="urgency-actions">
+            <a href="https://wa.me/5511999990000?text=Olá!%20Gostaria%20de%20agendar%20uma%20consulta%20gratuita%20de%20Marketing%20Digital." target="_blank" class="btn-primary" style="padding:1rem 2.5rem;font-size:0.95rem;">
+                <i class="fab fa-whatsapp"></i> Agendar Consulta Gratuita
+            </a>
+            <a href="mailto:contato@bmlevservices.com.br" class="btn-secondary" style="padding:1rem 2rem;font-size:0.9rem;">
+                <i class="fas fa-envelope"></i> Enviar Email
+            </a>
+        </div>
+        <div class="urgency-guarantee">
+            <i class="fas fa-shield-alt"></i>
+            Consulta 100% gratuita • Sem fidelidade • Cancele quando quiser
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-bottom">
+            <div class="footer-copy">© 2025 BmLev Services — Marketing Digital</div>
+            <div class="footer-links-row">
+                <a href="index.html">Início</a>
+                <a href="index.html#services">Todos os Serviços</a>
+                <a href="index.html#contact">Contato</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/5511999990000?text=Olá!%20Tenho%20interesse%20em%20Marketing%20Digital." class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- SCRIPTS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+    AOS.init({ once: true, offset: 80, duration: 750, easing: 'ease-out-cubic' });
+
+    // Navbar scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 60));
+
+    // Mobile menu
+    function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
+    document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open')));
+
+    // Dropdown menu
+    const servicesMenu = document.getElementById('servicesMenu');
+    if (servicesMenu) {
+        const servicesToggle = servicesMenu.querySelector('a');
+        servicesToggle.addEventListener('click', (e) => {
+            e.preventDefault();
+            servicesMenu.classList.toggle('active');
+        });
+        // Allow dropdown items to navigate normally
+        const dropdownItems = servicesMenu.querySelectorAll('.dropdown-item');
+        dropdownItems.forEach(item => {
+            item.addEventListener('click', () => {
+                servicesMenu.classList.remove('active');
+            });
+        });
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!servicesMenu.contains(e.target)) {
+                servicesMenu.classList.remove('active');
+            }
+        });
+    }
+
+    // Counter animation
+    const counters = document.querySelectorAll('[data-count]');
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const target = parseInt(el.getAttribute('data-count'));
+            const inner = el.innerHTML;
+            const suffix = inner.includes('%') ? '%' : inner.includes('R$') ? '' : '';
+            let count = 0;
+            const inc = target / 60;
+            const t = setInterval(() => {
+                count += inc;
+                if (count >= target) {
+                    el.innerHTML = target + (el.querySelector('span') ? '<span>%</span>' : '');
+                    clearInterval(t);
+                } else {
+                    el.innerHTML = Math.floor(count) + (el.querySelector ? '' : '');
+                    el.textContent = Math.floor(count);
+                }
+            }, 20);
+            observer.unobserve(el);
+        });
+    }, { threshold: 0.5 });
+    counters.forEach(c => observer.observe(c));
+
+    // FAQ
+    function toggleFaq(btn) {
+        const item = btn.parentElement;
+        const answer = item.querySelector('.faq-answer');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(i => {
+            i.classList.remove('open');
+            i.querySelector('.faq-answer').style.maxHeight = '0';
+        });
+        if (!isOpen) {
+            item.classList.add('open');
+            answer.style.maxHeight = answer.scrollHeight + 40 + 'px';
+        }
+    }
+</script>
+</body>
+</html>

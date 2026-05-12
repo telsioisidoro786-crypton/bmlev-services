@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BmLev Services — Branding & Identidade Visual que transforma empresas em marcas que as pessoas amam, lembram e escolhem.">
+    <title>Branding & Identidade — BmLev Services</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --black: #0a0a0a;
+            --white: #ffffff;
+            --gray-100: #f7f7f7;
+            --gray-200: #e8e8e8;
+            --gray-400: #a0a0a0;
+            --gray-600: #555555;
+            --cream: #f5f0e8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--black); overflow-x: hidden; }
+        h1,h2,h3,h4 { font-family: 'Cormorant Garamond', serif; }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--white); }
+        ::-webkit-scrollbar-thumb { background: var(--black); }
+
+        /* ===== NAVBAR ===== */
+        .navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 1.5rem 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); border-bottom: 1px solid transparent; transition: all 0.4s ease; }
+        .navbar.scrolled { padding: 1rem 0; border-bottom: 1px solid var(--gray-200); }
+        .nav-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; }
+        .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 700; color: var(--black); text-decoration: none; letter-spacing: -0.5px; }
+        .nav-logo span { font-weight: 300; }
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--gray-600); font-size: 0.875rem; font-weight: 500; transition: color 0.3s; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: var(--black); transition: width 0.3s ease; }
+        .nav-links a:hover { color: var(--black); }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-cta { background: var(--black); color: var(--white) !important; padding: 0.6rem 1.4rem; font-size: 0.85rem !important; font-weight: 500 !important; text-decoration: none; border: 1px solid var(--black); transition: all 0.3s ease; }
+        .nav-cta:hover { background: var(--white) !important; color: var(--black) !important; }
+        .nav-cta::after { display: none !important; }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+        .hamburger span { display: block; width: 22px; height: 1.5px; background: var(--black); }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            background: var(--black);
+            display: flex; align-items: center;
+            position: relative; overflow: hidden;
+        }
+        /* Subtle noise texture overlay */
+        .hero::after {
+            content: '';
+            position: absolute; inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none; z-index: 1; opacity: 0.4;
+        }
+        .hero-grid-bg { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px); background-size: 80px 80px; }
+
+        /* Large typographic background element */
+        .hero-bg-word {
+            position: absolute;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(140px, 22vw, 280px);
+            font-weight: 700;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255,255,255,0.04);
+            bottom: -2rem; right: -2rem;
+            line-height: 1;
+            pointer-events: none;
+            white-space: nowrap;
+            letter-spacing: -8px;
+            animation: bgWordDrift 20s ease-in-out infinite;
+        }
+        @keyframes bgWordDrift { 0%,100%{transform:translateX(0) translateY(0);} 50%{transform:translateX(-20px) translateY(-10px);} }
+
+        .hero-inner {
+            max-width: 1300px; margin: 0 auto;
+            padding: 8rem 2rem 6rem;
+            position: relative; z-index: 2;
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 5rem; align-items: center;
+        }
+        .hero-breadcrumb { font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.22); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 8px; }
+        .hero-breadcrumb a { color: rgba(255,255,255,0.22); text-decoration: none; transition: color 0.3s; }
+        .hero-breadcrumb a:hover { color: rgba(255,255,255,0.55); }
+
+        .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); padding: 0.4rem 1rem; font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 1.5rem; }
+        .hero-badge-dot { width: 6px; height: 6px; background: #fff; border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
+        @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+        .hero-title { font-size: clamp(3rem, 4.8vw, 5.8rem); font-weight: 300; color: var(--white); line-height: 1.0; letter-spacing: -2.5px; margin-bottom: 1.5rem; }
+        .hero-title strong { font-weight: 700; display: block; }
+        .hero-title em { font-style: italic; color: rgba(255,255,255,0.38); display: block; }
+        .hero-desc { font-size: 1.05rem; color: rgba(255,255,255,0.48); line-height: 1.9; max-width: 480px; margin-bottom: 2.5rem; font-weight: 300; }
+        .hero-desc strong { color: rgba(255,255,255,0.85); font-weight: 500; }
+        .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn-primary { background: var(--white); color: var(--black); padding: 0.9rem 2rem; font-size: 0.875rem; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; transition: all 0.3s ease; border: 1px solid var(--white); }
+        .btn-primary:hover { background: transparent; color: var(--white); }
+        .btn-secondary { background: transparent; color: rgba(255,255,255,0.6); padding: 0.9rem 2rem; font-size: 0.875rem; font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(255,255,255,0.18); transition: all 0.3s ease; }
+        .btn-secondary:hover { border-color: rgba(255,255,255,0.55); color: var(--white); }
+
+        /* Brand identity showcase — animated cards */
+        .hero-showcase {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1px;
+            background: rgba(255,255,255,0.06);
+        }
+        .showcase-cell {
+            background: var(--black);
+            padding: 2.2rem;
+            display: flex; flex-direction: column;
+            justify-content: space-between;
+            min-height: 160px;
+            transition: background 0.4s ease;
+            cursor: default;
+        }
+        .showcase-cell:hover { background: rgba(255,255,255,0.05); }
+        .showcase-cell.accent { background: rgba(255,255,255,0.04); }
+        .showcase-cell.dark { background: rgba(255,255,255,0.02); }
+        .cell-label { font-size: 0.65rem; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.25); margin-bottom: auto; }
+        .cell-content { }
+        .cell-logo-demo { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 700; color: var(--white); letter-spacing: -1px; }
+        .cell-logo-demo span { font-weight: 300; }
+        .cell-tagline { font-size: 0.78rem; color: rgba(255,255,255,0.3); margin-top: 4px; font-style: italic; }
+        .cell-palette { display: flex; gap: 6px; margin-top: 0.8rem; }
+        .color-swatch { height: 28px; border-radius: 2px; flex: 1; }
+        .cell-typo-demo { font-family: 'Cormorant Garamond', serif; }
+        .typo-display { font-size: 2.2rem; font-weight: 600; color: var(--white); line-height: 1; letter-spacing: -1px; }
+        .typo-body { font-size: 0.72rem; color: rgba(255,255,255,0.3); margin-top: 6px; line-height: 1.6; }
+        .cell-icon-demo { display: flex; gap: 12px; align-items: center; }
+        .icon-circle { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+        .icon-sq { width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+        .icon-rd { width: 38px; height: 38px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+
+        .hero-scroll { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; color: rgba(255,255,255,0.22); font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; z-index: 3; }
+        .hero-scroll-line { width: 1px; height: 40px; background: rgba(255,255,255,0.1); animation: scrollLine 2s ease-in-out infinite; }
+        @keyframes scrollLine { 0%{transform:scaleY(0);transform-origin:top;} 50%{transform:scaleY(1);transform-origin:top;} 51%{transform:scaleY(1);transform-origin:bottom;} 100%{transform:scaleY(0);transform-origin:bottom;} }
+
+        /* ===== MARQUEE ===== */
+        .marquee-section { background: var(--black); border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05); padding: 1.2rem 0; overflow: hidden; }
+        .marquee-track { display: flex; white-space: nowrap; animation: marquee 26s linear infinite; }
+        .marquee-item { display: inline-flex; align-items: center; gap: 1.5rem; padding: 0 2rem; font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.2); font-weight: 500; }
+        .marquee-dot { width: 4px; height: 4px; background: rgba(255,255,255,0.15); border-radius: 50%; }
+        @keyframes marquee { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+        /* ===== SHARED ===== */
+        .section-label { font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gray-400); font-weight: 600; margin-bottom: 0.8rem; }
+        .section-title { font-size: clamp(2.2rem, 3.5vw, 3.8rem); font-weight: 300; letter-spacing: -1.5px; line-height: 1.1; color: var(--black); }
+        .section-title strong { font-weight: 700; }
+
+        /* ===== VERDADE / DOR ===== */
+        .truth-section { padding: 8rem 0; background: var(--cream); position: relative; overflow: hidden; }
+        .truth-section::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--gray-200); }
+        .truth-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+        .truth-layout { display: grid; grid-template-columns: 1fr 1.4fr; gap: 6rem; align-items: center; }
+        .truth-left {}
+        .truth-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.8rem, 3vw, 2.8rem);
+            font-weight: 300;
+            font-style: italic;
+            color: var(--black);
+            line-height: 1.35;
+            letter-spacing: -0.5px;
+            margin: 1.5rem 0 2rem;
+        }
+        .truth-quote strong { font-style: normal; font-weight: 700; }
+        .truth-source { font-size: 0.78rem; color: var(--gray-400); letter-spacing: 1px; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+        .truth-source::before { content: '—'; }
+        .truth-right { display: flex; flex-direction: column; gap: 0; }
+        .truth-item { padding: 2rem 0; border-bottom: 1px solid var(--gray-200); display: flex; gap: 2rem; align-items: flex-start; transition: padding-left 0.3s; }
+        .truth-item:last-child { border-bottom: none; }
+        .truth-item:hover { padding-left: 0.8rem; }
+        .truth-item:first-child { padding-top: 0; }
+        .truth-num-big { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 700; color: var(--gray-200); line-height: 1; flex-shrink: 0; width: 50px; }
+        .truth-item-body {}
+        .truth-item-title { font-size: 1rem; font-weight: 600; color: var(--black); margin-bottom: 0.4rem; }
+        .truth-item-text { font-size: 0.875rem; color: var(--gray-600); line-height: 1.75; font-weight: 300; }
+
+        /* ===== O QUE ENTREGAMOS ===== */
+        .deliverables-section { padding: 8rem 0; background: var(--white); }
+        .deliverables-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+        .deliverables-header { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: end; margin-bottom: 5rem; }
+        .deliverables-desc { font-size: 1rem; color: var(--gray-600); line-height: 1.85; font-weight: 300; }
+        .deliverables-desc strong { color: var(--black); font-weight: 600; }
+
+        /* Big editorial grid */
+        .deliverables-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-template-rows: auto;
+            gap: 1.5rem;
+        }
+        .d-card { background: var(--gray-100); border: 1px solid var(--gray-200); padding: 3rem; overflow: hidden; position: relative; transition: all 0.4s ease; }
+        .d-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,0.07); }
+        .d-card::before { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 0; background: var(--black); transition: height 0.5s ease; z-index: 0; }
+        .d-card:hover::before { height: 100%; }
+        .d-card * { position: relative; z-index: 1; }
+        .d-card:hover .d-num, .d-card:hover .d-icon, .d-card:hover .d-title, .d-card:hover .d-text { color: rgba(255,255,255,0.8) !important; }
+        .d-card:hover .d-icon-wrap { background: rgba(255,255,255,0.08); }
+        .d-card:hover .d-tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.5); }
+        /* layout spans */
+        .d-card.col-5 { grid-column: span 5; }
+        .d-card.col-7 { grid-column: span 7; }
+        .d-card.col-4 { grid-column: span 4; }
+        .d-card.col-6 { grid-column: span 6; }
+        .d-num { font-family: 'Cormorant Garamond', serif; font-size: 0.82rem; color: var(--gray-400); letter-spacing: 2px; margin-bottom: 2rem; transition: color 0.4s; }
+        .d-icon-wrap { width: 52px; height: 52px; background: var(--white); display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; transition: all 0.4s; }
+        .d-icon { font-size: 1.2rem; color: var(--black); transition: color 0.4s; }
+        .d-title { font-size: 1.5rem; font-weight: 600; color: var(--black); margin-bottom: 0.8rem; transition: color 0.4s; line-height: 1.2; }
+        .d-text { font-size: 0.875rem; color: var(--gray-600); line-height: 1.8; font-weight: 300; transition: color 0.4s; }
+        .d-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+        .d-tag { font-size: 0.65rem; letter-spacing: 1.5px; text-transform: uppercase; background: var(--white); border: 1px solid var(--gray-200); color: var(--gray-400); padding: 3px 10px; transition: all 0.4s; }
+
+        /* ===== PROCESSO CRIATIVO ===== */
+        .creative-section { padding: 8rem 0; background: var(--black); position: relative; overflow: hidden; }
+        .creative-bg-text { position: absolute; font-family: 'Cormorant Garamond', serif; font-size: 22vw; font-weight: 700; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.025); top: 50%; left: 50%; transform: translate(-50%,-50%); white-space: nowrap; pointer-events: none; letter-spacing: -10px; }
+        .creative-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 2; }
+        .creative-header { margin-bottom: 5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: end; }
+        .creative-header .section-label { color: rgba(255,255,255,0.3); }
+        .creative-header .section-title { color: var(--white); }
+        .creative-desc { font-size: 1rem; color: rgba(255,255,255,0.4); line-height: 1.85; font-weight: 300; }
+
+        .creative-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; position: relative; }
+        .creative-steps::before { content: ''; position: absolute; top: 28px; left: 5%; width: 90%; height: 1px; background: rgba(255,255,255,0.07); z-index: 0; }
+        .creative-step { text-align: center; padding: 0 1rem; position: relative; z-index: 1; }
+        .step-orb { width: 56px; height: 56px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 700; color: rgba(255,255,255,0.5); transition: all 0.3s; }
+        .creative-step:hover .step-orb { background: var(--white); color: var(--black); border-color: var(--white); }
+        .step-title { font-size: 0.9rem; font-weight: 600; color: rgba(255,255,255,0.65); margin-bottom: 0.5rem; }
+        .step-text { font-size: 0.78rem; color: rgba(255,255,255,0.3); line-height: 1.65; font-weight: 300; }
+
+        /* ===== ANTES / DEPOIS ===== */
+        .comparison-section { padding: 8rem 0; background: var(--white); }
+        .comparison-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+        .comparison-header { text-align: center; margin-bottom: 5rem; }
+        .comparison-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .comparison-col { }
+        .comp-header-row { display: flex; align-items: center; gap: 1rem; padding: 1.5rem 2rem; margin-bottom: 1rem; }
+        .comp-header-row.before { background: var(--gray-100); border: 1px solid var(--gray-200); }
+        .comp-header-row.after { background: var(--black); }
+        .comp-label { font-size: 0.75rem; letter-spacing: 2.5px; text-transform: uppercase; font-weight: 600; }
+        .comp-header-row.before .comp-label { color: var(--gray-400); }
+        .comp-header-row.after .comp-label { color: rgba(255,255,255,0.5); }
+        .comp-dot-big { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+        .comp-dot-big.red { background: #ef4444; }
+        .comp-dot-big.green { background: #22c55e; }
+        .comp-items { display: flex; flex-direction: column; gap: 0; }
+        .comp-item { padding: 1.5rem 2rem; display: flex; align-items: flex-start; gap: 1rem; border-bottom: 1px solid var(--gray-200); }
+        .comp-item:last-child { border-bottom: none; }
+        .comp-item.dark-item { border-color: rgba(255,255,255,0.06); background: rgba(0,0,0,0.02); }
+        .comp-icon { font-size: 0.85rem; flex-shrink: 0; margin-top: 2px; }
+        .comp-icon.red { color: #ef4444; }
+        .comp-icon.green { color: #22c55e; }
+        .comp-text { font-size: 0.875rem; color: var(--gray-600); line-height: 1.6; font-weight: 300; }
+        .comp-text.white { color: rgba(255,255,255,0.55); }
+        .comp-text strong { color: var(--black); font-weight: 600; }
+        .comp-text.white strong { color: var(--white); }
+
+        /* ===== RESULTADOS ===== */
+        .results-section { padding: 7rem 0; background: var(--gray-100); }
+        .results-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+        .results-header { text-align: center; margin-bottom: 5rem; }
+        .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; background: var(--white); border: 1px solid var(--gray-200); margin-bottom: 4rem; }
+        .stat-cell { padding: 3rem 2rem; text-align: center; border-right: 1px solid var(--gray-200); }
+        .stat-cell:last-child { border-right: none; }
+        .stat-big { font-family: 'Cormorant Garamond', serif; font-size: 4.5rem; font-weight: 700; color: var(--black); letter-spacing: -3px; line-height: 1; margin-bottom: 0.5rem; }
+        .stat-sub { font-size: 0.78rem; color: var(--gray-400); letter-spacing: 1.5px; text-transform: uppercase; }
+
+        /* Testimonials */
+        .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .t-card { background: var(--white); border: 1px solid var(--gray-200); padding: 2.5rem; transition: all 0.3s ease; }
+        .t-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,0.06); }
+        .t-quote-mark { font-family: 'Cormorant Garamond', serif; font-size: 4rem; line-height: 1; color: var(--gray-200); margin-bottom: 0.8rem; }
+        .t-text { font-size: 0.925rem; color: var(--gray-600); line-height: 1.85; font-weight: 300; margin-bottom: 2rem; font-style: italic; }
+        .t-text strong { color: var(--black); font-style: normal; font-weight: 600; }
+        .t-author { display: flex; align-items: center; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--gray-200); }
+        .t-avatar { width: 42px; height: 42px; background: var(--black); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 700; color: var(--white); flex-shrink: 0; }
+        .t-name { font-size: 0.875rem; font-weight: 600; color: var(--black); }
+        .t-role { font-size: 0.75rem; color: var(--gray-400); }
+
+        /* ===== PREÇOS ===== */
+        .pricing-section { padding: 8rem 0; background: var(--white); }
+        .pricing-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+        .pricing-header { text-align: center; margin-bottom: 1.5rem; }
+        .pricing-subtitle { text-align: center; font-size: 0.95rem; color: var(--gray-600); max-width: 540px; margin: 0 auto 4rem; line-height: 1.7; font-weight: 300; }
+        .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .p-card { border: 1px solid var(--gray-200); padding: 3rem 2.5rem; position: relative; transition: all 0.4s ease; background: var(--white); }
+        .p-card:hover { transform: translateY(-6px); box-shadow: 0 25px 60px rgba(0,0,0,0.08); border-color: var(--black); }
+        .p-card.featured { background: var(--black); border-color: var(--black); transform: translateY(-14px); box-shadow: 0 40px 80px rgba(0,0,0,0.2); }
+        .p-card.featured:hover { transform: translateY(-18px); }
+        .p-badge { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--black); color: var(--white); font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase; padding: 0.35rem 1rem; white-space: nowrap; font-weight: 600; }
+        .p-card.featured .p-badge { background: var(--white); color: var(--black); }
+        .p-name { font-size: 0.72rem; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gray-400); margin-bottom: 1rem; font-weight: 600; }
+        .p-card.featured .p-name { color: rgba(255,255,255,0.35); }
+        .p-price { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 700; color: var(--black); letter-spacing: -2px; line-height: 1; margin-bottom: 0.3rem; }
+        .p-card.featured .p-price { color: var(--white); }
+        .p-period { font-size: 0.78rem; color: var(--gray-400); margin-bottom: 0.4rem; }
+        .p-card.featured .p-period { color: rgba(255,255,255,0.28); }
+        .p-scope { font-size: 0.78rem; color: var(--gray-400); font-style: italic; margin-bottom: 0.4rem; }
+        .p-card.featured .p-scope { color: rgba(255,255,255,0.28); }
+        .p-desc { font-size: 0.875rem; color: var(--gray-600); line-height: 1.6; font-weight: 300; margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--gray-200); }
+        .p-card.featured .p-desc { color: rgba(255,255,255,0.4); border-color: rgba(255,255,255,0.1); }
+        .p-features { list-style: none; display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 2.5rem; }
+        .p-features li { font-size: 0.875rem; color: var(--gray-600); display: flex; align-items: flex-start; gap: 10px; line-height: 1.5; font-weight: 300; }
+        .p-card.featured .p-features li { color: rgba(255,255,255,0.5); }
+        .p-features li i { font-size: 0.72rem; margin-top: 4px; color: var(--black); flex-shrink: 0; }
+        .p-card.featured .p-features li i { color: rgba(255,255,255,0.55); }
+        .p-features li.dim { opacity: 0.3; }
+        .btn-p { display: block; width: 100%; padding: 1rem; background: var(--gray-100); color: var(--black); border: 1px solid var(--gray-200); font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: all 0.3s; text-align: center; text-decoration: none; }
+        .btn-p:hover { background: var(--black); color: var(--white); border-color: var(--black); }
+        .btn-p-feat { display: block; width: 100%; padding: 1rem; background: var(--white); color: var(--black); border: none; font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 700; cursor: pointer; transition: all 0.3s; text-align: center; text-decoration: none; }
+        .btn-p-feat:hover { background: rgba(255,255,255,0.88); }
+        .pricing-note { text-align: center; margin-top: 2.5rem; font-size: 0.82rem; color: var(--gray-400); font-weight: 300; }
+        .pricing-note strong { color: var(--gray-600); }
+
+        /* ===== FAQ ===== */
+        .faq-section { padding: 8rem 0; background: var(--gray-100); }
+        .faq-inner { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+        .faq-header { text-align: center; margin-bottom: 4rem; }
+        .faq-item { border-bottom: 1px solid var(--gray-200); }
+        .faq-question { width: 100%; background: none; border: none; padding: 1.8rem 0; display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 500; color: var(--black); text-align: left; transition: color 0.3s; gap: 1rem; }
+        .faq-question:hover { color: var(--gray-600); }
+        .faq-icon { width: 32px; height: 32px; background: var(--white); border: 1px solid var(--gray-200); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; color: var(--black); flex-shrink: 0; transition: all 0.3s ease; }
+        .faq-item.open .faq-icon { background: var(--black); color: var(--white); border-color: var(--black); transform: rotate(45deg); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+        .faq-answer-inner { padding: 0 0 1.5rem; font-size: 0.9rem; color: var(--gray-600); line-height: 1.85; font-weight: 300; max-width: 700px; }
+
+        /* ===== CTA FINAL ===== */
+        .cta-section { padding: 0 0 8rem; background: var(--gray-100); }
+        .cta-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+        .cta-block {
+            background: var(--black);
+            display: grid; grid-template-columns: 1fr auto;
+            gap: 4rem; align-items: center;
+            padding: 5rem;
+            position: relative; overflow: hidden;
+        }
+        .cta-block::after { content: 'MARCA'; position: absolute; font-family: 'Cormorant Garamond', serif; font-size: 18rem; font-weight: 700; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.03); right: -2rem; bottom: -3rem; line-height: 1; pointer-events: none; letter-spacing: -8px; }
+        .cta-label { font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 1.2rem; display: flex; align-items: center; gap: 8px; }
+        .cta-dot { width: 6px; height: 6px; background: #fff; border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
+        .cta-title { font-size: clamp(2rem, 3vw, 3rem); font-weight: 300; color: var(--white); letter-spacing: -1px; line-height: 1.2; margin-bottom: 1rem; }
+        .cta-title strong { font-weight: 700; }
+        .cta-text { font-size: 1rem; color: rgba(255,255,255,0.4); line-height: 1.8; font-weight: 300; max-width: 550px; }
+        .cta-actions { display: flex; flex-direction: column; gap: 0.8rem; align-items: center; flex-shrink: 0; position: relative; z-index: 1; }
+        .cta-guarantee { font-size: 0.72rem; color: rgba(255,255,255,0.2); text-align: center; margin-top: 0.5rem; }
+
+        /* ===== FOOTER ===== */
+        footer { background: var(--black); padding: 4rem 0 2rem; border-top: 1px solid rgba(255,255,255,0.05); }
+        .footer-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+        .footer-bottom { display: flex; align-items: center; justify-content: space-between; }
+        .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.2); }
+        .footer-links-row { display: flex; gap: 2rem; }
+        .footer-links-row a { font-size: 0.78rem; color: rgba(255,255,255,0.2); text-decoration: none; transition: color 0.3s; }
+        .footer-links-row a:hover { color: rgba(255,255,255,0.5); }
+
+        /* ===== WHATSAPP ===== */
+        .whatsapp-float { position: fixed; bottom: 2rem; right: 2rem; width: 52px; height: 52px; background: var(--black); border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 1.3rem; text-decoration: none; z-index: 999; transition: all 0.3s; box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+        .whatsapp-float:hover { transform: scale(1.1); background: #25D366; }
+
+        /* ===== RESPONSIVE ===== */
+        @media(max-width:1024px){
+            .hero-inner{grid-template-columns:1fr;gap:3rem;}
+            .truth-layout{grid-template-columns:1fr;gap:3rem;}
+            .deliverables-header{grid-template-columns:1fr;gap:1.5rem;}
+            .d-card.col-5,.d-card.col-7,.d-card.col-4,.d-card.col-6{grid-column:span 12;}
+            .creative-header{grid-template-columns:1fr;gap:1.5rem;}
+            .creative-steps{grid-template-columns:1fr 1fr;gap:2rem;}
+            .creative-steps::before{display:none;}
+            .stats-row{grid-template-columns:1fr 1fr;}
+            .stat-cell:nth-child(2){border-right:none;}
+            .stat-cell{border-bottom:1px solid var(--gray-200);}
+            .testimonials-grid{grid-template-columns:1fr 1fr;}
+            .pricing-grid{grid-template-columns:1fr;max-width:460px;margin:0 auto;}
+            .p-card.featured{transform:none;}
+            .cta-block{grid-template-columns:1fr;gap:2.5rem;padding:3rem 2.5rem;}
+        }
+        @media(max-width:768px){
+            .nav-links{display:none;}
+            .hamburger{display:flex;}
+            .nav-links.open{display:flex;flex-direction:column;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--white);align-items:center;justify-content:center;gap:2rem;z-index:999;}
+            .nav-links.open a{font-size:1.5rem;}
+            .hero-title{font-size:2.8rem;}
+            .hero-showcase{grid-template-columns:1fr;}
+            .comparison-grid{grid-template-columns:1fr;}
+            .creative-steps{grid-template-columns:1fr 1fr;}
+            .testimonials-grid{grid-template-columns:1fr;}
+            .stats-row{grid-template-columns:1fr 1fr;}
+            .footer-bottom{flex-direction:column;gap:1rem;text-align:center;}
+        }
+    
+        /* ===== TOPNAV UNIVERSAL ===== */
+        .navbar { padding: 1.15rem 0; }
+        .nav-inner { max-width: 1320px; }
+        .nav-logo span { font-weight: 300; }
+        .nav-links { align-items: center; gap: 1.4rem; }
+        .nav-menu-item { position: relative; display: flex; align-items: center; }
+        .nav-dropdown-trigger {
+            display: inline-flex; align-items: center; gap: 0.45rem;
+            border: 0; background: transparent; color: var(--gray-600);
+            font: inherit; font-size: 0.875rem; font-weight: 500;
+            letter-spacing: 0.3px; cursor: pointer; padding: 0;
+            transition: color 0.3s ease;
+        }
+        .nav-dropdown-trigger:hover { color: var(--black); }
+        .nav-dropdown-trigger .dropdown-toggle { color: var(--gray-400); }
+        .nav-menu-item.active .nav-dropdown-trigger,
+        .nav-menu-item.active .dropdown-toggle { color: var(--black); }
+        .dropdown-menu {
+            position: absolute; top: calc(100% + 0.95rem); left: 0;
+            min-width: 260px; padding: 0.55rem; background: var(--white);
+            border: 1px solid var(--gray-200); border-radius: 8px;
+            box-shadow: 0 16px 42px rgba(0,0,0,0.09);
+            opacity: 0; visibility: hidden; transform: translateY(-8px);
+            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+            z-index: 1001;
+        }
+        .services-dropdown { min-width: 540px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.25rem; }
+        .areas-dropdown { min-width: 230px; }
+        .nav-menu-item.active .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-item {
+            display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 0.95rem;
+            color: var(--gray-600); text-decoration: none; border-radius: 6px;
+            font-size: 0.86rem; font-weight: 500; transition: background 0.25s ease, color 0.25s ease;
+        }
+        .dropdown-item::after { display: none !important; }
+        .dropdown-item i { width: 1rem; text-align: center; color: var(--gray-400); font-size: 0.9rem; }
+        .dropdown-item:hover { background: var(--gray-100); color: var(--black); }
+        .dropdown-item:hover i { color: var(--black); }
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .nav-links.open {
+                display: flex; flex-direction: column; position: fixed; inset: 0;
+                background: var(--white); align-items: stretch; justify-content: center;
+                gap: 0.75rem; z-index: 999; padding: 5rem 2rem;
+            }
+            .nav-links.open > li { width: min(100%, 360px); margin: 0 auto; }
+            .nav-links.open a,
+            .nav-links.open .nav-dropdown-trigger { font-size: 1.15rem; color: var(--black); width: 100%; justify-content: space-between; }
+            .nav-links.open .dropdown-menu { position: static; display: none; min-width: 0; width: 100%; box-shadow: none; border: 0; border-radius: 0; padding: 0.35rem 0 0 0; margin: 0; opacity: 1; visibility: visible; transform: none; }
+            .nav-links.open .nav-menu-item.active .dropdown-menu { display: grid; }
+            .nav-links.open .services-dropdown { grid-template-columns: 1fr; }
+            .nav-links.open .dropdown-item { font-size: 0.95rem; padding: 0.7rem 0.8rem; }
+            .nav-cta { display: inline-flex; justify-content: center; width: 100%; }
+        }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+    <div class="nav-inner">
+        <a href="index.html" class="nav-logo"><img src="assets/images/logo-principal.png" alt="BmLev"></a>
+        <ul class="nav-links" id="navLinks">
+            <li class="nav-menu-item" id="servicesMenu">
+                <a href="#services">
+                    Serviços
+                    <span class="dropdown-toggle"><i class="fas fa-chevron-down"></i></span>
+                </a>
+                <div class="dropdown-menu">
+                    <a href="marketing.html" class="dropdown-item">
+                        <i class="fas fa-bullseye"></i>
+                        <span>Marketing Digital</span>
+                    </a>
+                    <a href="consultoria.html" class="dropdown-item">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Consultoria Empresarial</span>
+                    </a>
+                    <a href="branding.html" class="dropdown-item">
+                        <i class="fas fa-palette"></i>
+                        <span>Branding & Identidade</span>
+                    </a>
+                    <a href="web.html" class="dropdown-item">
+                        <i class="fas fa-code"></i>
+                        <span>Desenvolvimento Web</span>
+                    </a>
+                    <a href="trafego.html" class="dropdown-item">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Gestão de Tráfego</span>
+                    </a>
+                    <a href="automacao.html" class="dropdown-item">
+                        <i class="fas fa-cogs"></i>
+                        <span>Automação & TI</span>
+                    </a>
+                </div>
+            </li>
+            <li><a href="#about">Sobre</a></li>
+            <li><a href="#team">Equipa</a></li>
+            <li><a href="#products">Produtos</a></li>
+            <li><a href="#process">Processo</a></li>
+            <li><a href="#testimonials">Clientes</a></li>
+            <li><a href="agendamento.html" class="nav-cta">Agendar Grátis</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-bg-word">MARCA</div>
+
+    <div class="hero-inner">
+        <div data-aos="fade-up" data-aos-duration="900">
+            <div class="hero-breadcrumb">
+                <a href="index.html">BmLev Services</a>
+                <span>/</span>
+                <span>Branding & Identidade</span>
+            </div>
+            <div class="hero-badge">
+                <div class="hero-badge-dot"></div>
+                Identidade Visual & Marca
+            </div>
+            <h1 class="hero-title">
+                Sua empresa existe.
+                <strong>Sua marca ainda não.</strong>
+                <em>Vamos mudar isso.</em>
+            </h1>
+            <p class="hero-desc">
+                Ter um logotipo não é ter uma marca. <strong>Marca é o que as pessoas sentem quando ouvem o nome da sua empresa.</strong> É confiança, reconhecimento, preferência — e isso se constrói com estratégia, não com sorte.
+            </p>
+            <div class="hero-actions">
+                <a href="#contato" class="btn-primary">Quero Construir Minha Marca <i class="fas fa-arrow-right"></i></a>
+                <a href="#entregamos" class="btn-secondary">O que Entregamos <i class="fas fa-chevron-down"></i></a>
+            </div>
+        </div>
+
+        <!-- Brand Identity Showcase -->
+        <div data-aos="fade-left" data-aos-delay="300" data-aos-duration="900">
+            <div class="hero-showcase">
+                <!-- Logo -->
+                <div class="showcase-cell">
+                    <div class="cell-label">Logo & Símbolo</div>
+                    <div class="cell-content">
+                        <div class="cell-logo-demo">Bm<span>Lev</span></div>
+                        <div class="cell-tagline">Elevando negócios além do esperado</div>
+                    </div>
+                </div>
+                <!-- Cores -->
+                <div class="showcase-cell dark">
+                    <div class="cell-label">Paleta de Cores</div>
+                    <div class="cell-content">
+                        <div class="cell-palette">
+                            <div class="color-swatch" style="background:#0a0a0a;"></div>
+                            <div class="color-swatch" style="background:#3d3d3d;"></div>
+                            <div class="color-swatch" style="background:#888888;"></div>
+                            <div class="color-swatch" style="background:#e8e8e8;"></div>
+                            <div class="color-swatch" style="background:#ffffff;border:1px solid rgba(255,255,255,0.1);"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Tipografia -->
+                <div class="showcase-cell accent">
+                    <div class="cell-label">Tipografia</div>
+                    <div class="cell-content">
+                        <div class="cell-typo-demo">
+                            <div class="typo-display">Aa Bb Cc</div>
+                            <div class="typo-body">Display · Regular · Light<br>Cormorant Garamond + DM Sans</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Ícones / Formas -->
+                <div class="showcase-cell">
+                    <div class="cell-label">Elementos Visuais</div>
+                    <div class="cell-content">
+                        <div class="cell-icon-demo">
+                            <div class="icon-circle" style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.7);"><i class="fas fa-bolt"></i></div>
+                            <div class="icon-sq" style="background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.5);"><i class="fas fa-chart-line"></i></div>
+                            <div class="icon-rd" style="background:rgba(255,255,255,0.03);color:rgba(255,255,255,0.4);"><i class="fas fa-star"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="hero-scroll">
+        <div class="hero-scroll-line"></div>
+        Scroll
+    </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+    <div class="marquee-track">
+        <span class="marquee-item">Identidade Visual <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Naming & Slogan <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Manual da Marca <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Logotipo & Símbolo <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Tipografia Exclusiva <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Tom de Voz <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Paleta Cromática <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Papelaria & Aplicações <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Brand Story <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Rebranding <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Identidade Visual <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Naming & Slogan <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Manual da Marca <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Logotipo & Símbolo <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Tipografia Exclusiva <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Tom de Voz <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Paleta Cromática <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Papelaria & Aplicações <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Brand Story <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Rebranding <span class="marquee-dot"></span></span>
+    </div>
+</div>
+
+<!-- A VERDADE QUE DÓI -->
+<section class="truth-section">
+    <div class="truth-inner">
+        <div class="truth-layout">
+            <div class="truth-left" data-aos="fade-right">
+                <div class="section-label">A Realidade do Mercado</div>
+                <div class="truth-quote">
+                    "Você tem <strong>7 segundos</strong> para causar uma primeira impressão. Sua marca está aproveitando esse momento?"
+                </div>
+                <div class="truth-source">Pesquisa Princeton University, 2023</div>
+            </div>
+            <div class="truth-right" data-aos="fade-left">
+                <div class="truth-item">
+                    <div class="truth-num-big">73</div>
+                    <div class="truth-item-body">
+                        <div class="truth-item-title">% das compras são influenciadas pela percepção visual da marca</div>
+                        <div class="truth-item-text">O design comunica antes das palavras. Uma identidade fraca repele clientes antes mesmo que eles leiam o que você oferece. Sua embalagem visual está atraindo ou afastando vendas?</div>
+                    </div>
+                </div>
+                <div class="truth-item">
+                    <div class="truth-num-big">3x</div>
+                    <div class="truth-item-body">
+                        <div class="truth-item-title">mais receita geram empresas com branding consistente</div>
+                        <div class="truth-item-text">Não é coincidência. Marcas que comunicam com coerência em todos os pontos de contato constroem autoridade, confiança e preferência — os três ingredientes de uma venda previsível.</div>
+                    </div>
+                </div>
+                <div class="truth-item">
+                    <div class="truth-num-big">80</div>
+                    <div class="truth-item-body">
+                        <div class="truth-item-title">% do reconhecimento de marca vem da cor correta</div>
+                        <div class="truth-item-text">Usar as cores erradas — ou as certas sem consistência — fragmenta a percepção da sua empresa. Identidade visual estratégica não é sobre ser bonito. É sobre ser inesquecível.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- O QUE ENTREGAMOS -->
+<section class="deliverables-section" id="entregamos">
+    <div class="deliverables-inner">
+        <div class="deliverables-header">
+            <div data-aos="fade-right">
+                <div class="section-label">Entregas</div>
+                <h2 class="section-title">Tudo que sua<br><strong>marca precisa existir</strong></h2>
+            </div>
+            <div data-aos="fade-left">
+                <p class="deliverables-desc">
+                    Não vendemos logotipo. Construímos <strong>sistemas de identidade completos</strong> — cada peça conectada à estratégia, cada elemento com propósito. Uma marca que funciona em todos os contextos, do cartão de visita ao outdoor.
+                </p>
+            </div>
+        </div>
+        <div class="deliverables-grid" data-aos="fade-up">
+            <div class="d-card col-5">
+                <div class="d-num">01</div>
+                <div class="d-icon-wrap"><i class="fas fa-drafting-compass d-icon"></i></div>
+                <div class="d-title">Logotipo & Sistema de Marca</div>
+                <div class="d-text">Logotipo principal, variações horizontais/verticais, versão monocromática, símbolo isolado e regras de uso. Um sistema completo que funciona em qualquer tamanho e contexto.</div>
+                <div class="d-tags">
+                    <span class="d-tag">Vetor .AI</span>
+                    <span class="d-tag">SVG</span>
+                    <span class="d-tag">PNG</span>
+                    <span class="d-tag">PDF</span>
+                </div>
+            </div>
+            <div class="d-card col-7">
+                <div class="d-num">02</div>
+                <div class="d-icon-wrap"><i class="fas fa-book-open d-icon"></i></div>
+                <div class="d-title">Brand Book — Manual Completo da Marca</div>
+                <div class="d-text">Documento definitivo com todas as regras de uso da marca: cores com códigos Pantone/CMYK/RGB/HEX, tipografias, espaçamentos, aplicações corretas e incorretas, tom de voz e posicionamento. Garante consistência por anos.</div>
+                <div class="d-tags">
+                    <span class="d-tag">PDF Interativo</span>
+                    <span class="d-tag">Editable</span>
+                </div>
+            </div>
+            <div class="d-card col-4">
+                <div class="d-num">03</div>
+                <div class="d-icon-wrap"><i class="fas fa-palette d-icon"></i></div>
+                <div class="d-title">Paleta Cromática Estratégica</div>
+                <div class="d-text">Cores primárias, secundárias e de suporte escolhidas com base em psicologia das cores, mercado e posicionamento. Cada cor tem um propósito na narrativa da marca.</div>
+            </div>
+            <div class="d-card col-4">
+                <div class="d-num">04</div>
+                <div class="d-icon-wrap"><i class="fas fa-font d-icon"></i></div>
+                <div class="d-title">Sistema Tipográfico</div>
+                <div class="d-text">Seleção e hierarquia das fontes da marca — título, subtítulo, corpo e destaque. Licenciamento e guia de aplicação em todos os canais digitais e impressos.</div>
+            </div>
+            <div class="d-card col-4">
+                <div class="d-num">05</div>
+                <div class="d-icon-wrap"><i class="fas fa-comment-alt d-icon"></i></div>
+                <div class="d-title">Tom de Voz & Linguagem</div>
+                <div class="d-text">Como sua marca fala, escreve e se relaciona. Guia de personalidade verbal para redes sociais, e-mails, anúncios e atendimento. A voz que o cliente vai reconhecer em qualquer canal.</div>
+            </div>
+            <div class="d-card col-6">
+                <div class="d-num">06</div>
+                <div class="d-icon-wrap"><i class="fas fa-print d-icon"></i></div>
+                <div class="d-title">Papelaria & Aplicações</div>
+                <div class="d-text">Cartão de visita, papel timbrado, envelope, assinatura de email, apresentação corporativa e demais itens essenciais. Sua marca aplicada nos pontos de contato do dia a dia, com coerência impecável.</div>
+                <div class="d-tags">
+                    <span class="d-tag">Cartão de visita</span>
+                    <span class="d-tag">Timbrado</span>
+                    <span class="d-tag">Assinatura de email</span>
+                    <span class="d-tag">Apresentação PPT</span>
+                </div>
+            </div>
+            <div class="d-card col-6">
+                <div class="d-num">07</div>
+                <div class="d-icon-wrap"><i class="fas fa-mobile-alt d-icon"></i></div>
+                <div class="d-title">Identidade Digital & Social</div>
+                <div class="d-text">Templates para Instagram, LinkedIn, WhatsApp Business e Google Meu Negócio. Capas, destaques, stories e posts — tudo alinhado ao brand book para que qualquer post comunique a mesma marca forte.</div>
+                <div class="d-tags">
+                    <span class="d-tag">Instagram</span>
+                    <span class="d-tag">LinkedIn</span>
+                    <span class="d-tag">WhatsApp Business</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROCESSO CRIATIVO -->
+<section class="creative-section" id="processo">
+    <div class="creative-bg-text">CRIAR</div>
+    <div class="creative-inner">
+        <div class="creative-header">
+            <div data-aos="fade-right">
+                <div class="section-label">Processo Criativo</div>
+                <h2 class="section-title">Da estratégia<br><strong>à identidade visual</strong></h2>
+            </div>
+            <div data-aos="fade-left">
+                <p class="creative-desc">Branding não começa pelo desenho. Começa pela estratégia. Só entendendo profundamente quem você é, para quem serve e onde quer chegar é que criamos algo que realmente funciona.</p>
+            </div>
+        </div>
+        <div class="creative-steps">
+            <div class="creative-step" data-aos="fade-up">
+                <div class="step-orb">01</div>
+                <div class="step-title">Brand Discovery</div>
+                <div class="step-text">Imersão profunda no negócio, mercado e concorrência. Descobrimos o que a marca precisa comunicar antes de qualquer traço.</div>
+            </div>
+            <div class="creative-step" data-aos="fade-up" data-aos-delay="80">
+                <div class="step-orb">02</div>
+                <div class="step-title">Posicionamento</div>
+                <div class="step-text">Definimos o território único da marca: propósito, personalidade, promessa e diferenciação. O alicerce estratégico.</div>
+            </div>
+            <div class="creative-step" data-aos="fade-up" data-aos-delay="160">
+                <div class="step-orb">03</div>
+                <div class="step-title">Criação Visual</div>
+                <div class="step-text">Desenvolvemos 3 conceitos visuais distintos. Logo, cores e tipografia em harmonia com a estratégia definida.</div>
+            </div>
+            <div class="creative-step" data-aos="fade-up" data-aos-delay="240">
+                <div class="step-orb">04</div>
+                <div class="step-title">Refinamento</div>
+                <div class="step-text">Com seu feedback, refinamos e aperfeiçoamos o conceito escolhido até atingir a perfeição. Ajustes ilimitados.</div>
+            </div>
+            <div class="creative-step" data-aos="fade-up" data-aos-delay="320">
+                <div class="step-orb">05</div>
+                <div class="step-title">Entrega & Aplicação</div>
+                <div class="step-text">Pacote completo de arquivos, brand book finalizado e todos os materiais prontos para uso imediato.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ANTES / DEPOIS -->
+<section class="comparison-section" id="comparativo">
+    <div class="comparison-inner">
+        <div class="comparison-header" data-aos="fade-up">
+            <div class="section-label">O Impacto Real</div>
+            <h2 class="section-title">Sem branding <strong>vs.</strong> com branding</h2>
+        </div>
+        <div class="comparison-grid" data-aos="fade-up">
+            <!-- Antes -->
+            <div class="comparison-col">
+                <div class="comp-header-row before">
+                    <div class="comp-dot-big red"></div>
+                    <div class="comp-label">Sem Branding Estratégico</div>
+                </div>
+                <div class="comp-items">
+                    <div class="comp-item">
+                        <i class="fas fa-times comp-icon red"></i>
+                        <div class="comp-text">Cliente não lembra do nome da empresa depois do primeiro contato</div>
+                    </div>
+                    <div class="comp-item">
+                        <i class="fas fa-times comp-icon red"></i>
+                        <div class="comp-text">Compete <strong>exclusivamente por preço</strong> — sempre perde para quem cobra menos</div>
+                    </div>
+                    <div class="comp-item">
+                        <i class="fas fa-times comp-icon red"></i>
+                        <div class="comp-text">Comunicação inconsistente: um estilo no Instagram, outro no cartão, outro no site</div>
+                    </div>
+                    <div class="comp-item">
+                        <i class="fas fa-times comp-icon red"></i>
+                        <div class="comp-text">Equipe sem identidade clara, sem senso de pertencimento à cultura</div>
+                    </div>
+                    <div class="comp-item">
+                        <i class="fas fa-times comp-icon red"></i>
+                        <div class="comp-text">Dificuldade de cobrar mais caro, mesmo com qualidade superior</div>
+                    </div>
+                    <div class="comp-item">
+                        <i class="fas fa-times comp-icon red"></i>
+                        <div class="comp-text">Parece menor e menos confiável do que realmente é</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Depois -->
+            <div class="comparison-col">
+                <div class="comp-header-row after">
+                    <div class="comp-dot-big green"></div>
+                    <div class="comp-label">Com Branding BmLev</div>
+                </div>
+                <div class="comp-items" style="background:var(--black);">
+                    <div class="comp-item dark-item">
+                        <i class="fas fa-check comp-icon green"></i>
+                        <div class="comp-text white">Marca memorável que o cliente lembra — e <strong>indica para outros</strong></div>
+                    </div>
+                    <div class="comp-item dark-item">
+                        <i class="fas fa-check comp-icon green"></i>
+                        <div class="comp-text white">Compete por <strong>valor percebido</strong>, não por preço — margem maior, cliente melhor</div>
+                    </div>
+                    <div class="comp-item dark-item">
+                        <i class="fas fa-check comp-icon green"></i>
+                        <div class="comp-text white">Identidade coesa em todos os canais — digital, impresso, redes sociais e presencial</div>
+                    </div>
+                    <div class="comp-item dark-item">
+                        <i class="fas fa-check comp-icon green"></i>
+                        <div class="comp-text white">Equipe alinhada ao propósito, orgulhosa de trabalhar na empresa</div>
+                    </div>
+                    <div class="comp-item dark-item">
+                        <i class="fas fa-check comp-icon green"></i>
+                        <div class="comp-text white">Autoridade visual que <strong>justifica preços premium</strong> e atrai clientes melhores</div>
+                    </div>
+                    <div class="comp-item dark-item">
+                        <i class="fas fa-check comp-icon green"></i>
+                        <div class="comp-text white">Transmite o tamanho, seriedade e qualidade que sua empresa realmente tem</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- RESULTADOS -->
+<section class="results-section" id="resultados">
+    <div class="results-inner">
+        <div class="results-header" data-aos="fade-up">
+            <div class="section-label">O Que os Dados Dizem</div>
+            <h2 class="section-title">Marca forte =<br><strong>negócio mais lucrativo</strong></h2>
+        </div>
+        <div class="stats-row" data-aos="fade-up">
+            <div class="stat-cell">
+                <div class="stat-big" data-count="33">0<span>%</span></div>
+                <div class="stat-sub">Aumento médio no ticket após rebranding</div>
+            </div>
+            <div class="stat-cell">
+                <div class="stat-big" data-count="120">0<span>+</span></div>
+                <div class="stat-sub">Marcas criadas ou reestruturadas</div>
+            </div>
+            <div class="stat-cell">
+                <div class="stat-big">45</div>
+                <div class="stat-sub">Dias em média para entrega completa</div>
+            </div>
+            <div class="stat-cell">
+                <div class="stat-big" data-count="97">0<span>%</span></div>
+                <div class="stat-sub">De aprovação no primeiro conceito apresentado</div>
+            </div>
+        </div>
+
+        <div class="testimonials-grid" data-aos="fade-up">
+            <div class="t-card">
+                <div class="t-quote-mark">"</div>
+                <p class="t-text">Depois do rebranding com a BmLev, consegui aumentar meu preço em 40% e os clientes <strong>nem questionaram</strong>. A marca passou a transmitir o valor real do que eu entrego.</p>
+                <div class="t-author">
+                    <div class="t-avatar">F</div>
+                    <div>
+                        <div class="t-name">Fernanda Costa</div>
+                        <div class="t-role">Arquiteta — Studio FC</div>
+                    </div>
+                </div>
+            </div>
+            <div class="t-card">
+                <div class="t-quote-mark">"</div>
+                <p class="t-text">Tínhamos um produto excelente mas a marca parecia amadora. Depois do branding, fechamos <strong>contratos corporativos</strong> que antes nem conseguíamos chegar para apresentar.</p>
+                <div class="t-author">
+                    <div class="t-avatar">G</div>
+                    <div>
+                        <div class="t-name">Gabriel Mendes</div>
+                        <div class="t-role">CEO — Mendes Tech Solutions</div>
+                    </div>
+                </div>
+            </div>
+            <div class="t-card">
+                <div class="t-quote-mark">"</div>
+                <p class="t-text">O brand book que a BmLev entregou foi um divisor de águas. Nossa equipe de 12 pessoas finalmente comunica a mesma marca. <strong>Parece que crescemos 5 anos em 3 meses.</strong></p>
+                <div class="t-author">
+                    <div class="t-avatar">P</div>
+                    <div>
+                        <div class="t-name">Patricia Alves</div>
+                        <div class="t-role">Diretora — Grupo Alves & Associados</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PREÇOS -->
+<section class="pricing-section" id="planos">
+    <div class="pricing-inner">
+        <div class="pricing-header" data-aos="fade-up">
+            <div class="section-label">Investimento</div>
+            <h2 class="section-title">Planos de <strong>branding</strong></h2>
+        </div>
+        <p class="pricing-subtitle" data-aos="fade-up">Uma marca forte se paga rapidamente. Clientes que investiram em branding aumentaram, em média, seu ticket médio em 33% nos primeiros 12 meses.</p>
+        <div class="pricing-grid">
+            <!-- Essencial -->
+            <div class="p-card" data-aos="fade-up">
+                <div class="p-name">Essencial</div>
+                <div class="p-price">175.000 AOA</div>
+                <div class="p-period">pagamento único</div>
+                <div class="p-scope">Entrega em até 30 dias</div>
+                <p class="p-desc">Para negócios que precisam de uma identidade visual sólida e profissional para se posicionar com credibilidade no mercado.</p>
+                <ul class="p-features">
+                    <li><i class="fas fa-check"></i> Logotipo principal + 2 variações</li>
+                    <li><i class="fas fa-check"></i> Paleta de cores com códigos</li>
+                    <li><i class="fas fa-check"></i> Sistema tipográfico (2 fontes)</li>
+                    <li><i class="fas fa-check"></i> Mini brand book (15 páginas)</li>
+                    <li><i class="fas fa-check"></i> Cartão de visita (arte final)</li>
+                    <li><i class="fas fa-check"></i> Arquivos em AI, PDF, PNG, SVG</li>
+                    <li><i class="fas fa-check"></i> 2 rodadas de revisão</li>
+                    <li class="dim"><i class="fas fa-times"></i> Identidade digital e social</li>
+                    <li class="dim"><i class="fas fa-times"></i> Tom de voz e brand story</li>
+                </ul>
+                <a href="#contato" class="btn-p">Começar com Essencial</a>
+            </div>
+            <!-- Profissional (Featured) -->
+            <div class="p-card featured" data-aos="fade-up" data-aos-delay="100">
+                <div class="p-badge">Mais Completo</div>
+                <div class="p-name">Profissional</div>
+                <div class="p-price">395.000 AOA</div>
+                <div class="p-period">pagamento único</div>
+                <div class="p-scope">Entrega em até 45 dias</div>
+                <p class="p-desc">A identidade de marca completa para quem quer posicionamento sólido, comunicação impecável e autoridade em todos os canais.</p>
+                <ul class="p-features">
+                    <li><i class="fas fa-check"></i> Tudo do plano Essencial</li>
+                    <li><i class="fas fa-check"></i> Brand book completo (40+ páginas)</li>
+                    <li><i class="fas fa-check"></i> Naming e slogan (se necessário)</li>
+                    <li><i class="fas fa-check"></i> Tom de voz e personalidade verbal</li>
+                    <li><i class="fas fa-check"></i> Papelaria completa (5 itens)</li>
+                    <li><i class="fas fa-check"></i> Templates para redes sociais (10 peças)</li>
+                    <li><i class="fas fa-check"></i> Assinatura de email profissional</li>
+                    <li><i class="fas fa-check"></i> Apresentação corporativa (PPT)</li>
+                    <li><i class="fas fa-check"></i> Revisões ilimitadas</li>
+                </ul>
+                <a href="#contato" class="btn-p-feat">Quero o Profissional</a>
+            </div>
+            <!-- Premium -->
+            <div class="p-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="p-name">Premium</div>
+                <div class="p-price">800.000 AOA</div>
+                <div class="p-period">pagamento único ou 3x</div>
+                <div class="p-scope">Entrega em até 60 dias</div>
+                <p class="p-desc">Para empresas que querem rebranding completo ou construção de uma marca corporativa robusta com presença física e digital impecável.</p>
+                <ul class="p-features">
+                    <li><i class="fas fa-check"></i> Tudo do plano Profissional</li>
+                    <li><i class="fas fa-check"></i> Estratégia de marca completa (Brand Strategy)</li>
+                    <li><i class="fas fa-check"></i> Identidade de marca para sub-marcas/produtos</li>
+                    <li><i class="fas fa-check"></i> Aplicações em uniformes e sinalização</li>
+                    <li><i class="fas fa-check"></i> 30 templates de redes sociais</li>
+                    <li><i class="fas fa-check"></i> Guia de fotografia e estilo visual</li>
+                    <li><i class="fas fa-check"></i> Acompanhamento de lançamento da marca</li>
+                    <li><i class="fas fa-check"></i> Suporte pós-entrega por 90 dias</li>
+                </ul>
+                <a href="#contato" class="btn-p">Quero o Premium</a>
+            </div>
+        </div>
+        <p class="pricing-note" data-aos="fade-up"><strong>Todos os projetos incluem uma sessão de briefing estratégico gratuita</strong> — para entender o seu negócio antes de cotar qualquer coisa.</p>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+    <div class="faq-inner">
+        <div class="faq-header" data-aos="fade-up">
+            <div class="section-label">Dúvidas Frequentes</div>
+            <h2 class="section-title">O que você<br><strong>precisa saber</strong></h2>
+        </div>
+        <div class="faq-item" data-aos="fade-up">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                Qual a diferença entre logotipo e identidade visual?
+                <div class="faq-icon"><i class="fas fa-plus"></i></div>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">O logotipo é apenas uma das peças da identidade visual — como uma nota musical é apenas parte de uma sinfonia. Identidade visual é o sistema completo: logo, cores, tipografia, formas, padrões, tom de voz e todas as regras de uso. Uma empresa com logotipo bonito, mas sem sistema de identidade, ainda vai parecer inconsistente e amadora nos pontos de contato.</div>
+            </div>
+        </div>
+        <div class="faq-item" data-aos="fade-up">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                Preciso de branding se minha empresa já tem um logo?
+                <div class="faq-icon"><i class="fas fa-plus"></i></div>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">Ter um logo é o começo, não o fim. Se sua empresa usa cores diferentes em canais distintos, não tem guia de uso da marca, a comunicação parece inconsistente ou o visual não representa mais quem você é — então sim, você precisa de branding estruturado. Em muitos casos, fazemos rebranding total; em outros, basta um redesign e a criação de um sistema ao redor do logo existente.</div>
+            </div>
+        </div>
+        <div class="faq-item" data-aos="fade-up">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                O projeto é feito à distância ou presencial?
+                <div class="faq-icon"><i class="fas fa-plus"></i></div>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">Todo o processo pode ser feito 100% remotamente — e para a maioria dos projetos, isso funciona perfeitamente. Utilizamos videoconferências para briefing e apresentação de conceitos, e compartilhamos todos os materiais em plataformas colaborativas. Se preferir encontros presenciais (para clientes na região de São Paulo), também podemos agendar.</div>
+            </div>
+        </div>
+        <div class="faq-item" data-aos="fade-up">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                Posso pedir alterações nos conceitos apresentados?
+                <div class="faq-icon"><i class="fas fa-plus"></i></div>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">Sim. Os planos Essencial e Profissional incluem rodadas de revisão — sendo o Profissional com revisões ilimitadas até sua aprovação total. Apresentamos sempre pelo menos 2 conceitos visuais distintos, e trabalhamos em cima do que mais conectar com sua visão. O objetivo é que você aprove com orgulho, não com resignação.</div>
+            </div>
+        </div>
+        <div class="faq-item" data-aos="fade-up">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                Os arquivos entregues são meus para sempre?
+                <div class="faq-icon"><i class="fas fa-plus"></i></div>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">Sim, 100%. Ao concluir o projeto e efetuar o pagamento, todos os direitos autorais sobre os arquivos criados são transferidos para você. Você recebe os arquivos editáveis em alta resolução (.AI, .PDF, .SVG, .PNG) e pode usar, modificar e aplicar como quiser. Nenhuma taxa de licença, nenhuma dependência futura da nossa agência.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-section" id="contato">
+    <div class="cta-inner">
+        <div class="cta-block" data-aos="fade-up">
+            <div class="cta-content">
+                <div class="cta-label">
+                    <div class="cta-dot"></div>
+                    Sua Marca Começa Aqui
+                </div>
+                <h2 class="cta-title">
+                    Toda marca memorável<br>
+                    começa com <strong>uma conversa.</strong>
+                </h2>
+                <p class="cta-text">
+                    Quantos clientes você perdeu hoje porque sua marca não inspirou confiança suficiente? Essa é a pergunta que nosso briefing gratuito vai te ajudar a responder — e a resolver.
+                </p>
+            </div>
+            <div class="cta-actions">
+                <a href="https://wa.me/5511999990000?text=Olá!%20Quero%20criar%20ou%20reformular%20minha%20identidade%20de%20marca%20com%20a%20BmLev." target="_blank" class="btn-primary" style="padding:1rem 2rem;font-size:0.9rem;white-space:nowrap;">
+                    <i class="fab fa-whatsapp"></i> Iniciar Briefing Gratuito
+                </a>
+                <a href="mailto:contato@bmlevservices.com.br" class="btn-secondary" style="padding:1rem 2rem;font-size:0.875rem;border-color:rgba(255,255,255,0.2);color:rgba(255,255,255,0.5);white-space:nowrap;">
+                    <i class="fas fa-envelope"></i> Enviar por Email
+                </a>
+                <div class="cta-guarantee">
+                    <i class="fas fa-shield-alt"></i>
+                    Briefing gratuito • Você é dono de todos os arquivos • Sem fidelidade
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-bottom">
+            <div class="footer-copy">© 2025 BmLev Services — Branding & Identidade Visual</div>
+            <div class="footer-links-row">
+                <a href="index.html">Início</a>
+                <a href="index.html#services">Todos os Serviços</a>
+                <a href="index.html#contact">Contato</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/5511999990000?text=Olá!%20Tenho%20interesse%20em%20Branding%20e%20Identidade%20Visual." class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+    AOS.init({ once: true, offset: 80, duration: 750, easing: 'ease-out-cubic' });
+
+    window.addEventListener('scroll', () => document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60));
+
+    function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
+    document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open')));
+
+    // Dropdown menu
+    const servicesMenu = document.getElementById('servicesMenu');
+    if (servicesMenu) {
+        const servicesToggle = servicesMenu.querySelector('a');
+        servicesToggle.addEventListener('click', (e) => {
+            e.preventDefault();
+            servicesMenu.classList.toggle('active');
+        });
+        // Allow dropdown items to navigate normally
+        const dropdownItems = servicesMenu.querySelectorAll('.dropdown-item');
+        dropdownItems.forEach(item => {
+            item.addEventListener('click', () => {
+                servicesMenu.classList.remove('active');
+            });
+        });
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!servicesMenu.contains(e.target)) {
+                servicesMenu.classList.remove('active');
+            }
+        });
+    }
+
+    // Counters
+    const counterObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const target = parseInt(el.getAttribute('data-count'));
+            const span = el.querySelector('span');
+            const suffix = span ? span.textContent : '';
+            let count = 0;
+            const inc = target / 60;
+            const timer = setInterval(() => {
+                count += inc;
+                if (count >= target) {
+                    el.textContent = target;
+                    if (suffix) { const s = document.createElement('span'); s.textContent = suffix; el.appendChild(s); }
+                    clearInterval(timer);
+                } else {
+                    el.textContent = Math.floor(count);
+                    if (suffix) { const s = document.createElement('span'); s.textContent = suffix; el.appendChild(s); }
+                }
+            }, 22);
+            counterObserver.unobserve(el);
+        });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('[data-count]').forEach(c => counterObserver.observe(c));
+
+    // FAQ
+    function toggleFaq(btn) {
+        const item = btn.parentElement;
+        const answer = item.querySelector('.faq-answer');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(i => {
+            i.classList.remove('open');
+            i.querySelector('.faq-answer').style.maxHeight = '0';
+        });
+        if (!isOpen) {
+            item.classList.add('open');
+            answer.style.maxHeight = answer.scrollHeight + 40 + 'px';
+        }
+    }
+</script>
+</body>
+</html>

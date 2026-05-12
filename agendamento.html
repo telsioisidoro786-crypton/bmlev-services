@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BmLev Services — Agende a sua sessão de diagnóstico estratégico gratuita. 45 minutos que podem transformar o seu negócio.">
+    <title>Agendar Consultoria Gratuita — BmLev Services</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
+    <style>
+        /* ===== SISTEMA DE DESIGN ===== */
+        :root {
+            --black:    #0a0a0a;
+            --white:    #ffffff;
+            --gray-100: #f7f7f7;
+            --gray-200: #e8e8e8;
+            --gray-400: #a0a0a0;
+            --gray-600: #555555;
+            --accent:   #0a0a0a;
+            --green:    #4ade80;
+            --step-active-bg: rgba(255,255,255,0.08);
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body {
+            font-family:'DM Sans',sans-serif;
+            background:var(--white);
+            color:var(--black);
+            overflow-x:hidden;
+        }
+        h1,h2,h3,h4 { font-family:'Cormorant Garamond',serif; }
+        ::-webkit-scrollbar { width:4px; }
+        ::-webkit-scrollbar-track { background:var(--white); }
+        ::-webkit-scrollbar-thumb { background:var(--black); }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position:fixed; top:0; left:0; right:0; z-index:1000;
+            padding:1.5rem 0;
+            background:rgba(255,255,255,0.95);
+            backdrop-filter:blur(20px);
+            border-bottom:1px solid transparent;
+            transition:all 0.4s ease;
+        }
+        .navbar.scrolled { padding:1rem 0; border-bottom:1px solid var(--gray-200); }
+        .nav-inner {
+            max-width:1300px; margin:0 auto; padding:0 2rem;
+            display:flex; align-items:center; justify-content:space-between;
+        }
+        .nav-logo {
+            font-family:'Cormorant Garamond',serif;
+            font-size:1.6rem; font-weight:700;
+            color:var(--black); text-decoration:none;
+            letter-spacing:-0.5px; display:flex; align-items:center; height:55px;
+        }
+        .nav-logo img { height:100%; width:auto; }
+        .nav-links { display:flex; gap:2.5rem; list-style:none; }
+        .nav-links a {
+            text-decoration:none; color:var(--gray-600);
+            font-size:0.875rem; font-weight:500; letter-spacing:0.3px;
+            transition:color 0.3s; position:relative;
+        }
+        .nav-links a::after {
+            content:''; position:absolute; bottom:-3px; left:0;
+            width:0; height:1px; background:var(--black); transition:width 0.3s ease;
+        }
+        .nav-links a:hover { color:var(--black); }
+        .nav-links a:hover::after { width:100%; }
+        .nav-cta {
+            background:var(--black); color:var(--white) !important;
+            padding:0.6rem 1.4rem; font-size:0.85rem !important;
+            font-weight:500 !important; letter-spacing:0.5px !important;
+            text-decoration:none; transition:all 0.3s ease; border:1px solid var(--black);
+        }
+        .nav-cta:hover { background:var(--white) !important; color:var(--black) !important; }
+        .nav-cta::after { display:none !important; }
+        .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:4px; }
+        .hamburger span { display:block; width:22px; height:1.5px; background:var(--black); transition:all 0.3s ease; }
+
+        /* Dropdown */
+        .nav-menu-item { position:relative; display:flex; align-items:center; gap:6px; }
+        .nav-menu-item > a { display:flex; align-items:center; gap:6px; }
+        .dropdown-toggle {
+            width:18px; height:18px; display:flex; align-items:center;
+            justify-content:center; font-size:0.65rem; transition:transform 0.3s; color:var(--gray-400);
+        }
+        .nav-menu-item.active .dropdown-toggle { transform:rotate(180deg); color:var(--black); }
+        .dropdown-menu {
+            position:absolute; top:100%; left:0; margin-top:0.8rem;
+            background:var(--white); border:1px solid var(--gray-200);
+            border-radius:8px; padding:0.8rem 0; min-width:240px;
+            box-shadow:0 10px 30px rgba(0,0,0,0.08);
+            opacity:0; visibility:hidden; transform:translateY(-8px);
+            transition:all 0.3s ease; z-index:999;
+        }
+        .nav-menu-item.active .dropdown-menu { opacity:1; visibility:visible; transform:translateY(0); }
+        .dropdown-item {
+            display:flex; align-items:center; gap:12px;
+            padding:0.75rem 1.5rem; color:var(--gray-600);
+            text-decoration:none; font-size:0.85rem; font-weight:500; transition:all 0.2s;
+        }
+        .dropdown-item:hover { background:var(--gray-100); color:var(--black); padding-left:1.8rem; }
+        .dropdown-item i { font-size:0.9rem; color:var(--gray-400); }
+
+        /* ===== HERO AGENDAMENTO ===== */
+        .book-hero {
+            min-height: 52vh;
+            background: var(--black);
+            display: flex; align-items: center;
+            position: relative; overflow: hidden;
+            padding-top: 6rem;
+        }
+        .book-hero-grid {
+            position:absolute; inset:0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+            background-size:60px 60px;
+        }
+        .hero-orb {
+            position:absolute; border-radius:50%;
+            filter:blur(120px); pointer-events:none;
+        }
+        .hero-orb-1 {
+            width:500px; height:500px; background:rgba(255,255,255,0.04);
+            top:-120px; right:-100px;
+            animation:orbFloat 12s ease-in-out infinite;
+        }
+        .hero-orb-2 {
+            width:280px; height:280px; background:rgba(255,255,255,0.03);
+            bottom:-60px; left:8%;
+            animation:orbFloat 16s ease-in-out infinite reverse;
+        }
+        @keyframes orbFloat {
+            0%,100% { transform:translate(0,0); }
+            50% { transform:translate(30px,-40px); }
+        }
+        .book-hero-inner {
+            max-width:1300px; margin:0 auto; padding:4rem 2rem 5rem;
+            position:relative; z-index:2;
+            display:grid; grid-template-columns:1fr 1fr;
+            gap:5rem; align-items:center;
+        }
+        .book-hero-badge {
+            display:inline-flex; align-items:center; gap:8px;
+            background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.12);
+            padding:0.4rem 1rem; font-size:0.72rem; letter-spacing:2px;
+            text-transform:uppercase; color:rgba(255,255,255,0.55); margin-bottom:1.8rem;
+        }
+        .book-hero-badge-dot {
+            width:6px; height:6px; background:#4ade80; border-radius:50%;
+            animation:pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+        .book-hero-title {
+            font-size:clamp(2.8rem,4.5vw,5rem); font-weight:300;
+            color:var(--white); line-height:1.05; letter-spacing:-2px; margin-bottom:1.4rem;
+        }
+        .book-hero-title strong { font-weight:700; display:block; }
+        .book-hero-title em { font-style:italic; color:rgba(255,255,255,0.4); font-weight:300; }
+        .book-hero-desc {
+            font-size:0.97rem; color:rgba(255,255,255,0.45);
+            line-height:1.85; font-weight:300; max-width:420px;
+        }
+
+        /* Caixas de prova social no hero */
+        .book-hero-proof {
+            display:grid; grid-template-columns:1fr 1fr; gap:1rem;
+        }
+        .proof-box {
+            background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.09);
+            padding:1.4rem 1.5rem; backdrop-filter:blur(10px);
+            transition:border-color 0.3s;
+        }
+        .proof-box:hover { border-color:rgba(255,255,255,0.18); }
+        .proof-box.full { grid-column:span 2; display:flex; align-items:center; gap:1rem; }
+        .proof-num {
+            font-family:'Cormorant Garamond',serif;
+            font-size:2.4rem; font-weight:700; color:var(--white);
+            letter-spacing:-1.5px; line-height:1;
+        }
+        .proof-label { font-size:0.65rem; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,0.28); margin-top:0.3rem; }
+        .proof-icon { font-size:1.4rem; color:rgba(255,255,255,0.5); flex-shrink:0; }
+        .proof-text-wrap {}
+        .proof-text { font-size:0.82rem; color:rgba(255,255,255,0.45); line-height:1.6; font-weight:300; }
+        .proof-text strong { color:rgba(255,255,255,0.7); font-weight:600; }
+
+        /* ===== PROGRESSO DE STEPS ===== */
+        .progress-bar-section {
+            background:var(--black);
+            border-top:1px solid rgba(255,255,255,0.06);
+            padding:0;
+        }
+        .progress-bar-inner {
+            max-width:1300px; margin:0 auto; padding:0 2rem;
+            display:flex;
+        }
+        .progress-step {
+            flex:1; padding:1.4rem 2rem;
+            display:flex; align-items:center; gap:1rem;
+            border-right:1px solid rgba(255,255,255,0.06);
+            opacity:0.3; transition:all 0.4s ease; cursor:default;
+            position:relative;
+        }
+        .progress-step:last-child { border-right:none; }
+        .progress-step.active { opacity:1; }
+        .progress-step.done { opacity:0.6; }
+        .progress-step.active::after {
+            content:''; position:absolute; bottom:0; left:0; right:0;
+            height:2px; background:var(--white);
+        }
+        .progress-step.done::after {
+            content:''; position:absolute; bottom:0; left:0; right:0;
+            height:2px; background:rgba(255,255,255,0.3);
+        }
+        .ps-circle {
+            width:34px; height:34px; border-radius:50%;
+            border:1px solid rgba(255,255,255,0.2);
+            display:flex; align-items:center; justify-content:center;
+            font-size:0.8rem; color:rgba(255,255,255,0.5);
+            flex-shrink:0; transition:all 0.4s;
+        }
+        .progress-step.active .ps-circle {
+            border-color:var(--white); background:var(--white); color:var(--black);
+        }
+        .progress-step.done .ps-circle {
+            border-color:rgba(255,255,255,0.4); background:rgba(255,255,255,0.1);
+            color:var(--white);
+        }
+        .ps-info {}
+        .ps-num { font-size:0.58rem; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,0.25); margin-bottom:2px; }
+        .ps-label { font-size:0.82rem; font-weight:600; color:rgba(255,255,255,0.8); }
+        .progress-step.active .ps-label { color:var(--white); }
+
+        /* ===== ÁREA PRINCIPAL DO AGENDAMENTO ===== */
+        .booking-main {
+            background:var(--gray-100);
+            padding:5rem 0 7rem;
+            min-height:70vh;
+        }
+        .booking-inner {
+            max-width:1300px; margin:0 auto; padding:0 2rem;
+        }
+
+        /* Container de step */
+        .step-panel {
+            display:none; animation:stepIn 0.45s ease forwards;
+        }
+        .step-panel.active { display:block; }
+        @keyframes stepIn {
+            from { opacity:0; transform:translateY(18px); }
+            to   { opacity:1; transform:translateY(0); }
+        }
+
+        /* ---- STEP HEADER ---- */
+        .step-head {
+            margin-bottom:3rem;
+        }
+        .step-head-label {
+            font-size:0.68rem; letter-spacing:3px; text-transform:uppercase;
+            color:var(--gray-400); font-weight:600; margin-bottom:0.6rem;
+        }
+        .step-head-title {
+            font-size:clamp(2rem,3.5vw,3rem); font-weight:300;
+            letter-spacing:-1.5px; line-height:1.1; color:var(--black);
+        }
+        .step-head-title strong { font-weight:700; }
+        .step-head-sub {
+            font-size:0.9rem; color:var(--gray-600); font-weight:300;
+            margin-top:0.6rem; line-height:1.7;
+        }
+
+        /* ===== STEP 1 — SERVIÇO ===== */
+        .service-cards-grid {
+            display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+            background:var(--gray-200); border:1px solid var(--gray-200);
+        }
+        .service-option {
+            background:var(--white); padding:2.2rem 2rem;
+            cursor:pointer; transition:all 0.3s ease;
+            position:relative; overflow:hidden;
+            border:2px solid transparent; outline:none;
+        }
+        .service-option::before {
+            content:''; position:absolute; bottom:0; left:0;
+            width:100%; height:0; background:var(--black);
+            transition:height 0.4s ease; z-index:0;
+        }
+        .service-option:hover::before,
+        .service-option.selected::before { height:100%; }
+        .service-option * { position:relative; z-index:1; }
+        .service-option:hover .svc-icon,
+        .service-option:hover .svc-title,
+        .service-option:hover .svc-desc,
+        .service-option.selected .svc-icon,
+        .service-option.selected .svc-title,
+        .service-option.selected .svc-desc { color:var(--white) !important; }
+        .service-option:hover .svc-icon-wrap,
+        .service-option.selected .svc-icon-wrap { background:rgba(255,255,255,0.1); }
+        .svc-option-check {
+            position:absolute; top:1rem; right:1rem; z-index:2;
+            width:22px; height:22px; border-radius:50%;
+            background:var(--white); border:1px solid var(--gray-200);
+            display:flex; align-items:center; justify-content:center;
+            font-size:0.6rem; color:var(--black);
+            opacity:0; transition:all 0.3s;
+        }
+        .service-option.selected .svc-option-check { opacity:1; }
+        .svc-icon-wrap {
+            width:48px; height:48px; background:var(--gray-100);
+            display:flex; align-items:center; justify-content:center;
+            font-size:1.1rem; color:var(--black);
+            margin-bottom:1.2rem; transition:all 0.4s;
+        }
+        .svc-num {
+            font-family:'Cormorant Garamond',serif; font-size:0.8rem;
+            color:var(--gray-400); letter-spacing:2px; margin-bottom:1.5rem; transition:color 0.4s;
+        }
+        .service-option:hover .svc-num,
+        .service-option.selected .svc-num { color:rgba(255,255,255,0.4); }
+        .svc-title {
+            font-family:'Cormorant Garamond',serif;
+            font-size:1.25rem; font-weight:600; color:var(--black);
+            margin-bottom:0.5rem; transition:color 0.4s;
+        }
+        .svc-desc {
+            font-size:0.8rem; color:var(--gray-600);
+            line-height:1.7; font-weight:300; transition:color 0.4s;
+        }
+        .svc-duration {
+            display:inline-flex; align-items:center; gap:5px;
+            font-size:0.65rem; letter-spacing:1.5px; text-transform:uppercase;
+            margin-top:1.2rem; color:var(--gray-400); font-weight:600;
+            transition:color 0.4s;
+        }
+        .service-option:hover .svc-duration,
+        .service-option.selected .svc-duration { color:rgba(255,255,255,0.4); }
+
+        /* ===== STEP 2 — CALENDÁRIO ===== */
+        .calendar-layout {
+            display:grid; grid-template-columns:1fr 380px; gap:3rem; align-items:start;
+        }
+
+        /* Calendário principal */
+        .cal-wrap {
+            background:var(--white); border:1px solid var(--gray-200);
+        }
+        .cal-header {
+            display:flex; align-items:center; justify-content:space-between;
+            padding:1.5rem 2rem; border-bottom:1px solid var(--gray-200);
+        }
+        .cal-month {
+            font-family:'Cormorant Garamond',serif;
+            font-size:1.6rem; font-weight:600; letter-spacing:-0.5px;
+        }
+        .cal-nav {
+            display:flex; gap:0.5rem;
+        }
+        .cal-nav-btn {
+            width:36px; height:36px; background:transparent;
+            border:1px solid var(--gray-200); cursor:pointer;
+            display:flex; align-items:center; justify-content:center;
+            font-size:0.75rem; color:var(--gray-600);
+            transition:all 0.3s;
+        }
+        .cal-nav-btn:hover { background:var(--black); color:var(--white); border-color:var(--black); }
+
+        .cal-grid {
+            padding:1.5rem 2rem 2rem;
+        }
+        .cal-weekdays {
+            display:grid; grid-template-columns:repeat(7,1fr);
+            margin-bottom:0.6rem;
+        }
+        .cal-wd {
+            text-align:center; font-size:0.65rem; letter-spacing:2px;
+            text-transform:uppercase; color:var(--gray-400); font-weight:600;
+            padding:0.5rem 0;
+        }
+        .cal-days {
+            display:grid; grid-template-columns:repeat(7,1fr); gap:2px;
+        }
+        .cal-day {
+            aspect-ratio:1; display:flex; align-items:center; justify-content:center;
+            font-size:0.85rem; font-weight:500; cursor:pointer;
+            border:1px solid transparent; transition:all 0.2s;
+            color:var(--black); position:relative;
+        }
+        .cal-day.empty { cursor:default; }
+        .cal-day.past { color:var(--gray-200); cursor:not-allowed; pointer-events:none; }
+        .cal-day.today { font-weight:700; border-color:var(--gray-400); }
+        .cal-day.weekend:not(.past) { color:var(--gray-400); }
+        .cal-day.unavailable { color:var(--gray-200); cursor:not-allowed; pointer-events:none; text-decoration:line-through; }
+        .cal-day.available:hover { background:var(--gray-100); border-color:var(--gray-200); }
+        .cal-day.selected { background:var(--black); color:var(--white); border-color:var(--black); }
+        .cal-day.has-slots::after {
+            content:''; position:absolute; bottom:3px; left:50%;
+            transform:translateX(-50%); width:4px; height:4px;
+            background:var(--green); border-radius:50%;
+        }
+        .cal-day.selected::after { background:rgba(255,255,255,0.6); }
+
+        /* Legenda */
+        .cal-legend {
+            display:flex; gap:1.5rem; padding:0 2rem 1.5rem;
+            border-top:1px solid var(--gray-200); padding-top:1.2rem;
+        }
+        .cal-legend-item {
+            display:flex; align-items:center; gap:6px;
+            font-size:0.68rem; color:var(--gray-400); font-weight:500;
+        }
+        .legend-dot {
+            width:8px; height:8px; border-radius:50%;
+        }
+        .legend-dot.available { background:var(--green); }
+        .legend-dot.selected  { background:var(--black); }
+        .legend-dot.unavail   { background:var(--gray-200); }
+
+        /* Horários */
+        .time-wrap {
+            background:var(--white); border:1px solid var(--gray-200);
+        }
+        .time-header {
+            padding:1.5rem 2rem; border-bottom:1px solid var(--gray-200);
+        }
+        .time-date-display {
+            font-family:'Cormorant Garamond',serif;
+            font-size:1.3rem; font-weight:600; color:var(--black); margin-bottom:0.2rem;
+        }
+        .time-header-sub {
+            font-size:0.72rem; color:var(--gray-400); letter-spacing:1px; text-transform:uppercase;
+        }
+        .time-slots {
+            padding:1.2rem; display:flex; flex-direction:column; gap:0.5rem;
+            max-height:420px; overflow-y:auto;
+        }
+        .time-slots::-webkit-scrollbar { width:3px; }
+        .time-slots::-webkit-scrollbar-thumb { background:var(--gray-200); }
+        .time-slot {
+            padding:0.85rem 1.2rem; border:1px solid var(--gray-200);
+            cursor:pointer; transition:all 0.25s; display:flex;
+            align-items:center; justify-content:space-between;
+            background:var(--white);
+        }
+        .time-slot:hover { border-color:var(--black); background:var(--gray-100); }
+        .time-slot.selected { background:var(--black); color:var(--white); border-color:var(--black); }
+        .time-slot-time { font-size:0.9rem; font-weight:600; }
+        .time-slot-tag {
+            font-size:0.6rem; letter-spacing:1.5px; text-transform:uppercase;
+            color:var(--gray-400); font-weight:600;
+        }
+        .time-slot.selected .time-slot-tag { color:rgba(255,255,255,0.45); }
+        .time-slot-arrow { font-size:0.65rem; opacity:0; transition:opacity 0.2s; }
+        .time-slot:hover .time-slot-arrow,
+        .time-slot.selected .time-slot-arrow { opacity:1; }
+
+        .time-empty {
+            padding:3rem; text-align:center;
+            color:var(--gray-400); font-size:0.85rem; font-weight:300;
+        }
+        .time-empty i { font-size:1.5rem; display:block; margin-bottom:0.8rem; color:var(--gray-200); }
+
+        /* ===== STEP 3 — DADOS PESSOAIS ===== */
+        .form-layout {
+            display:grid; grid-template-columns:1fr 380px; gap:3rem; align-items:start;
+        }
+        .booking-form {
+            background:var(--white); border:1px solid var(--gray-200); padding:3rem;
+        }
+        .form-row-2 { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem; }
+        .bk-form-group { margin-bottom:1.2rem; }
+        .bk-form-group label {
+            display:block; font-size:0.72rem; letter-spacing:1.5px;
+            text-transform:uppercase; color:var(--gray-600);
+            margin-bottom:0.5rem; font-weight:600;
+        }
+        .bk-form-group input,
+        .bk-form-group select,
+        .bk-form-group textarea {
+            width:100%; padding:0.9rem 1.1rem;
+            background:var(--white); border:1px solid var(--gray-200);
+            font-family:'DM Sans',sans-serif; font-size:0.9rem; color:var(--black);
+            outline:none; transition:border-color 0.3s ease;
+        }
+        .bk-form-group input:focus,
+        .bk-form-group select:focus,
+        .bk-form-group textarea:focus { border-color:var(--black); }
+        .bk-form-group textarea { resize:vertical; min-height:110px; }
+        .bk-form-group .field-hint {
+            font-size:0.7rem; color:var(--gray-400); margin-top:0.4rem; font-weight:300;
+        }
+
+        /* Checkbox personalizado */
+        .bk-checkbox {
+            display:flex; align-items:flex-start; gap:0.8rem; cursor:pointer; margin-top:1rem;
+        }
+        .bk-checkbox input { display:none; }
+        .bk-check-box {
+            width:18px; height:18px; border:1px solid var(--gray-400);
+            flex-shrink:0; margin-top:2px; display:flex; align-items:center;
+            justify-content:center; font-size:0.6rem; color:var(--white);
+            transition:all 0.25s;
+        }
+        .bk-checkbox input:checked + .bk-check-box { background:var(--black); border-color:var(--black); }
+        .bk-checkbox-label { font-size:0.8rem; color:var(--gray-600); line-height:1.6; font-weight:300; }
+        .bk-checkbox-label a { color:var(--black); font-weight:500; }
+
+        /* Painel lateral de resumo */
+        .booking-summary {
+            background:var(--black); padding:2.5rem;
+            position:sticky; top:120px;
+        }
+        .bs-header {
+            font-size:0.65rem; letter-spacing:3px; text-transform:uppercase;
+            color:rgba(255,255,255,0.3); margin-bottom:1.8rem; font-weight:600;
+        }
+        .bs-item {
+            display:flex; align-items:flex-start; gap:1rem;
+            margin-bottom:1.5rem; padding-bottom:1.5rem;
+            border-bottom:1px solid rgba(255,255,255,0.07);
+        }
+        .bs-item:last-of-type { border-bottom:none; margin-bottom:2rem; }
+        .bs-icon {
+            width:36px; height:36px; background:rgba(255,255,255,0.06);
+            border:1px solid rgba(255,255,255,0.1); display:flex; align-items:center;
+            justify-content:center; font-size:0.85rem; color:rgba(255,255,255,0.5);
+            flex-shrink:0;
+        }
+        .bs-item-label {
+            font-size:0.6rem; letter-spacing:1.5px; text-transform:uppercase;
+            color:rgba(255,255,255,0.25); margin-bottom:0.2rem;
+        }
+        .bs-item-value {
+            font-size:0.9rem; font-weight:500; color:rgba(255,255,255,0.75);
+        }
+        .bs-item-value.empty { color:rgba(255,255,255,0.2); font-style:italic; font-weight:300; font-size:0.82rem; }
+
+        /* Tag FREE */
+        .bs-free-tag {
+            display:flex; align-items:center; gap:0.8rem;
+            padding:1.2rem 1.5rem;
+            background:rgba(74,222,128,0.08); border:1px solid rgba(74,222,128,0.2);
+            margin-bottom:2rem;
+        }
+        .bs-free-icon { font-size:1rem; color:#4ade80; }
+        .bs-free-text { font-size:0.78rem; color:rgba(255,255,255,0.5); line-height:1.5; font-weight:300; }
+        .bs-free-text strong { color:#4ade80; font-weight:700; }
+
+        /* Botões de navegação */
+        .step-nav {
+            display:flex; align-items:center; justify-content:space-between;
+            gap:1rem; margin-top:2.5rem;
+        }
+        .btn-prev {
+            background:transparent; border:1px solid var(--gray-200);
+            color:var(--gray-600); padding:0.85rem 1.8rem;
+            font-family:'DM Sans',sans-serif; font-size:0.85rem; font-weight:500;
+            cursor:pointer; transition:all 0.3s; display:flex; align-items:center; gap:8px;
+        }
+        .btn-prev:hover { border-color:var(--black); color:var(--black); }
+        .btn-next {
+            background:var(--black); color:var(--white);
+            padding:0.9rem 2.2rem; border:1px solid var(--black);
+            font-family:'DM Sans',sans-serif; font-size:0.875rem; font-weight:600;
+            cursor:pointer; transition:all 0.3s; display:flex; align-items:center; gap:10px;
+            letter-spacing:0.3px;
+        }
+        .btn-next:hover { background:transparent; color:var(--black); }
+        .btn-next:disabled { opacity:0.35; pointer-events:none; }
+
+        /* ===== STEP 4 — CONFIRMAÇÃO ===== */
+        .confirm-layout {
+            display:grid; grid-template-columns:1fr 380px; gap:3rem;
+        }
+        .confirm-box {
+            background:var(--white); border:1px solid var(--gray-200); padding:3rem;
+        }
+        .confirm-title {
+            font-size:0.68rem; letter-spacing:3px; text-transform:uppercase;
+            color:var(--gray-400); font-weight:600; margin-bottom:0.6rem;
+        }
+        .confirm-heading {
+            font-family:'Cormorant Garamond',serif;
+            font-size:1.8rem; font-weight:600; margin-bottom:1.5rem; letter-spacing:-0.5px;
+        }
+        .confirm-table { width:100%; border-collapse:collapse; margin-bottom:2rem; }
+        .confirm-table tr { border-bottom:1px solid var(--gray-200); }
+        .confirm-table tr:last-child { border-bottom:none; }
+        .confirm-table td { padding:1rem 0; font-size:0.88rem; vertical-align:top; }
+        .confirm-table td:first-child {
+            font-size:0.65rem; letter-spacing:2px; text-transform:uppercase;
+            color:var(--gray-400); font-weight:600; width:35%; padding-right:1.5rem;
+        }
+        .confirm-table td:last-child { color:var(--black); font-weight:500; }
+        .confirm-note {
+            font-size:0.8rem; color:var(--gray-600); line-height:1.7;
+            font-weight:300; padding:1.2rem 1.5rem;
+            background:var(--gray-100); border-left:3px solid var(--black);
+        }
+
+        /* Botões de confirmação final */
+        .confirm-actions { display:flex; flex-direction:column; gap:1rem; margin-top:2rem; }
+        .btn-confirm-wa {
+            background:var(--black); color:var(--white);
+            padding:1rem 2rem; border:1px solid var(--black);
+            font-family:'DM Sans',sans-serif; font-size:0.9rem; font-weight:600;
+            cursor:pointer; transition:all 0.35s; display:flex;
+            align-items:center; justify-content:center; gap:10px;
+            text-decoration:none; letter-spacing:0.3px;
+        }
+        .btn-confirm-wa:hover { background:#25D366; border-color:#25D366; }
+        .btn-confirm-wa i.fab { font-size:1.1rem; }
+        .btn-confirm-email {
+            background:transparent; color:var(--black);
+            padding:0.9rem 2rem; border:1px solid var(--gray-200);
+            font-family:'DM Sans',sans-serif; font-size:0.875rem; font-weight:500;
+            cursor:pointer; transition:all 0.3s; display:flex;
+            align-items:center; justify-content:center; gap:10px;
+        }
+        .btn-confirm-email:hover { border-color:var(--black); }
+
+        /* ===== STEP 5 — SUCESSO ===== */
+        .success-panel {
+            min-height:50vh; display:flex; align-items:center; justify-content:center;
+        }
+        .success-box {
+            max-width:620px; text-align:center; padding:4rem 3rem;
+            background:var(--white); border:1px solid var(--gray-200);
+        }
+        .success-icon {
+            width:72px; height:72px; background:var(--black); border-radius:50%;
+            display:flex; align-items:center; justify-content:center;
+            font-size:1.6rem; color:var(--white); margin:0 auto 2rem;
+            animation:successPop 0.6s cubic-bezier(.34,1.56,.64,1) forwards;
+        }
+        @keyframes successPop {
+            from { transform:scale(0); opacity:0; }
+            to   { transform:scale(1); opacity:1; }
+        }
+        .success-title {
+            font-family:'Cormorant Garamond',serif;
+            font-size:2.4rem; font-weight:600; letter-spacing:-1px; margin-bottom:1rem;
+        }
+        .success-desc {
+            font-size:0.92rem; color:var(--gray-600); line-height:1.8;
+            font-weight:300; margin-bottom:2.5rem;
+        }
+        .success-details {
+            display:flex; flex-direction:column; gap:0.6rem;
+            background:var(--gray-100); padding:1.5rem 2rem; margin-bottom:2rem;
+            text-align:left;
+        }
+        .success-detail-row {
+            display:flex; align-items:center; gap:1rem;
+            font-size:0.85rem; color:var(--gray-600);
+        }
+        .success-detail-row i { font-size:0.85rem; color:var(--gray-400); width:14px; }
+        .success-btns { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+        .btn-success-home {
+            background:var(--black); color:var(--white);
+            padding:0.85rem 1.8rem; text-decoration:none;
+            font-size:0.875rem; font-weight:600; display:inline-flex; align-items:center; gap:8px;
+            transition:all 0.3s; border:1px solid var(--black);
+        }
+        .btn-success-home:hover { background:transparent; color:var(--black); }
+        .btn-success-wa {
+            background:transparent; color:var(--black);
+            padding:0.85rem 1.8rem; text-decoration:none;
+            font-size:0.875rem; font-weight:500; display:inline-flex; align-items:center; gap:8px;
+            transition:all 0.3s; border:1px solid var(--gray-200);
+        }
+        .btn-success-wa:hover { border-color:#25D366; color:#25D366; }
+
+        /* ===== SECTION BENEFÍCIOS ===== */
+        .benefits-section {
+            padding:6rem 0; background:var(--white);
+            border-top:1px solid var(--gray-200);
+        }
+        .benefits-inner {
+            max-width:1300px; margin:0 auto; padding:0 2rem;
+        }
+        .benefits-header { text-align:center; margin-bottom:4rem; }
+        .section-label {
+            font-size:0.72rem; letter-spacing:3px; text-transform:uppercase;
+            color:var(--gray-400); font-weight:600; margin-bottom:0.8rem;
+        }
+        .section-title {
+            font-size:clamp(2.2rem,3.5vw,3.5rem); font-weight:300;
+            letter-spacing:-1.5px; line-height:1.1;
+        }
+        .section-title strong { font-weight:700; }
+        .benefits-grid {
+            display:grid; grid-template-columns:repeat(4,1fr);
+            gap:0; border:1px solid var(--gray-200);
+        }
+        .benefit-card {
+            padding:2.5rem 2rem; border-right:1px solid var(--gray-200);
+            transition:all 0.35s; position:relative; overflow:hidden;
+        }
+        .benefit-card:last-child { border-right:none; }
+        .benefit-card::before {
+            content:''; position:absolute; bottom:0; left:0;
+            width:100%; height:0; background:var(--black); transition:height 0.4s; z-index:0;
+        }
+        .benefit-card:hover::before { height:100%; }
+        .benefit-card * { position:relative; z-index:1; }
+        .benefit-card:hover .benefit-icon,
+        .benefit-card:hover .benefit-title,
+        .benefit-card:hover .benefit-desc { color:var(--white) !important; }
+        .benefit-card:hover .benefit-icon { background:rgba(255,255,255,0.1); }
+        .benefit-icon {
+            width:48px; height:48px; background:var(--gray-100);
+            display:flex; align-items:center; justify-content:center;
+            font-size:1.1rem; color:var(--black); margin-bottom:1.5rem; transition:all 0.4s;
+        }
+        .benefit-title {
+            font-family:'Cormorant Garamond',serif;
+            font-size:1.2rem; font-weight:600; margin-bottom:0.6rem; transition:color 0.4s;
+        }
+        .benefit-desc {
+            font-size:0.82rem; color:var(--gray-600);
+            line-height:1.7; font-weight:300; transition:color 0.4s;
+        }
+
+        /* ===== TESTEMUNHOS ===== */
+        .testimonials-strip {
+            padding:5rem 0; background:var(--gray-100);
+        }
+        .test-inner {
+            max-width:1300px; margin:0 auto; padding:0 2rem;
+        }
+        .test-strip-grid {
+            display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem;
+        }
+        .test-card {
+            background:var(--white); border:1px solid var(--gray-200);
+            padding:2.2rem; transition:all 0.3s;
+        }
+        .test-card:hover { transform:translateY(-4px); box-shadow:0 20px 50px rgba(0,0,0,0.06); }
+        .test-quote {
+            font-family:'Cormorant Garamond',serif; font-size:2.8rem;
+            line-height:1; color:var(--gray-200); margin-bottom:0.8rem;
+        }
+        .test-text { font-size:0.88rem; color:var(--gray-600); line-height:1.8; font-weight:300; margin-bottom:1.8rem; }
+        .test-author { display:flex; align-items:center; gap:0.9rem; }
+        .test-avatar {
+            width:40px; height:40px; background:var(--black); border-radius:50%;
+            display:flex; align-items:center; justify-content:center;
+            color:var(--white); font-family:'Cormorant Garamond',serif;
+            font-size:1rem; font-weight:700;
+        }
+        .test-name { font-size:0.88rem; font-weight:600; }
+        .test-role { font-size:0.75rem; color:var(--gray-400); font-weight:300; }
+
+        /* ===== FAQ ===== */
+        .faq-section { padding:6rem 0; background:var(--white); }
+        .faq-inner { max-width:900px; margin:0 auto; padding:0 2rem; }
+        .faq-header { text-align:center; margin-bottom:3.5rem; }
+        .faq-item {
+            border-bottom:1px solid var(--gray-200); overflow:hidden;
+        }
+        .faq-question {
+            display:flex; align-items:center; justify-content:space-between;
+            padding:1.4rem 0; cursor:pointer; gap:1.5rem;
+            font-size:0.95rem; font-weight:500; color:var(--black);
+            transition:color 0.3s; user-select:none;
+        }
+        .faq-question:hover { color:var(--gray-600); }
+        .faq-toggle {
+            width:28px; height:28px; flex-shrink:0;
+            background:var(--gray-100); display:flex; align-items:center;
+            justify-content:center; font-size:0.7rem; transition:all 0.35s;
+        }
+        .faq-item.open .faq-toggle { background:var(--black); color:var(--white); transform:rotate(45deg); }
+        .faq-answer {
+            max-height:0; overflow:hidden; transition:max-height 0.4s ease;
+        }
+        .faq-answer-inner {
+            font-size:0.88rem; color:var(--gray-600); line-height:1.8;
+            font-weight:300; padding-bottom:1.5rem;
+        }
+
+        /* ===== FOOTER ===== */
+        footer { background:var(--black); padding:5rem 0 2rem; }
+        .footer-inner { max-width:1300px; margin:0 auto; padding:0 2rem; }
+        .footer-top {
+            display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:4rem;
+            padding-bottom:4rem; border-bottom:1px solid rgba(255,255,255,0.06); margin-bottom:2.5rem;
+        }
+        .footer-brand-name {
+            font-family:'Cormorant Garamond',serif; font-size:1.8rem; font-weight:700;
+            color:var(--white); margin-bottom:1rem;
+        }
+        .footer-tagline { font-size:0.85rem; color:rgba(255,255,255,0.35); line-height:1.7; max-width:260px; margin-bottom:2rem; font-weight:300; }
+        .footer-socials { display:flex; gap:0.8rem; }
+        .social-btn {
+            width:36px; height:36px; background:rgba(255,255,255,0.06);
+            border:1px solid rgba(255,255,255,0.1); display:flex; align-items:center;
+            justify-content:center; color:rgba(255,255,255,0.5); font-size:0.85rem;
+            text-decoration:none; transition:all 0.3s;
+        }
+        .social-btn:hover { background:var(--white); color:var(--black); border-color:var(--white); }
+        .footer-col-title { font-size:0.75rem; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,0.3); margin-bottom:1.5rem; font-weight:600; }
+        .footer-links { list-style:none; display:flex; flex-direction:column; gap:0.7rem; }
+        .footer-links a { font-size:0.875rem; color:rgba(255,255,255,0.45); text-decoration:none; font-weight:300; transition:color 0.3s; }
+        .footer-links a:hover { color:var(--white); }
+        .footer-bottom { display:flex; align-items:center; justify-content:space-between; }
+        .footer-copy { font-size:0.78rem; color:rgba(255,255,255,0.2); }
+        .footer-legal { display:flex; gap:1.5rem; }
+        .footer-legal a { font-size:0.78rem; color:rgba(255,255,255,0.2); text-decoration:none; transition:color 0.3s; }
+        .footer-legal a:hover { color:rgba(255,255,255,0.5); }
+
+        /* ===== WHATSAPP FLOAT ===== */
+        .whatsapp-float {
+            position:fixed; bottom:2rem; right:2rem;
+            width:52px; height:52px; background:var(--black);
+            border:1px solid rgba(255,255,255,0.1);
+            display:flex; align-items:center; justify-content:center;
+            color:var(--white); font-size:1.3rem; text-decoration:none;
+            z-index:999; transition:all 0.3s ease;
+            box-shadow:0 8px 30px rgba(0,0,0,0.3);
+        }
+        .whatsapp-float:hover { transform:scale(1.1); background:#25D366; }
+
+        /* ===== RESPONSIVE ===== */
+        @media(max-width:1024px){
+            .book-hero-inner { grid-template-columns:1fr; gap:3rem; }
+            .book-hero-proof { grid-template-columns:1fr 1fr; }
+            .calendar-layout,
+            .form-layout,
+            .confirm-layout { grid-template-columns:1fr; }
+            .booking-summary { position:static; }
+            .progress-bar-inner { flex-wrap:wrap; }
+            .progress-step { flex:0 0 50%; }
+            .benefits-grid { grid-template-columns:1fr 1fr; }
+            .benefit-card:nth-child(2) { border-right:none; }
+            .test-strip-grid { grid-template-columns:1fr; }
+            .footer-top { grid-template-columns:1fr 1fr; gap:2.5rem; }
+        }
+        @media(max-width:768px){
+            .nav-links { display:none; }
+            .hamburger { display:flex; }
+            .nav-links.open {
+                display:flex; flex-direction:column;
+                position:fixed; top:0; left:0; right:0; bottom:0;
+                background:var(--white); align-items:center; justify-content:center;
+                gap:2rem; z-index:999;
+            }
+            .nav-links.open a { font-size:1.5rem; }
+            .service-cards-grid { grid-template-columns:1fr; }
+            .form-row-2 { grid-template-columns:1fr; }
+            .progress-step { flex:0 0 100%; }
+            .benefits-grid { grid-template-columns:1fr; }
+            .benefit-card { border-right:none !important; border-bottom:1px solid var(--gray-200); }
+            .step-nav { flex-direction:column-reverse; }
+            .btn-next,.btn-prev { width:100%; justify-content:center; }
+            .footer-top { grid-template-columns:1fr; gap:2rem; }
+            .footer-bottom { flex-direction:column; gap:1rem; text-align:center; }
+            .success-btns { flex-direction:column; }
+            .btn-success-home,.btn-success-wa { justify-content:center; }
+        }
+    
+        /* ===== TOPNAV UNIVERSAL ===== */
+        .navbar { padding: 1.15rem 0; }
+        .nav-inner { max-width: 1320px; }
+        .nav-logo span { font-weight: 300; }
+        .nav-links { align-items: center; gap: 1.4rem; }
+        .nav-menu-item { position: relative; display: flex; align-items: center; }
+        .nav-dropdown-trigger {
+            display: inline-flex; align-items: center; gap: 0.45rem;
+            border: 0; background: transparent; color: var(--gray-600);
+            font: inherit; font-size: 0.875rem; font-weight: 500;
+            letter-spacing: 0.3px; cursor: pointer; padding: 0;
+            transition: color 0.3s ease;
+        }
+        .nav-dropdown-trigger:hover { color: var(--black); }
+        .nav-dropdown-trigger .dropdown-toggle { color: var(--gray-400); }
+        .nav-menu-item.active .nav-dropdown-trigger,
+        .nav-menu-item.active .dropdown-toggle { color: var(--black); }
+        .dropdown-menu {
+            position: absolute; top: calc(100% + 0.95rem); left: 0;
+            min-width: 260px; padding: 0.55rem; background: var(--white);
+            border: 1px solid var(--gray-200); border-radius: 8px;
+            box-shadow: 0 16px 42px rgba(0,0,0,0.09);
+            opacity: 0; visibility: hidden; transform: translateY(-8px);
+            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+            z-index: 1001;
+        }
+        .services-dropdown { min-width: 540px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.25rem; }
+        .areas-dropdown { min-width: 230px; }
+        .nav-menu-item.active .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-item {
+            display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 0.95rem;
+            color: var(--gray-600); text-decoration: none; border-radius: 6px;
+            font-size: 0.86rem; font-weight: 500; transition: background 0.25s ease, color 0.25s ease;
+        }
+        .dropdown-item::after { display: none !important; }
+        .dropdown-item i { width: 1rem; text-align: center; color: var(--gray-400); font-size: 0.9rem; }
+        .dropdown-item:hover { background: var(--gray-100); color: var(--black); }
+        .dropdown-item:hover i { color: var(--black); }
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .nav-links.open {
+                display: flex; flex-direction: column; position: fixed; inset: 0;
+                background: var(--white); align-items: stretch; justify-content: center;
+                gap: 0.75rem; z-index: 999; padding: 5rem 2rem;
+            }
+            .nav-links.open > li { width: min(100%, 360px); margin: 0 auto; }
+            .nav-links.open a,
+            .nav-links.open .nav-dropdown-trigger { font-size: 1.15rem; color: var(--black); width: 100%; justify-content: space-between; }
+            .nav-links.open .dropdown-menu { position: static; display: none; min-width: 0; width: 100%; box-shadow: none; border: 0; border-radius: 0; padding: 0.35rem 0 0 0; margin: 0; opacity: 1; visibility: visible; transform: none; }
+            .nav-links.open .nav-menu-item.active .dropdown-menu { display: grid; }
+            .nav-links.open .services-dropdown { grid-template-columns: 1fr; }
+            .nav-links.open .dropdown-item { font-size: 0.95rem; padding: 0.7rem 0.8rem; }
+            .nav-cta { display: inline-flex; justify-content: center; width: 100%; }
+        }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+    <div class="nav-inner">
+        <a href="index.html" class="nav-logo"><img src="assets/images/logo-principal.png" alt="BmLev"></a>
+        <ul class="nav-links" id="navLinks">
+            <li class="nav-menu-item" id="servicesMenu">
+                <a href="#services">
+                    Serviços
+                    <span class="dropdown-toggle"><i class="fas fa-chevron-down"></i></span>
+                </a>
+                <div class="dropdown-menu">
+                    <a href="marketing.html" class="dropdown-item">
+                        <i class="fas fa-bullseye"></i>
+                        <span>Marketing Digital</span>
+                    </a>
+                    <a href="consultoria.html" class="dropdown-item">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Consultoria Empresarial</span>
+                    </a>
+                    <a href="branding.html" class="dropdown-item">
+                        <i class="fas fa-palette"></i>
+                        <span>Branding & Identidade</span>
+                    </a>
+                    <a href="web.html" class="dropdown-item">
+                        <i class="fas fa-code"></i>
+                        <span>Desenvolvimento Web</span>
+                    </a>
+                    <a href="trafego.html" class="dropdown-item">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Gestão de Tráfego</span>
+                    </a>
+                    <a href="automacao.html" class="dropdown-item">
+                        <i class="fas fa-cogs"></i>
+                        <span>Automação & TI</span>
+                    </a>
+                </div>
+            </li>
+            <li><a href="#about">Sobre</a></li>
+            <li><a href="#team">Equipa</a></li>
+            <li><a href="#products">Produtos</a></li>
+            <li><a href="#process">Processo</a></li>
+            <li><a href="#testimonials">Clientes</a></li>
+            <li><a href="agendamento.html" class="nav-cta">Agendar Grátis</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="book-hero">
+    <div class="book-hero-grid"></div>
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="book-hero-inner">
+        <div data-aos="fade-right" data-aos-duration="900">
+            <div class="book-hero-badge">
+                <div class="book-hero-badge-dot"></div>
+                Sessão 100% Gratuita
+            </div>
+            <h1 class="book-hero-title">
+                45 minutos que podem
+                <strong>transformar</strong>
+                <em>o seu negócio.</em>
+            </h1>
+            <p class="book-hero-desc">
+                Agende uma sessão de diagnóstico estratégico com um especialista BmLev. Sem compromisso, sem pressão — apenas clareza sobre o próximo passo certo para a sua empresa.
+            </p>
+        </div>
+        <div class="book-hero-proof" data-aos="fade-left" data-aos-duration="900" data-aos-delay="200">
+            <div class="proof-box">
+                <div class="proof-num">150+</div>
+                <div class="proof-label">Sessões realizadas</div>
+            </div>
+            <div class="proof-box">
+                <div class="proof-num">98%</div>
+                <div class="proof-label">Satisfação</div>
+            </div>
+            <div class="proof-box full">
+                <div class="proof-icon"><i class="fas fa-shield-halved"></i></div>
+                <div class="proof-text-wrap">
+                    <div class="proof-text"><strong>Sem compromisso.</strong> A sessão de diagnóstico é completamente gratuita. Partilhamos insights reais — decida depois se quer avançar connosco.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BARRA DE PROGRESSO -->
+<div class="progress-bar-section">
+    <div class="progress-bar-inner" id="progressBar">
+        <div class="progress-step active" data-step="1">
+            <div class="ps-circle">01</div>
+            <div class="ps-info">
+                <div class="ps-num">Passo 01</div>
+                <div class="ps-label">Escolher Serviço</div>
+            </div>
+        </div>
+        <div class="progress-step" data-step="2">
+            <div class="ps-circle">02</div>
+            <div class="ps-info">
+                <div class="ps-num">Passo 02</div>
+                <div class="ps-label">Data & Horário</div>
+            </div>
+        </div>
+        <div class="progress-step" data-step="3">
+            <div class="ps-circle">03</div>
+            <div class="ps-info">
+                <div class="ps-num">Passo 03</div>
+                <div class="ps-label">Os seus Dados</div>
+            </div>
+        </div>
+        <div class="progress-step" data-step="4">
+            <div class="ps-circle">04</div>
+            <div class="ps-info">
+                <div class="ps-num">Passo 04</div>
+                <div class="ps-label">Confirmar</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ÁREA PRINCIPAL -->
+<div class="booking-main">
+    <div class="booking-inner">
+
+        <!-- ====== STEP 1 — SERVIÇO ====== -->
+        <div class="step-panel active" id="step1">
+            <div class="step-head" data-aos="fade-up">
+                <div class="step-head-label">Passo 01 de 04</div>
+                <h2 class="step-head-title">Sobre o que precisa de <strong>falar?</strong></h2>
+                <p class="step-head-sub">Seleccione o tema principal da sua sessão de diagnóstico gratuita.</p>
+            </div>
+            <div class="service-cards-grid" data-aos="fade-up" data-aos-delay="100">
+
+                <div class="service-option" data-service="Marketing Digital" onclick="selectService(this)">
+                    <div class="svc-option-check"><i class="fas fa-check"></i></div>
+                    <div class="svc-num">01</div>
+                    <div class="svc-icon-wrap"><i class="fas fa-bullseye"></i></div>
+                    <div class="svc-title">Marketing Digital</div>
+                    <div class="svc-desc">Diagnóstico completo da sua presença online — SEO, redes sociais, conteúdo e estratégia de crescimento orgânico.</div>
+                    <div class="svc-duration"><i class="fas fa-clock"></i> 45 minutos</div>
+                </div>
+
+                <div class="service-option" data-service="Consultoria Estratégica" onclick="selectService(this)">
+                    <div class="svc-option-check"><i class="fas fa-check"></i></div>
+                    <div class="svc-num">02</div>
+                    <div class="svc-icon-wrap"><i class="fas fa-chess"></i></div>
+                    <div class="svc-title">Consultoria Estratégica</div>
+                    <div class="svc-desc">Análise do seu modelo de negócio, identificação de gargalos e criação de um plano de crescimento personalizado.</div>
+                    <div class="svc-duration"><i class="fas fa-clock"></i> 45 minutos</div>
+                </div>
+
+                <div class="service-option" data-service="Branding & Identidade" onclick="selectService(this)">
+                    <div class="svc-option-check"><i class="fas fa-check"></i></div>
+                    <div class="svc-num">03</div>
+                    <div class="svc-icon-wrap"><i class="fas fa-pen-nib"></i></div>
+                    <div class="svc-title">Branding & Identidade</div>
+                    <div class="svc-desc">Avaliação da sua marca actual e recomendações para posicionamento, identidade visual e comunicação de valor.</div>
+                    <div class="svc-duration"><i class="fas fa-clock"></i> 45 minutos</div>
+                </div>
+
+                <div class="service-option" data-service="Gestão de Tráfego Pago" onclick="selectService(this)">
+                    <div class="svc-option-check"><i class="fas fa-check"></i></div>
+                    <div class="svc-num">04</div>
+                    <div class="svc-icon-wrap"><i class="fas fa-chart-bar"></i></div>
+                    <div class="svc-title">Gestão de Tráfego Pago</div>
+                    <div class="svc-desc">Auditoria das suas campanhas Google e Meta Ads — identificamos onde o orçamento está a ser desperdiçado e como multiplicar o ROI.</div>
+                    <div class="svc-duration"><i class="fas fa-clock"></i> 45 minutos</div>
+                </div>
+
+                <div class="service-option" data-service="Desenvolvimento Web" onclick="selectService(this)">
+                    <div class="svc-option-check"><i class="fas fa-check"></i></div>
+                    <div class="svc-num">05</div>
+                    <div class="svc-icon-wrap"><i class="fas fa-code"></i></div>
+                    <div class="svc-title">Desenvolvimento Web</div>
+                    <div class="svc-desc">Planeamento do seu projecto digital — site, loja online ou plataforma. Definimos escopo, tecnologia e cronograma em conjunto.</div>
+                    <div class="svc-duration"><i class="fas fa-clock"></i> 45 minutos</div>
+                </div>
+
+                <div class="service-option" data-service="Automação & TI" onclick="selectService(this)">
+                    <div class="svc-option-check"><i class="fas fa-check"></i></div>
+                    <div class="svc-num">06</div>
+                    <div class="svc-icon-wrap"><i class="fas fa-cogs"></i></div>
+                    <div class="svc-title">Automação & TI</div>
+                    <div class="svc-desc">Mapeamento dos processos repetitivos na sua empresa e proposta de automação com ferramentas que poupam tempo e reduzem erros.</div>
+                    <div class="svc-duration"><i class="fas fa-clock"></i> 45 minutos</div>
+                </div>
+
+            </div>
+            <div class="step-nav">
+                <div></div>
+                <button class="btn-next" id="btn1Next" onclick="goToStep(2)" disabled>
+                    Próximo: Escolher Data <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- ====== STEP 2 — DATA & HORÁRIO ====== -->
+        <div class="step-panel" id="step2">
+            <div class="step-head" data-aos="fade-up">
+                <div class="step-head-label">Passo 02 de 04</div>
+                <h2 class="step-head-title">Escolha a data e o <strong>horário</strong></h2>
+                <p class="step-head-sub">Disponibilidade actualizada em tempo real. Sessões via Google Meet ou WhatsApp, conforme a sua preferência.</p>
+            </div>
+            <div class="calendar-layout">
+                <!-- Calendário -->
+                <div>
+                    <div class="cal-wrap" data-aos="fade-up" data-aos-delay="50">
+                        <div class="cal-header">
+                            <div class="cal-month" id="calMonthLabel"></div>
+                            <div class="cal-nav">
+                                <button class="cal-nav-btn" onclick="changeMonth(-1)"><i class="fas fa-chevron-left"></i></button>
+                                <button class="cal-nav-btn" onclick="changeMonth(1)"><i class="fas fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+                        <div class="cal-grid">
+                            <div class="cal-weekdays">
+                                <div class="cal-wd">Dom</div>
+                                <div class="cal-wd">Seg</div>
+                                <div class="cal-wd">Ter</div>
+                                <div class="cal-wd">Qua</div>
+                                <div class="cal-wd">Qui</div>
+                                <div class="cal-wd">Sex</div>
+                                <div class="cal-wd">Sáb</div>
+                            </div>
+                            <div class="cal-days" id="calDays"></div>
+                        </div>
+                        <div class="cal-legend">
+                            <div class="cal-legend-item"><span class="legend-dot available"></span> Disponível</div>
+                            <div class="cal-legend-item"><span class="legend-dot selected"></span> Seleccionado</div>
+                            <div class="cal-legend-item"><span class="legend-dot unavail"></span> Indisponível</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Horários -->
+                <div>
+                    <div class="time-wrap" data-aos="fade-up" data-aos-delay="100">
+                        <div class="time-header">
+                            <div class="time-date-display" id="timeDateDisplay">Seleccione uma data</div>
+                            <div class="time-header-sub">Horários disponíveis · Angola (WAT UTC+1)</div>
+                        </div>
+                        <div class="time-slots" id="timeSlots">
+                            <div class="time-empty">
+                                <i class="fas fa-calendar-days"></i>
+                                Seleccione um dia no calendário para ver os horários disponíveis.
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Resumo lateral -->
+                    <div class="booking-summary" style="margin-top:1rem;" data-aos="fade-up" data-aos-delay="150">
+                        <div class="bs-header">A sua selecção</div>
+                        <div class="bs-item">
+                            <div class="bs-icon"><i class="fas fa-concierge-bell"></i></div>
+                            <div>
+                                <div class="bs-item-label">Serviço</div>
+                                <div class="bs-item-value" id="summaryService1">—</div>
+                            </div>
+                        </div>
+                        <div class="bs-item">
+                            <div class="bs-icon"><i class="fas fa-calendar-day"></i></div>
+                            <div>
+                                <div class="bs-item-label">Data</div>
+                                <div class="bs-item-value empty" id="summaryDate1">Ainda não escolheu</div>
+                            </div>
+                        </div>
+                        <div class="bs-item">
+                            <div class="bs-icon"><i class="fas fa-clock"></i></div>
+                            <div>
+                                <div class="bs-item-label">Horário</div>
+                                <div class="bs-item-value empty" id="summaryTime1">Ainda não escolheu</div>
+                            </div>
+                        </div>
+                        <div class="bs-free-tag">
+                            <div class="bs-free-icon"><i class="fas fa-gift"></i></div>
+                            <div class="bs-free-text"><strong>100% Gratuito.</strong> Nenhum pagamento necessário para agendar ou realizar a sessão.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="step-nav">
+                <button class="btn-prev" onclick="goToStep(1)"><i class="fas fa-arrow-left"></i> Voltar</button>
+                <button class="btn-next" id="btn2Next" onclick="goToStep(3)" disabled>
+                    Próximo: Os Meus Dados <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- ====== STEP 3 — DADOS PESSOAIS ====== -->
+        <div class="step-panel" id="step3">
+            <div class="step-head" data-aos="fade-up">
+                <div class="step-head-label">Passo 03 de 04</div>
+                <h2 class="step-head-title">Os seus <strong>dados</strong></h2>
+                <p class="step-head-sub">Para confirmarmos a sessão e preparar o diagnóstico à medida da sua empresa.</p>
+            </div>
+            <div class="form-layout">
+                <!-- Formulário -->
+                <div class="booking-form" data-aos="fade-up" data-aos-delay="50">
+                    <div class="form-row-2">
+                        <div class="bk-form-group">
+                            <label>Nome Completo *</label>
+                            <input type="text" id="fName" placeholder="O seu nome" oninput="updateSummary()">
+                        </div>
+                        <div class="bk-form-group">
+                            <label>Empresa *</label>
+                            <input type="text" id="fCompany" placeholder="Nome da empresa" oninput="updateSummary()">
+                        </div>
+                    </div>
+                    <div class="form-row-2">
+                        <div class="bk-form-group">
+                            <label>Email *</label>
+                            <input type="email" id="fEmail" placeholder="email@empresa.com" oninput="validateStep3()">
+                        </div>
+                        <div class="bk-form-group">
+                            <label>WhatsApp *</label>
+                            <input type="tel" id="fPhone" placeholder="+244 9XX XXX XXX" oninput="validateStep3()">
+                        </div>
+                    </div>
+                    <div class="bk-form-group">
+                        <label>Cargo / Função</label>
+                        <select id="fRole">
+                            <option value="">Seleccione o seu cargo</option>
+                            <option>CEO / Fundador</option>
+                            <option>Director Comercial</option>
+                            <option>Director de Marketing</option>
+                            <option>Director Financeiro</option>
+                            <option>Gestor / Responsável</option>
+                            <option>Empresário Individual</option>
+                            <option>Outro</option>
+                        </select>
+                    </div>
+                    <div class="bk-form-group">
+                        <label>Sector de Actividade</label>
+                        <select id="fSector">
+                            <option value="">Seleccione o sector</option>
+                            <option>Comércio / Retalho</option>
+                            <option>Serviços Profissionais</option>
+                            <option>Saúde & Bem-estar</option>
+                            <option>Educação & Formação</option>
+                            <option>Tecnologia</option>
+                            <option>Construção & Imobiliário</option>
+                            <option>Alimentação & Restauração</option>
+                            <option>Moda & Beleza</option>
+                            <option>Logística & Transportes</option>
+                            <option>Outro</option>
+                        </select>
+                    </div>
+                    <div class="bk-form-group">
+                        <label>Formato preferido da sessão</label>
+                        <select id="fFormat">
+                            <option value="Google Meet">Google Meet (video)</option>
+                            <option value="WhatsApp">WhatsApp (chamada de voz)</option>
+                            <option value="WhatsApp Vídeo">WhatsApp (chamada de vídeo)</option>
+                            <option value="Presencial — Luanda">Presencial — Luanda</option>
+                        </select>
+                    </div>
+                    <div class="bk-form-group">
+                        <label>Principal desafio ou questão a abordar</label>
+                        <textarea id="fChallenge" placeholder="Descreva brevemente o maior desafio da sua empresa no momento ou o que pretende discutir na sessão..." oninput="updateSummary()"></textarea>
+                        <div class="field-hint">Quanto mais detalhes partilhar, mais preparado chegará o consultor.</div>
+                    </div>
+                    <label class="bk-checkbox">
+                        <input type="checkbox" id="fConsent" onchange="validateStep3()">
+                        <div class="bk-check-box"><i class="fas fa-check"></i></div>
+                        <span class="bk-checkbox-label">Concordo com a <a href="#">Política de Privacidade</a> da BmLev Services e autorizo o contacto para confirmação da sessão agendada.</span>
+                    </label>
+                </div>
+
+                <!-- Resumo -->
+                <div>
+                    <div class="booking-summary" data-aos="fade-up" data-aos-delay="100">
+                        <div class="bs-header">Resumo do agendamento</div>
+                        <div class="bs-item">
+                            <div class="bs-icon"><i class="fas fa-concierge-bell"></i></div>
+                            <div>
+                                <div class="bs-item-label">Serviço</div>
+                                <div class="bs-item-value" id="summaryService2">—</div>
+                            </div>
+                        </div>
+                        <div class="bs-item">
+                            <div class="bs-icon"><i class="fas fa-calendar-day"></i></div>
+                            <div>
+                                <div class="bs-item-label">Data & Horário</div>
+                                <div class="bs-item-value" id="summaryDateTime">—</div>
+                            </div>
+                        </div>
+                        <div class="bs-item">
+                            <div class="bs-icon"><i class="fas fa-user"></i></div>
+                            <div>
+                                <div class="bs-item-label">Nome</div>
+                                <div class="bs-item-value empty" id="summaryName">—</div>
+                            </div>
+                        </div>
+                        <div class="bs-item">
+                            <div class="bs-icon"><i class="fas fa-building"></i></div>
+                            <div>
+                                <div class="bs-item-label">Empresa</div>
+                                <div class="bs-item-value empty" id="summaryCompany">—</div>
+                            </div>
+                        </div>
+                        <div class="bs-free-tag">
+                            <div class="bs-free-icon"><i class="fas fa-lock"></i></div>
+                            <div class="bs-free-text"><strong>Dados protegidos.</strong> As suas informações são usadas exclusivamente para confirmar e preparar a sessão.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="step-nav">
+                <button class="btn-prev" onclick="goToStep(2)"><i class="fas fa-arrow-left"></i> Voltar</button>
+                <button class="btn-next" id="btn3Next" onclick="goToStep(4)" disabled>
+                    Próximo: Confirmar <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- ====== STEP 4 — CONFIRMAR ====== -->
+        <div class="step-panel" id="step4">
+            <div class="step-head" data-aos="fade-up">
+                <div class="step-head-label">Passo 04 de 04</div>
+                <h2 class="step-head-title">Confirme o seu <strong>agendamento</strong></h2>
+                <p class="step-head-sub">Verifique todos os dados antes de confirmar. Após confirmar, receberá a confirmação directamente no WhatsApp.</p>
+            </div>
+            <div class="confirm-layout">
+                <div class="confirm-box" data-aos="fade-up" data-aos-delay="50">
+                    <div class="confirm-title">Resumo da Sessão</div>
+                    <h3 class="confirm-heading" id="confirmHeading">Sessão de Diagnóstico — Marketing Digital</h3>
+                    <table class="confirm-table">
+                        <tr>
+                            <td>Serviço</td>
+                            <td id="cfService">—</td>
+                        </tr>
+                        <tr>
+                            <td>Data</td>
+                            <td id="cfDate">—</td>
+                        </tr>
+                        <tr>
+                            <td>Horário</td>
+                            <td id="cfTime">—</td>
+                        </tr>
+                        <tr>
+                            <td>Duração</td>
+                            <td>45 minutos</td>
+                        </tr>
+                        <tr>
+                            <td>Formato</td>
+                            <td id="cfFormat">—</td>
+                        </tr>
+                        <tr>
+                            <td>Nome</td>
+                            <td id="cfName">—</td>
+                        </tr>
+                        <tr>
+                            <td>Empresa</td>
+                            <td id="cfCompany">—</td>
+                        </tr>
+                        <tr>
+                            <td>Email</td>
+                            <td id="cfEmail">—</td>
+                        </tr>
+                        <tr>
+                            <td>WhatsApp</td>
+                            <td id="cfPhone">—</td>
+                        </tr>
+                        <tr>
+                            <td>Valor</td>
+                            <td><strong style="color:#16a34a;">GRATUITO</strong></td>
+                        </tr>
+                    </table>
+                    <div class="confirm-note">
+                        <strong>O que acontece a seguir?</strong> Ao clicar em "Confirmar pelo WhatsApp", será redirecionado para uma conversa com a nossa equipa com todos os detalhes já preenchidos. Um consultor confirmará a sessão em menos de 2 horas.
+                    </div>
+                    <div class="confirm-actions">
+                        <a href="#" class="btn-confirm-wa" id="btnWhatsApp">
+                            <i class="fab fa-whatsapp"></i> Confirmar pelo WhatsApp
+                        </a>
+                        <button class="btn-confirm-email" onclick="confirmEmail()">
+                            <i class="fas fa-envelope"></i> Confirmar por Email
+                        </button>
+                    </div>
+                </div>
+                <!-- Resumo lateral -->
+                <div>
+                    <div class="booking-summary" data-aos="fade-up" data-aos-delay="100">
+                        <div class="bs-header">O que está incluído</div>
+                        <div class="bs-item">
+                            <div class="bs-icon"><i class="fas fa-magnifying-glass-chart"></i></div>
+                            <div>
+                                <div class="bs-item-label">Diagnóstico</div>
+                                <div class="bs-item-value" style="font-size:0.82rem;color:rgba(255,255,255,0.55);font-weight:300;line-height:1.5;">Análise detalhada da situação actual da sua empresa no digital</div>
+                            </div>
+                        </div>
+                        <div class="bs-item">
+                            <div class="bs-icon"><i class="fas fa-map-signs"></i></div>
+                            <div>
+                                <div class="bs-item-label">Plano de Acção</div>
+                                <div class="bs-item-value" style="font-size:0.82rem;color:rgba(255,255,255,0.55);font-weight:300;line-height:1.5;">3 acções concretas que pode implementar imediatamente</div>
+                            </div>
+                        </div>
+                        <div class="bs-item">
+                            <div class="bs-icon"><i class="fas fa-file-lines"></i></div>
+                            <div>
+                                <div class="bs-item-label">Relatório</div>
+                                <div class="bs-item-value" style="font-size:0.82rem;color:rgba(255,255,255,0.55);font-weight:300;line-height:1.5;">Resumo escrito enviado após a sessão com todos os pontos discutidos</div>
+                            </div>
+                        </div>
+                        <div class="bs-free-tag">
+                            <div class="bs-free-icon"><i class="fas fa-circle-check"></i></div>
+                            <div class="bs-free-text">Confirmação em <strong>menos de 2 horas</strong> após submissão.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="step-nav">
+                <button class="btn-prev" onclick="goToStep(3)"><i class="fas fa-arrow-left"></i> Editar dados</button>
+                <div></div>
+            </div>
+        </div>
+
+        <!-- ====== STEP 5 — SUCESSO ====== -->
+        <div class="step-panel" id="step5">
+            <div class="success-panel">
+                <div class="success-box" data-aos="zoom-in">
+                    <div class="success-icon"><i class="fas fa-check"></i></div>
+                    <h2 class="success-title">Pedido Enviado!</h2>
+                    <p class="success-desc">A sua sessão foi solicitada com sucesso. A equipa BmLev irá confirmar o agendamento no WhatsApp em menos de 2 horas durante o horário de expediente.</p>
+                    <div class="success-details" id="successDetails"></div>
+                    <div class="success-btns">
+                        <a href="index.html" class="btn-success-home"><i class="fas fa-house"></i> Voltar ao Início</a>
+                        <a href="https://wa.me/244937341683" target="_blank" class="btn-success-wa"><i class="fab fa-whatsapp"></i> Falar pelo WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- /booking-inner -->
+</div><!-- /booking-main -->
+
+<!-- BENEFÍCIOS -->
+<section class="benefits-section">
+    <div class="benefits-inner">
+        <div class="benefits-header" data-aos="fade-up">
+            <div class="section-label">Porquê agendar</div>
+            <h2 class="section-title">O que ganha <strong>nesta sessão</strong></h2>
+        </div>
+        <div class="benefits-grid">
+            <div class="benefit-card" data-aos="fade-up">
+                <div class="benefit-icon"><i class="fas fa-magnifying-glass-chart"></i></div>
+                <div class="benefit-title">Diagnóstico Real</div>
+                <div class="benefit-desc">Análise honesta e profunda da sua situação digital actual, sem jargão e sem filtros. Sabe exatamente onde está e onde pode chegar.</div>
+            </div>
+            <div class="benefit-card" data-aos="fade-up" data-aos-delay="80">
+                <div class="benefit-icon"><i class="fas fa-route"></i></div>
+                <div class="benefit-title">Plano de Acção</div>
+                <div class="benefit-desc">3 passos concretos e accionáveis que pode implementar imediatamente no seu negócio, independentemente de avançar connosco.</div>
+            </div>
+            <div class="benefit-card" data-aos="fade-up" data-aos-delay="160">
+                <div class="benefit-icon"><i class="fas fa-brain"></i></div>
+                <div class="benefit-title">Especialista Dedicado</div>
+                <div class="benefit-desc">Cada sessão é conduzida por um especialista da área que escolheu — não um assistente genérico, mas alguém com domínio real no tema.</div>
+            </div>
+            <div class="benefit-card" data-aos="fade-up" data-aos-delay="240">
+                <div class="benefit-icon"><i class="fas fa-file-circle-check"></i></div>
+                <div class="benefit-title">Relatório Pós-Sessão</div>
+                <div class="benefit-desc">Resumo escrito com todos os pontos discutidos, recomendações e próximos passos — enviado no mesmo dia da sessão.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTEMUNHOS -->
+<section class="testimonials-strip">
+    <div class="test-inner">
+        <div style="text-align:center;margin-bottom:3rem;" data-aos="fade-up">
+            <div class="section-label">O que dizem</div>
+            <h2 class="section-title">Quem já agendou, <strong>voltou</strong></h2>
+        </div>
+        <div class="test-strip-grid">
+            <div class="test-card" data-aos="fade-up">
+                <div class="test-quote">"</div>
+                <p class="test-text">Entrei na sessão sem saber muito o que esperar. Saí com um plano claro e 3 acções que implementei na semana seguinte. Os resultados apareceram em menos de 30 dias.</p>
+                <div class="test-author">
+                    <div class="test-avatar">M</div>
+                    <div>
+                        <div class="test-name">Marcelo Ferreira</div>
+                        <div class="test-role">CEO, TechSol Angola</div>
+                    </div>
+                </div>
+            </div>
+            <div class="test-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="test-quote">"</div>
+                <p class="test-text">Achei que seria uma reunião de vendas disfarçada. Mas foi genuinamente útil — o consultor preparou-se para a minha empresa especificamente. Muito profissional.</p>
+                <div class="test-author">
+                    <div class="test-avatar">A</div>
+                    <div>
+                        <div class="test-name">Ana Lima</div>
+                        <div class="test-role">Directora, Grupo Lumina</div>
+                    </div>
+                </div>
+            </div>
+            <div class="test-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="test-quote">"</div>
+                <p class="test-text">O diagnóstico do tráfego pago mostrou que estávamos a desperdiçar 60% do orçamento em campanhas mal configuradas. O valor dessa sessão foi enorme — e foi grátis.</p>
+                <div class="test-author">
+                    <div class="test-avatar">R</div>
+                    <div>
+                        <div class="test-name">Ricardo Souza</div>
+                        <div class="test-role">Fundador, Comercial RS</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+    <div class="faq-inner">
+        <div class="faq-header" data-aos="fade-up">
+            <div class="section-label">Perguntas Frequentes</div>
+            <h2 class="section-title">Dúvidas sobre <strong>o agendamento</strong></h2>
+        </div>
+        <div id="faqList">
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    A sessão é mesmo gratuita? Sem qualquer custo?
+                    <div class="faq-toggle"><i class="fas fa-plus"></i></div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">Sim, completamente gratuita. Não há custos escondidos, não pedimos cartão de crédito, não há fidelização obrigatória. A sessão de diagnóstico é o nosso investimento em si — acreditamos que quem vivencia a qualidade do nosso trabalho acaba por querer continuar connosco. Mas essa decisão é sempre sua, após a sessão.</div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Como funciona a sessão? O que acontece durante os 45 minutos?
+                    <div class="faq-toggle"><i class="fas fa-plus"></i></div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">A sessão tem 3 momentos: (1) Contexto — percebemos a sua empresa, mercado e objectivos; (2) Diagnóstico — analisamos em conjunto a situação actual na área que escolheu; (3) Plano — definimos 3 acções prioritárias com base no que discutimos. No final enviamos um resumo escrito com tudo o que foi abordado.</div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Posso agendar se a minha empresa ainda está a arrancar?
+                    <div class="faq-toggle"><i class="fas fa-plus"></i></div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">Absolutamente. Trabalhamos com empresas em todas as fases — desde pré-lançamento até empresas estabelecidas que querem escalar. Para startups, o diagnóstico é especialmente valioso para evitar os erros mais comuns e definir as prioridades certas desde o início.</div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Posso remarcar ou cancelar o agendamento?
+                    <div class="faq-toggle"><i class="fas fa-plus"></i></div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">Sim. Pedimos apenas que nos avise com pelo menos 24 horas de antecedência através do WhatsApp. Reagendamos sem qualquer problema para uma data que se adapte melhor à sua agenda.</div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    A sessão é presencial ou online?
+                    <div class="faq-toggle"><i class="fas fa-plus"></i></div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">Pode escolher o formato que preferir: Google Meet, chamada de vídeo ou voz pelo WhatsApp, ou presencialmente em Luanda. Para clientes fora de Luanda, recomendamos o formato online para maior comodidade.</div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Quanto tempo demora a confirmação do agendamento?
+                    <div class="faq-toggle"><i class="fas fa-plus"></i></div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">Em dias úteis, confirmamos em menos de 2 horas após receber o pedido pelo WhatsApp. Ao clicar em "Confirmar pelo WhatsApp" no final do agendamento, é enviada automaticamente uma mensagem com todos os detalhes para a nossa equipa responder.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-top">
+            <div>
+                <div class="footer-brand-name">BmLev Services</div>
+                <p class="footer-tagline">Transformando empresas através de estratégia digital, consultoria e tecnologia de ponta.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div>
+                <div class="footer-col-title">Serviços</div>
+                <ul class="footer-links">
+                    <li><a href="#">Marketing Digital</a></li>
+                    <li><a href="#">Consultoria</a></li>
+                    <li><a href="#">Branding</a></li>
+                    <li><a href="#">Desenvolvimento Web</a></li>
+                    <li><a href="#">Tráfego Pago</a></li>
+                    <li><a href="#">Automação</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-col-title">Empresa</div>
+                <ul class="footer-links">
+                    <li><a href="index.html#about">Sobre Nós</a></li>
+                    <li><a href="index.html#team">Equipa</a></li>
+                    <li><a href="#">Cases</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Carreiras</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-col-title">Agendar</div>
+                <ul class="footer-links">
+                    <li><a href="agendamento.html">Sessão Gratuita</a></li>
+                    <li><a href="index.html#contact">Contacto</a></li>
+                    <li><a href="index.html#products">Produtos</a></li>
+                    <li><a href="index.html#services">Serviços</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-copy">© 2025 BmLev Services. Todos os direitos reservados.</div>
+            <div class="footer-legal">
+                <a href="#">Privacidade</a>
+                <a href="#">Termos de Uso</a>
+                <a href="#">Cookies</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/244937341683" class="whatsapp-float" target="_blank" title="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- SCRIPTS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+// ===== INIT =====
+AOS.init({ once:true, offset:80, duration:700, easing:'ease-out-cubic' });
+
+// Navbar scroll
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 60); });
+
+// Mobile menu
+function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
+document.querySelectorAll('#navLinks a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+});
+
+// Dropdown
+const servicesMenu = document.getElementById('servicesMenu');
+if(servicesMenu){
+    servicesMenu.querySelector('a').addEventListener('click', e => { e.preventDefault(); servicesMenu.classList.toggle('active'); });
+    servicesMenu.querySelectorAll('.dropdown-item').forEach(i => i.addEventListener('click', () => servicesMenu.classList.remove('active')));
+    document.addEventListener('click', e => { if(!servicesMenu.contains(e.target)) servicesMenu.classList.remove('active'); });
+}
+
+// ===== ESTADO GLOBAL =====
+const state = {
+    service: '',
+    date: null,       // Date object
+    dateStr: '',      // "Segunda, 14 de Julho"
+    time: '',
+    name: '', company: '', email: '', phone: '', format: '', challenge: '',
+    currentStep: 1,
+    currentMonth: new Date().getMonth(),
+    currentYear: new Date().getFullYear(),
+};
+
+// Dias com slots (lógica: dias úteis dos próximos 60 dias têm disponibilidade, excepto domingos e alguns sábados)
+function getAvailableSlots(dateObj) {
+    const day = dateObj.getDay(); // 0=Dom,6=Sáb
+    if(day === 0) return []; // domingo - nada
+    const slots = [];
+    if(day >= 1 && day <= 5) { // seg-sex
+        slots.push('08:30','09:00','09:30','10:00','10:30','14:00','14:30','15:00','15:30','16:00','16:30','17:00');
+    } else if(day === 6) { // sábado só manhã
+        slots.push('09:00','09:30','10:00','10:30','11:00');
+    }
+    // simular alguns slots ocupados deterministicamente
+    const seed = dateObj.getDate() + dateObj.getMonth();
+    return slots.filter((_,i) => !( (i+seed)%4===0 )); // remove ~25% dos slots
+}
+
+// ===== STEP 1 — SERVIÇO =====
+function selectService(el) {
+    document.querySelectorAll('.service-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    state.service = el.getAttribute('data-service');
+    document.getElementById('btn1Next').disabled = false;
+    // Actualizar resumos
+    ['summaryService1','summaryService2'].forEach(id => {
+        const el2 = document.getElementById(id);
+        if(el2){ el2.textContent = state.service; el2.classList.remove('empty'); }
+    });
+}
+
+// ===== STEP 2 — CALENDÁRIO =====
+const MONTHS = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const MONTHS_SHORT = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const WEEKDAYS_PT = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+
+function renderCalendar() {
+    const y = state.currentYear, m = state.currentMonth;
+    document.getElementById('calMonthLabel').textContent = MONTHS[m] + ' ' + y;
+    const firstDay = new Date(y, m, 1).getDay();
+    const daysInMonth = new Date(y, m+1, 0).getDate();
+    const today = new Date(); today.setHours(0,0,0,0);
+    const maxDate = new Date(today); maxDate.setDate(maxDate.getDate()+60);
+
+    let html = '';
+    for(let i=0;i<firstDay;i++) html += '<div class="cal-day empty"></div>';
+    for(let d=1; d<=daysInMonth; d++){
+        const date = new Date(y,m,d); date.setHours(0,0,0,0);
+        const dayOfWeek = date.getDay();
+        const isPast = date < today;
+        const isFuture = date > maxDate;
+        const slots = getAvailableSlots(date);
+        const hasSlots = slots.length > 0;
+        const isSelected = state.date && date.toDateString()===state.date.toDateString();
+        const isToday = date.toDateString()===today.toDateString();
+        let cls = 'cal-day';
+        if(isPast||isFuture||!hasSlots) cls += ' past';
+        else { cls += ' available'; if(hasSlots) cls += ' has-slots'; }
+        if(dayOfWeek===0||dayOfWeek===6) cls += ' weekend';
+        if(isToday) cls += ' today';
+        if(isSelected) cls += ' selected';
+        const clickable = !isPast && !isFuture && hasSlots;
+        html += `<div class="${cls}"${clickable?` onclick="selectDay(${d})"`:''} title="${WEEKDAYS_PT[dayOfWeek]}, ${d} de ${MONTHS[m]}">${d}</div>`;
+    }
+    document.getElementById('calDays').innerHTML = html;
+}
+
+function changeMonth(dir) {
+    state.currentMonth += dir;
+    if(state.currentMonth > 11){ state.currentMonth=0; state.currentYear++; }
+    if(state.currentMonth < 0){ state.currentMonth=11; state.currentYear--; }
+    renderCalendar();
+}
+
+function selectDay(d) {
+    const date = new Date(state.currentYear, state.currentMonth, d);
+    state.date = date;
+    // Format date
+    const wd = WEEKDAYS_PT[date.getDay()];
+    const wdCap = wd.charAt(0).toUpperCase()+wd.slice(1);
+    state.dateStr = `${wdCap}, ${d} de ${MONTHS[state.currentMonth]} de ${state.currentYear}`;
+    renderCalendar();
+    // Reset slot
+    state.time = '';
+    document.getElementById('btn2Next').disabled = true;
+    renderSlots(date);
+    // Update summaries
+    const d1 = document.getElementById('summaryDate1');
+    if(d1){ d1.textContent = state.dateStr; d1.classList.remove('empty'); }
+    const d2 = document.getElementById('summaryTime1');
+    if(d2){ d2.textContent = 'Escolha um horário'; d2.classList.add('empty'); }
+    document.getElementById('timeDateDisplay').textContent = state.dateStr;
+}
+
+function renderSlots(date) {
+    const slots = getAvailableSlots(date);
+    if(!slots.length){
+        document.getElementById('timeSlots').innerHTML = '<div class="time-empty"><i class="fas fa-calendar-xmark"></i>Sem disponibilidade neste dia. Escolha outra data.</div>';
+        return;
+    }
+    const periods = [
+        { label:'Manhã', slots: slots.filter(s=>parseInt(s)<12) },
+        { label:'Tarde', slots: slots.filter(s=>parseInt(s)>=12) },
+    ];
+    let html = '';
+    periods.forEach(p => {
+        if(!p.slots.length) return;
+        html += `<div style="font-size:0.58rem;letter-spacing:2px;text-transform:uppercase;color:var(--gray-400);font-weight:600;padding:0.5rem 0.2rem 0.3rem;margin-top:0.5rem;">${p.label}</div>`;
+        p.slots.forEach(s => {
+            const sel = state.time===s ? ' selected' : '';
+            html += `<div class="time-slot${sel}" onclick="selectSlot('${s}')">
+                <span class="time-slot-time">${s}</span>
+                <span class="time-slot-tag">45 min</span>
+                <span class="time-slot-arrow"><i class="fas fa-arrow-right"></i></span>
+            </div>`;
+        });
+    });
+    document.getElementById('timeSlots').innerHTML = html;
+}
+
+function selectSlot(time) {
+    state.time = time;
+    renderSlots(state.date); // re-render to update selection
+    // Update summaries
+    const t1 = document.getElementById('summaryTime1');
+    if(t1){ t1.textContent = time; t1.classList.remove('empty'); }
+    document.getElementById('btn2Next').disabled = false;
+}
+
+// ===== STEP 3 — VALIDAÇÃO =====
+function updateSummary() {
+    state.name = document.getElementById('fName').value;
+    state.company = document.getElementById('fCompany').value;
+    state.challenge = document.getElementById('fChallenge').value;
+    const sn = document.getElementById('summaryName');
+    const sc = document.getElementById('summaryCompany');
+    if(sn){ sn.textContent = state.name||'—'; sn.className = 'bs-item-value'+(state.name?'':' empty'); }
+    if(sc){ sc.textContent = state.company||'—'; sc.className = 'bs-item-value'+(state.company?'':' empty'); }
+}
+
+function validateStep3() {
+    state.name    = document.getElementById('fName').value.trim();
+    state.company = document.getElementById('fCompany').value.trim();
+    state.email   = document.getElementById('fEmail').value.trim();
+    state.phone   = document.getElementById('fPhone').value.trim();
+    state.format  = document.getElementById('fFormat').value;
+    const consent = document.getElementById('fConsent').checked;
+    const valid = state.name && state.company && state.email && state.phone && consent;
+    document.getElementById('btn3Next').disabled = !valid;
+    updateSummary();
+    if(valid){
+        const dt = document.getElementById('summaryDateTime');
+        if(dt){ dt.textContent = `${state.dateStr} às ${state.time}`; dt.classList.remove('empty'); }
+        const ss2 = document.getElementById('summaryService2');
+        if(ss2){ ss2.textContent = state.service; ss2.classList.remove('empty'); }
+    }
+}
+
+// ===== STEP 4 — CONFIRMAR =====
+function populateConfirm() {
+    document.getElementById('confirmHeading').textContent = `Sessão de Diagnóstico — ${state.service}`;
+    document.getElementById('cfService').textContent = state.service;
+    document.getElementById('cfDate').textContent = state.dateStr;
+    document.getElementById('cfTime').textContent = state.time;
+    document.getElementById('cfFormat').textContent = state.format || document.getElementById('fFormat').value;
+    document.getElementById('cfName').textContent = state.name;
+    document.getElementById('cfCompany').textContent = state.company;
+    document.getElementById('cfEmail').textContent = state.email;
+    document.getElementById('cfPhone').textContent = state.phone;
+
+    // Montar link WhatsApp
+    const msg = `Olá BmLev! Gostaria de agendar a minha *Sessão de Diagnóstico Gratuita*:%0A%0A` +
+        `📋 *Serviço:* ${encodeURIComponent(state.service)}%0A` +
+        `📅 *Data:* ${encodeURIComponent(state.dateStr)}%0A` +
+        `🕐 *Horário:* ${state.time}%0A` +
+        `📱 *Formato:* ${encodeURIComponent(state.format || document.getElementById('fFormat').value)}%0A` +
+        `👤 *Nome:* ${encodeURIComponent(state.name)}%0A` +
+        `🏢 *Empresa:* ${encodeURIComponent(state.company)}%0A` +
+        `📧 *Email:* ${encodeURIComponent(state.email)}%0A` +
+        (state.challenge ? `%0A💬 *Desafio principal:* ${encodeURIComponent(state.challenge)}%0A` : '') +
+        `%0AConfirmo o agendamento. Obrigado!`;
+
+    document.getElementById('btnWhatsApp').href = `https://wa.me/244937341683?text=${msg}`;
+    document.getElementById('btnWhatsApp').onclick = () => { setTimeout(()=>goToStep(5), 1200); };
+}
+
+function confirmEmail() {
+    const subject = encodeURIComponent(`Agendamento BmLev — ${state.service} — ${state.dateStr}`);
+    const body = encodeURIComponent(`Olá BmLev,\n\nGostaria de confirmar o meu agendamento:\n\nServiço: ${state.service}\nData: ${state.dateStr}\nHorário: ${state.time}\nFormato: ${state.format}\nNome: ${state.name}\nEmpresa: ${state.company}\nWhatsApp: ${state.phone}\n\n${state.challenge ? 'Desafio principal: '+state.challenge+'\n\n':''}Obrigado!`);
+    window.location.href = `mailto:info@bmlev.ao?subject=${subject}&body=${body}`;
+    setTimeout(()=>goToStep(5), 1500);
+}
+
+// ===== NAVEGAÇÃO ENTRE STEPS =====
+function goToStep(n) {
+    if(n===4) populateConfirm();
+    if(n===5) populateSuccess();
+
+    document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('step'+n).classList.add('active');
+    state.currentStep = n;
+
+    // Update progress bar
+    document.querySelectorAll('.progress-step').forEach(s => {
+        const sn = parseInt(s.getAttribute('data-step'));
+        s.classList.remove('active','done');
+        if(sn===n) s.classList.add('active');
+        else if(sn<n){ s.classList.add('done'); s.querySelector('.ps-circle').innerHTML='<i class="fas fa-check"></i>'; }
+        else { s.querySelector('.ps-circle').textContent = '0'+sn; }
+    });
+
+    // Scroll suave ao topo da área principal
+    const topEl = n===5 ? document.querySelector('.success-panel') : document.querySelector('.step-head') || document.querySelector('.booking-main');
+    if(topEl) topEl.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+function populateSuccess() {
+    document.getElementById('successDetails').innerHTML = `
+        <div class="success-detail-row"><i class="fas fa-concierge-bell"></i> <span><strong>${state.service}</strong></span></div>
+        <div class="success-detail-row"><i class="fas fa-calendar-day"></i> <span>${state.dateStr}</span></div>
+        <div class="success-detail-row"><i class="fas fa-clock"></i> <span>${state.time} · 45 minutos</span></div>
+        <div class="success-detail-row"><i class="fas fa-user"></i> <span>${state.name} · ${state.company}</span></div>
+        <div class="success-detail-row"><i class="fas fa-mobile-screen"></i> <span>${state.format || document.getElementById('fFormat').value}</span></div>
+    `;
+}
+
+// ===== FAQ =====
+function toggleFaq(el) {
+    const item = el.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => {
+        i.classList.remove('open');
+        i.querySelector('.faq-answer').style.maxHeight = '0';
+    });
+    if(!isOpen){
+        item.classList.add('open');
+        const ans = item.querySelector('.faq-answer');
+        ans.style.maxHeight = ans.scrollHeight + 'px';
+    }
+}
+
+// ===== INIT CALENDÁRIO =====
+renderCalendar();
+</script>
+</body>
+</html>

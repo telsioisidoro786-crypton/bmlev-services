@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BmLev Services — Desenvolvimento Web de alta performance. Sites, plataformas e sistemas digitais que convertem visitantes em clientes.">
+    <title>Desenvolvimento Web — BmLev Services</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --black: #0a0a0a;
+            --white: #ffffff;
+            --gray-100: #f7f7f7;
+            --gray-200: #e8e8e8;
+            --gray-400: #a0a0a0;
+            --gray-600: #555555;
+            --code-bg: #111318;
+            --code-green: #4ade80;
+            --code-blue: #60a5fa;
+            --code-orange: #fb923c;
+            --code-purple: #c084fc;
+            --code-gray: #6b7280;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--black); overflow-x: hidden; }
+        h1,h2,h3,h4 { font-family: 'Cormorant Garamond', serif; }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--white); }
+        ::-webkit-scrollbar-thumb { background: var(--black); }
+
+        /* ===== NAVBAR ===== */
+        .navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 1.5rem 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); border-bottom: 1px solid transparent; transition: all 0.4s ease; }
+        .navbar.scrolled { padding: 1rem 0; border-bottom: 1px solid var(--gray-200); }
+        .nav-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; }
+        .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 700; color: var(--black); text-decoration: none; letter-spacing: -0.5px; }
+        .nav-logo span { font-weight: 300; }
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--gray-600); font-size: 0.875rem; font-weight: 500; transition: color 0.3s; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: var(--black); transition: width 0.3s ease; }
+        .nav-links a:hover { color: var(--black); }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-cta { background: var(--black); color: var(--white) !important; padding: 0.6rem 1.4rem; font-size: 0.85rem !important; font-weight: 500 !important; text-decoration: none; border: 1px solid var(--black); transition: all 0.3s ease; }
+        .nav-cta:hover { background: var(--white) !important; color: var(--black) !important; }
+        .nav-cta::after { display: none !important; }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+        .hamburger span { display: block; width: 22px; height: 1.5px; background: var(--black); }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            background: var(--code-bg);
+            display: flex; align-items: center;
+            position: relative; overflow: hidden;
+        }
+        /* Scanline overlay */
+        .hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.007) 2px, rgba(255,255,255,0.007) 4px);
+            pointer-events: none; z-index: 1;
+        }
+        .hero-grid-bg {
+            position: absolute; inset: 0;
+            background-image: linear-gradient(rgba(96,165,250,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(96,165,250,0.04) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        /* Floating code snippets bg */
+        .hero-code-bg {
+            position: absolute; right: 0; top: 0;
+            width: 50%; height: 100%;
+            overflow: hidden; pointer-events: none;
+            opacity: 0.12;
+        }
+        .code-rain {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--code-green);
+            line-height: 1.6;
+            padding: 8rem 2rem;
+            white-space: pre;
+            animation: codeRain 30s linear infinite;
+        }
+        @keyframes codeRain {
+            0% { transform: translateY(-10%); }
+            100% { transform: translateY(5%); }
+        }
+
+        .hero-inner {
+            max-width: 1300px; margin: 0 auto;
+            padding: 8rem 2rem 6rem;
+            position: relative; z-index: 2;
+            display: grid; grid-template-columns: 1.1fr 0.9fr;
+            gap: 4rem; align-items: center;
+        }
+
+        .hero-breadcrumb { font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.2); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 8px; }
+        .hero-breadcrumb a { color: rgba(255,255,255,0.2); text-decoration: none; transition: color 0.3s; }
+        .hero-breadcrumb a:hover { color: rgba(255,255,255,0.5); }
+
+        .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(96,165,250,0.08); border: 1px solid rgba(96,165,250,0.2); padding: 0.4rem 1rem; font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(96,165,250,0.7); margin-bottom: 1.5rem; }
+        .hero-badge-dot { width: 6px; height: 6px; background: var(--code-green); border-radius: 50%; animation: pulse 2s ease-in-out infinite; box-shadow: 0 0 8px rgba(74,222,128,0.6); }
+        @keyframes pulse { 0%,100%{opacity:1; transform:scale(1);} 50%{opacity:0.5; transform:scale(0.8);} }
+
+        .hero-title { font-size: clamp(2.8rem, 4.5vw, 5.5rem); font-weight: 300; color: var(--white); line-height: 1.05; letter-spacing: -2px; margin-bottom: 1.5rem; }
+        .hero-title strong { font-weight: 700; display: block; }
+        .hero-title em { font-style: italic; color: rgba(255,255,255,0.35); display: block; }
+        .hero-desc { font-size: 1rem; color: rgba(255,255,255,0.45); line-height: 1.9; max-width: 500px; margin-bottom: 2.5rem; font-weight: 300; }
+        .hero-desc strong { color: rgba(255,255,255,0.82); font-weight: 500; }
+
+        .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn-primary { background: var(--white); color: var(--black); padding: 0.9rem 2rem; font-size: 0.875rem; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; transition: all 0.3s ease; border: 1px solid var(--white); }
+        .btn-primary:hover { background: transparent; color: var(--white); }
+        .btn-secondary { background: transparent; color: rgba(255,255,255,0.55); padding: 0.9rem 2rem; font-size: 0.875rem; font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(255,255,255,0.15); transition: all 0.3s ease; }
+        .btn-secondary:hover { border-color: rgba(255,255,255,0.5); color: var(--white); }
+
+        /* Code terminal widget */
+        .hero-terminal {
+            background: #0d1117;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.04);
+        }
+        .terminal-bar {
+            background: #1c2128;
+            padding: 0.8rem 1.2rem;
+            display: flex; align-items: center; gap: 0.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        .t-dot { width: 12px; height: 12px; border-radius: 50%; }
+        .t-dot.r { background: #ff5f57; }
+        .t-dot.y { background: #febc2e; }
+        .t-dot.g { background: #28c840; }
+        .terminal-url {
+            flex: 1; text-align: center;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.72rem; color: rgba(255,255,255,0.25);
+            background: rgba(255,255,255,0.04);
+            padding: 3px 12px; border-radius: 4px;
+            max-width: 220px; margin: 0 auto;
+        }
+        .terminal-body { padding: 1.5rem; font-family: 'DM Mono', monospace; font-size: 0.8rem; line-height: 1.8; }
+        .t-line { display: flex; gap: 0.8rem; }
+        .t-prompt { color: var(--code-green); flex-shrink: 0; }
+        .t-cmd { color: rgba(255,255,255,0.7); }
+        .t-out { color: rgba(255,255,255,0.3); padding-left: 1.5rem; }
+        .t-out.green { color: var(--code-green); }
+        .t-out.blue { color: var(--code-blue); }
+        .t-out.orange { color: var(--code-orange); }
+        .t-out.purple { color: var(--code-purple); }
+        .t-cursor { display: inline-block; width: 8px; height: 14px; background: var(--code-green); animation: blink 1s ease-in-out infinite; vertical-align: middle; }
+        @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0;} }
+
+        /* Perf badges below terminal */
+        .perf-badges {
+            display: flex; gap: 0.8rem; margin-top: 1rem; flex-wrap: wrap;
+        }
+        .perf-badge {
+            display: flex; align-items: center; gap: 6px;
+            background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
+            padding: 0.4rem 0.8rem;
+            font-family: 'DM Mono', monospace; font-size: 0.7rem;
+            color: rgba(255,255,255,0.4);
+        }
+        .perf-score { font-weight: 500; }
+        .perf-score.green { color: var(--code-green); }
+        .perf-score.blue { color: var(--code-blue); }
+
+        .hero-scroll { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; color: rgba(255,255,255,0.2); font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; z-index: 3; }
+        .hero-scroll-line { width: 1px; height: 40px; background: rgba(255,255,255,0.1); animation: scrollLine 2s ease-in-out infinite; }
+        @keyframes scrollLine { 0%{transform:scaleY(0);transform-origin:top;} 50%{transform:scaleY(1);transform-origin:top;} 51%{transform:scaleY(1);transform-origin:bottom;} 100%{transform:scaleY(0);transform-origin:bottom;} }
+
+        /* ===== MARQUEE ===== */
+        .marquee-section { background: var(--code-bg); border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05); padding: 1.2rem 0; overflow: hidden; }
+        .marquee-track { display: flex; white-space: nowrap; animation: marquee 28s linear infinite; }
+        .marquee-item { display: inline-flex; align-items: center; gap: 1.5rem; padding: 0 2rem; font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 2px; color: rgba(255,255,255,0.18); }
+        .marquee-dot { width: 4px; height: 4px; background: rgba(96,165,250,0.3); border-radius: 50%; }
+        @keyframes marquee { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+        /* ===== SHARED ===== */
+        .section-label { font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gray-400); font-weight: 600; margin-bottom: 0.8rem; }
+        .section-title { font-size: clamp(2.2rem, 3.5vw, 3.8rem); font-weight: 300; letter-spacing: -1.5px; line-height: 1.1; color: var(--black); }
+        .section-title strong { font-weight: 700; }
+
+        /* ===== DOR / PROBLEMA ===== */
+        .pain-section { padding: 8rem 0; background: var(--gray-100); }
+        .pain-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+        .pain-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+        .pain-left { padding-top: 0.5rem; }
+        .pain-left .section-title { margin-bottom: 1.5rem; }
+        .pain-lead { font-size: 1.05rem; color: var(--gray-600); line-height: 1.85; font-weight: 300; margin-bottom: 2.5rem; }
+        .pain-lead strong { color: var(--black); font-weight: 600; }
+
+        /* Metric pill */
+        .metric-pill { display: inline-flex; align-items: center; gap: 1rem; background: var(--white); border: 1px solid var(--gray-200); padding: 1.2rem 1.8rem; margin-bottom: 1rem; width: 100%; transition: all 0.3s; }
+        .metric-pill:hover { border-color: var(--black); transform: translateX(4px); }
+        .mp-num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700; color: var(--black); letter-spacing: -1px; flex-shrink: 0; width: 80px; }
+        .mp-text { font-size: 0.875rem; color: var(--gray-600); line-height: 1.5; font-weight: 300; }
+        .mp-text strong { color: var(--black); font-weight: 600; }
+
+        .pain-right { display: flex; flex-direction: column; gap: 0; }
+        .pain-item { padding: 1.8rem 0; border-bottom: 1px solid var(--gray-200); display: flex; gap: 1.5rem; align-items: flex-start; transition: padding-left 0.3s; }
+        .pain-item:last-child { border-bottom: none; }
+        .pain-item:hover { padding-left: 0.6rem; }
+        .pain-item:first-child { padding-top: 0; }
+        .pain-icon { width: 38px; height: 38px; background: var(--gray-200); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; color: var(--gray-600); flex-shrink: 0; margin-top: 2px; transition: all 0.3s; }
+        .pain-item:hover .pain-icon { background: var(--black); color: var(--white); }
+        .pain-body {}
+        .pain-title { font-size: 0.95rem; font-weight: 600; color: var(--black); margin-bottom: 0.35rem; }
+        .pain-text { font-size: 0.85rem; color: var(--gray-600); line-height: 1.75; font-weight: 300; }
+
+        /* ===== TIPOS DE PROJETOS ===== */
+        .projects-section { padding: 8rem 0; background: var(--white); }
+        .projects-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+        .projects-header { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: end; margin-bottom: 5rem; }
+        .projects-desc { font-size: 1rem; color: var(--gray-600); line-height: 1.85; font-weight: 300; }
+        .projects-desc strong { color: var(--black); font-weight: 600; }
+        .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--gray-200); }
+        .proj-card { padding: 3rem 2.5rem; border-right: 1px solid var(--gray-200); position: relative; overflow: hidden; transition: all 0.4s; cursor: default; }
+        .proj-card:last-child { border-right: none; }
+        .proj-card::before { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 0; background: var(--code-bg); transition: height 0.45s ease; z-index: 0; }
+        .proj-card:hover::before { height: 100%; }
+        .proj-card * { position: relative; z-index: 1; }
+        .proj-card:hover .proj-num, .proj-card:hover .proj-title, .proj-card:hover .proj-text { color: rgba(255,255,255,0.75) !important; }
+        .proj-card:hover .proj-icon-wrap { background: rgba(255,255,255,0.06); }
+        .proj-card:hover .proj-icon { color: var(--code-green); }
+        .proj-card:hover .proj-tag { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.35); border-color: rgba(255,255,255,0.1); }
+        .proj-num { font-family: 'Cormorant Garamond', serif; font-size: 0.8rem; color: var(--gray-400); letter-spacing: 2px; margin-bottom: 1.5rem; transition: color 0.4s; }
+        .proj-icon-wrap { width: 52px; height: 52px; background: var(--gray-100); display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; transition: all 0.4s; }
+        .proj-icon { font-size: 1.2rem; color: var(--black); transition: color 0.4s; }
+        .proj-title { font-size: 1.35rem; font-weight: 600; color: var(--black); margin-bottom: 0.8rem; transition: color 0.4s; }
+        .proj-text { font-size: 0.875rem; color: var(--gray-600); line-height: 1.8; font-weight: 300; margin-bottom: 1.5rem; transition: color 0.4s; }
+        .proj-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+        .proj-tag { font-family: 'DM Mono', monospace; font-size: 0.62rem; background: var(--gray-100); border: 1px solid var(--gray-200); color: var(--gray-400); padding: 2px 8px; transition: all 0.4s; }
+
+        /* ===== TECNOLOGIAS ===== */
+        .tech-section { padding: 6rem 0; background: var(--code-bg); }
+        .tech-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+        .tech-header { text-align: center; margin-bottom: 4rem; }
+        .tech-header .section-label { color: rgba(255,255,255,0.3); }
+        .tech-header .section-title { color: var(--white); }
+        .tech-groups { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+        .tech-group { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); padding: 2rem; }
+        .tech-group-title { font-size: 0.68rem; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.25); margin-bottom: 1.5rem; font-weight: 600; }
+        .tech-list { display: flex; flex-direction: column; gap: 0.65rem; }
+        .tech-item { display: flex; align-items: center; gap: 10px; font-family: 'DM Mono', monospace; font-size: 0.8rem; color: rgba(255,255,255,0.5); transition: color 0.3s; cursor: default; }
+        .tech-item:hover { color: rgba(255,255,255,0.85); }
+        .tech-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+        .tech-dot.green { background: var(--code-green); }
+        .tech-dot.blue { background: var(--code-blue); }
+        .tech-dot.orange { background: var(--code-orange); }
+        .tech-dot.purple { background: var(--code-purple); }
+
+        /* ===== PERFORMANCE ===== */
+        .perf-section { padding: 8rem 0; background: var(--white); }
+        .perf-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+        .perf-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+        .perf-content {}
+        .perf-content .section-title { margin-bottom: 1.5rem; }
+        .perf-body { font-size: 1rem; color: var(--gray-600); line-height: 1.85; font-weight: 300; margin-bottom: 2.5rem; }
+        .perf-body strong { color: var(--black); font-weight: 600; }
+        .perf-list { display: flex; flex-direction: column; gap: 1.2rem; }
+        .perf-item { display: flex; gap: 1.2rem; align-items: flex-start; }
+        .perf-check { width: 28px; height: 28px; background: var(--black); display: flex; align-items: center; justify-content: center; font-size: 0.65rem; color: var(--white); flex-shrink: 0; margin-top: 2px; }
+        .perf-item-title { font-size: 0.9rem; font-weight: 600; color: var(--black); margin-bottom: 0.2rem; }
+        .perf-item-text { font-size: 0.82rem; color: var(--gray-600); line-height: 1.65; font-weight: 300; }
+
+        /* Lighthouse scores visual */
+        .lighthouse-card { background: var(--gray-100); border: 1px solid var(--gray-200); padding: 2.5rem; }
+        .lh-title { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--gray-400); letter-spacing: 1px; margin-bottom: 2rem; }
+        .lh-scores { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+        .lh-score { text-align: center; }
+        .lh-circle { width: 80px; height: 80px; margin: 0 auto 0.8rem; position: relative; }
+        .lh-circle svg { transform: rotate(-90deg); }
+        .lh-circle-num { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 700; }
+        .lh-label { font-size: 0.72rem; color: var(--gray-400); text-transform: uppercase; letter-spacing: 1px; }
+        .lh-bar-section { }
+        .lh-bar-item { margin-bottom: 1rem; }
+        .lh-bar-header { display: flex; justify-content: space-between; font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--gray-600); margin-bottom: 0.4rem; }
+        .lh-bar { height: 4px; background: var(--gray-200); border-radius: 2px; overflow: hidden; }
+        .lh-bar-fill { height: 100%; border-radius: 2px; transition: width 1.5s ease; }
+
+        /* ===== PROCESSO ===== */
+        .process-section { padding: 8rem 0; background: var(--gray-100); }
+        .process-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+        .process-header { text-align: center; margin-bottom: 5rem; }
+        .process-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; position: relative; }
+        .process-grid::before { content: ''; position: absolute; top: 35px; left: 4%; width: 92%; height: 1px; background: var(--gray-200); }
+        .proc-step { text-align: center; padding: 0 1rem; position: relative; z-index: 1; }
+        .proc-num { width: 70px; height: 70px; background: var(--white); border: 1px solid var(--gray-200); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.2rem; font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700; color: var(--black); transition: all 0.3s; }
+        .proc-step:hover .proc-num { background: var(--black); color: var(--white); border-color: var(--black); }
+        .proc-title { font-size: 0.85rem; font-weight: 600; color: var(--black); margin-bottom: 0.5rem; }
+        .proc-text { font-size: 0.78rem; color: var(--gray-400); line-height: 1.6; font-weight: 300; }
+
+        /* ===== RESULTADOS ===== */
+        .results-section { padding: 8rem 0; background: var(--code-bg); position: relative; overflow: hidden; }
+        .results-bg-text { position: absolute; font-family: 'DM Mono', monospace; font-size: 16vw; font-weight: 400; color: rgba(255,255,255,0.015); top: 50%; left: 50%; transform: translate(-50%,-50%); white-space: nowrap; pointer-events: none; letter-spacing: -5px; }
+        .results-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 2; }
+        .results-header { text-align: center; margin-bottom: 5rem; }
+        .results-header .section-label { color: rgba(255,255,255,0.3); }
+        .results-header .section-title { color: var(--white); }
+        .stats-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid rgba(255,255,255,0.06); margin-bottom: 3rem; }
+        .s4-item { padding: 3rem 2rem; text-align: center; border-right: 1px solid rgba(255,255,255,0.06); }
+        .s4-item:last-child { border-right: none; }
+        .s4-num { font-family: 'Cormorant Garamond', serif; font-size: 4.5rem; font-weight: 700; color: var(--white); letter-spacing: -3px; line-height: 1; margin-bottom: 0.5rem; }
+        .s4-label { font-size: 0.72rem; color: rgba(255,255,255,0.3); letter-spacing: 1.5px; text-transform: uppercase; }
+
+        /* Cases cards */
+        .cases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(255,255,255,0.05); }
+        .case-card { background: var(--code-bg); padding: 2.5rem; transition: background 0.3s; }
+        .case-card:hover { background: rgba(255,255,255,0.04); }
+        .case-type { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; color: var(--code-blue); margin-bottom: 1rem; }
+        .case-title { font-size: 1.1rem; font-weight: 600; color: var(--white); margin-bottom: 0.6rem; }
+        .case-desc { font-size: 0.82rem; color: rgba(255,255,255,0.35); line-height: 1.7; font-weight: 300; margin-bottom: 1.5rem; font-style: italic; }
+        .case-metrics { display: flex; flex-direction: column; gap: 0.4rem; }
+        .case-metric { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: rgba(255,255,255,0.5); }
+        .case-metric::before { content: '→'; color: var(--code-green); font-size: 0.75rem; }
+
+        /* ===== PREÇOS ===== */
+        .pricing-section { padding: 8rem 0; background: var(--white); }
+        .pricing-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+        .pricing-header { text-align: center; margin-bottom: 1.5rem; }
+        .pricing-subtitle { text-align: center; font-size: 0.95rem; color: var(--gray-600); max-width: 540px; margin: 0 auto 4rem; line-height: 1.7; font-weight: 300; }
+        .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .p-card { border: 1px solid var(--gray-200); padding: 3rem 2.5rem; position: relative; transition: all 0.4s; background: var(--white); }
+        .p-card:hover { transform: translateY(-5px); box-shadow: 0 25px 60px rgba(0,0,0,0.08); border-color: var(--black); }
+        .p-card.featured { background: var(--black); border-color: var(--black); transform: translateY(-14px); box-shadow: 0 40px 80px rgba(0,0,0,0.2); }
+        .p-card.featured:hover { transform: translateY(-18px); }
+        .p-badge { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--black); color: var(--white); font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase; padding: 0.35rem 1rem; white-space: nowrap; font-weight: 600; }
+        .p-card.featured .p-badge { background: var(--white); color: var(--black); }
+        .p-name { font-size: 0.72rem; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gray-400); margin-bottom: 1rem; font-weight: 600; }
+        .p-card.featured .p-name { color: rgba(255,255,255,0.35); }
+        .p-price { font-family: 'Cormorant Garamond', serif; font-size: 3.2rem; font-weight: 700; color: var(--black); letter-spacing: -2px; line-height: 1; margin-bottom: 0.3rem; }
+        .p-card.featured .p-price { color: var(--white); }
+        .p-period { font-size: 0.78rem; color: var(--gray-400); margin-bottom: 0.4rem; }
+        .p-card.featured .p-period { color: rgba(255,255,255,0.28); }
+        .p-desc { font-size: 0.875rem; color: var(--gray-600); line-height: 1.6; font-weight: 300; margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--gray-200); }
+        .p-card.featured .p-desc { color: rgba(255,255,255,0.4); border-color: rgba(255,255,255,0.1); }
+        .p-features { list-style: none; display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 2.5rem; }
+        .p-features li { font-size: 0.875rem; color: var(--gray-600); display: flex; align-items: flex-start; gap: 10px; line-height: 1.5; font-weight: 300; }
+        .p-card.featured .p-features li { color: rgba(255,255,255,0.5); }
+        .p-features li i { font-size: 0.72rem; margin-top: 4px; color: var(--black); flex-shrink: 0; }
+        .p-card.featured .p-features li i { color: rgba(255,255,255,0.55); }
+        .p-features li.dim { opacity: 0.3; }
+        .btn-p { display: block; width: 100%; padding: 1rem; background: var(--gray-100); color: var(--black); border: 1px solid var(--gray-200); font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: all 0.3s; text-align: center; text-decoration: none; }
+        .btn-p:hover { background: var(--black); color: var(--white); border-color: var(--black); }
+        .btn-p-feat { display: block; width: 100%; padding: 1rem; background: var(--white); color: var(--black); border: none; font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 700; cursor: pointer; transition: all 0.3s; text-align: center; text-decoration: none; }
+        .btn-p-feat:hover { background: rgba(255,255,255,0.88); }
+        .pricing-note { text-align: center; margin-top: 2.5rem; font-size: 0.82rem; color: var(--gray-400); font-weight: 300; }
+        .pricing-note strong { color: var(--gray-600); }
+
+        /* ===== FAQ ===== */
+        .faq-section { padding: 8rem 0; background: var(--gray-100); }
+        .faq-inner { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+        .faq-header { text-align: center; margin-bottom: 4rem; }
+        .faq-item { border-bottom: 1px solid var(--gray-200); }
+        .faq-question { width: 100%; background: none; border: none; padding: 1.8rem 0; display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 500; color: var(--black); text-align: left; transition: color 0.3s; gap: 1rem; }
+        .faq-question:hover { color: var(--gray-600); }
+        .faq-icon { width: 32px; height: 32px; background: var(--white); border: 1px solid var(--gray-200); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; color: var(--black); flex-shrink: 0; transition: all 0.3s; }
+        .faq-item.open .faq-icon { background: var(--black); color: var(--white); border-color: var(--black); transform: rotate(45deg); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+        .faq-answer-inner { padding: 0 0 1.5rem; font-size: 0.9rem; color: var(--gray-600); line-height: 1.85; font-weight: 300; max-width: 700px; }
+
+        /* ===== CTA FINAL ===== */
+        .cta-section { padding: 8rem 0; background: var(--code-bg); position: relative; overflow: hidden; }
+        .cta-section::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(96,165,250,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(96,165,250,0.03) 1px, transparent 1px); background-size: 50px 50px; }
+        .cta-inner { max-width: 900px; margin: 0 auto; padding: 0 2rem; text-align: center; position: relative; z-index: 1; }
+        .cta-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(74,222,128,0.08); border: 1px solid rgba(74,222,128,0.2); padding: 0.4rem 1rem; font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 1px; color: var(--code-green); margin-bottom: 2rem; }
+        .cta-badge-dot { width: 6px; height: 6px; background: var(--code-green); border-radius: 50%; animation: pulse 1.5s ease-in-out infinite; box-shadow: 0 0 6px rgba(74,222,128,0.6); }
+        .cta-title { font-size: clamp(2rem, 3.5vw, 3.2rem); font-weight: 300; color: var(--white); letter-spacing: -1px; line-height: 1.2; margin-bottom: 1.2rem; }
+        .cta-title strong { font-weight: 700; }
+        .cta-text { font-size: 1rem; color: rgba(255,255,255,0.4); line-height: 1.8; font-weight: 300; margin-bottom: 2.5rem; }
+        .cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.5rem; }
+        .cta-guarantee { font-size: 0.78rem; color: rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center; gap: 6px; }
+
+        /* ===== FOOTER ===== */
+        footer { background: var(--code-bg); padding: 4rem 0 2rem; border-top: 1px solid rgba(255,255,255,0.05); }
+        .footer-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+        .footer-bottom { display: flex; align-items: center; justify-content: space-between; }
+        .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.2); }
+        .footer-links-row { display: flex; gap: 2rem; }
+        .footer-links-row a { font-size: 0.78rem; color: rgba(255,255,255,0.2); text-decoration: none; transition: color 0.3s; }
+        .footer-links-row a:hover { color: rgba(255,255,255,0.5); }
+
+        /* ===== WHATSAPP ===== */
+        .whatsapp-float { position: fixed; bottom: 2rem; right: 2rem; width: 52px; height: 52px; background: var(--black); border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 1.3rem; text-decoration: none; z-index: 999; transition: all 0.3s; box-shadow: 0 8px 30px rgba(0,0,0,0.4); }
+        .whatsapp-float:hover { transform: scale(1.1); background: #25D366; }
+
+        /* ===== RESPONSIVE ===== */
+        @media(max-width:1024px){
+            .hero-inner{grid-template-columns:1fr;gap:3rem;}
+            .pain-layout{grid-template-columns:1fr;gap:3rem;}
+            .projects-header{grid-template-columns:1fr;gap:1.5rem;}
+            .projects-grid{grid-template-columns:1fr 1fr;}
+            .proj-card:nth-child(2n){border-right:none;}
+            .proj-card:nth-child(n+3){border-top:1px solid var(--gray-200);}
+            .tech-groups{grid-template-columns:1fr 1fr;}
+            .perf-layout{grid-template-columns:1fr;gap:3rem;}
+            .process-grid{grid-template-columns:repeat(3,1fr);gap:2rem;}
+            .process-grid::before{display:none;}
+            .stats-4{grid-template-columns:1fr 1fr;}
+            .s4-item:nth-child(2){border-right:none;}
+            .s4-item{border-bottom:1px solid rgba(255,255,255,0.06);}
+            .cases-grid{grid-template-columns:1fr 1fr;}
+            .pricing-grid{grid-template-columns:1fr;max-width:460px;margin:0 auto;}
+            .p-card.featured{transform:none;}
+        }
+        @media(max-width:768px){
+            .nav-links{display:none;}
+            .hamburger{display:flex;}
+            .nav-links.open{display:flex;flex-direction:column;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--white);align-items:center;justify-content:center;gap:2rem;z-index:999;}
+            .nav-links.open a{font-size:1.5rem; color:var(--black);}
+            .hero-title{font-size:2.6rem;}
+            .hero-code-bg{display:none;}
+            .projects-grid{grid-template-columns:1fr;}
+            .proj-card{border-right:none !important;border-top:1px solid var(--gray-200);}
+            .proj-card:first-child{border-top:none;}
+            .tech-groups{grid-template-columns:1fr 1fr;}
+            .process-grid{grid-template-columns:1fr 1fr;}
+            .cases-grid{grid-template-columns:1fr;}
+            .stats-4{grid-template-columns:1fr 1fr;}
+            .footer-bottom{flex-direction:column;gap:1rem;text-align:center;}
+        }
+    
+        /* ===== TOPNAV UNIVERSAL ===== */
+        .navbar { padding: 1.15rem 0; }
+        .nav-inner { max-width: 1320px; }
+        .nav-logo span { font-weight: 300; }
+        .nav-links { align-items: center; gap: 1.4rem; }
+        .nav-menu-item { position: relative; display: flex; align-items: center; }
+        .nav-dropdown-trigger {
+            display: inline-flex; align-items: center; gap: 0.45rem;
+            border: 0; background: transparent; color: var(--gray-600);
+            font: inherit; font-size: 0.875rem; font-weight: 500;
+            letter-spacing: 0.3px; cursor: pointer; padding: 0;
+            transition: color 0.3s ease;
+        }
+        .nav-dropdown-trigger:hover { color: var(--black); }
+        .nav-dropdown-trigger .dropdown-toggle { color: var(--gray-400); }
+        .nav-menu-item.active .nav-dropdown-trigger,
+        .nav-menu-item.active .dropdown-toggle { color: var(--black); }
+        .dropdown-menu {
+            position: absolute; top: calc(100% + 0.95rem); left: 0;
+            min-width: 260px; padding: 0.55rem; background: var(--white);
+            border: 1px solid var(--gray-200); border-radius: 8px;
+            box-shadow: 0 16px 42px rgba(0,0,0,0.09);
+            opacity: 0; visibility: hidden; transform: translateY(-8px);
+            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+            z-index: 1001;
+        }
+        .services-dropdown { min-width: 540px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.25rem; }
+        .areas-dropdown { min-width: 230px; }
+        .nav-menu-item.active .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-item {
+            display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 0.95rem;
+            color: var(--gray-600); text-decoration: none; border-radius: 6px;
+            font-size: 0.86rem; font-weight: 500; transition: background 0.25s ease, color 0.25s ease;
+        }
+        .dropdown-item::after { display: none !important; }
+        .dropdown-item i { width: 1rem; text-align: center; color: var(--gray-400); font-size: 0.9rem; }
+        .dropdown-item:hover { background: var(--gray-100); color: var(--black); }
+        .dropdown-item:hover i { color: var(--black); }
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .nav-links.open {
+                display: flex; flex-direction: column; position: fixed; inset: 0;
+                background: var(--white); align-items: stretch; justify-content: center;
+                gap: 0.75rem; z-index: 999; padding: 5rem 2rem;
+            }
+            .nav-links.open > li { width: min(100%, 360px); margin: 0 auto; }
+            .nav-links.open a,
+            .nav-links.open .nav-dropdown-trigger { font-size: 1.15rem; color: var(--black); width: 100%; justify-content: space-between; }
+            .nav-links.open .dropdown-menu { position: static; display: none; min-width: 0; width: 100%; box-shadow: none; border: 0; border-radius: 0; padding: 0.35rem 0 0 0; margin: 0; opacity: 1; visibility: visible; transform: none; }
+            .nav-links.open .nav-menu-item.active .dropdown-menu { display: grid; }
+            .nav-links.open .services-dropdown { grid-template-columns: 1fr; }
+            .nav-links.open .dropdown-item { font-size: 0.95rem; padding: 0.7rem 0.8rem; }
+            .nav-cta { display: inline-flex; justify-content: center; width: 100%; }
+        }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+    <div class="nav-inner">
+        <a href="index.html" class="nav-logo"><img src="assets/images/logo-principal.png" alt="BmLev"></a>
+        <ul class="nav-links" id="navLinks">
+            <li class="nav-menu-item" id="servicesMenu">
+                <a href="#services">
+                    Serviços
+                    <span class="dropdown-toggle"><i class="fas fa-chevron-down"></i></span>
+                </a>
+                <div class="dropdown-menu">
+                    <a href="marketing.html" class="dropdown-item">
+                        <i class="fas fa-bullseye"></i>
+                        <span>Marketing Digital</span>
+                    </a>
+                    <a href="consultoria.html" class="dropdown-item">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Consultoria Empresarial</span>
+                    </a>
+                    <a href="branding.html" class="dropdown-item">
+                        <i class="fas fa-palette"></i>
+                        <span>Branding & Identidade</span>
+                    </a>
+                    <a href="web.html" class="dropdown-item">
+                        <i class="fas fa-code"></i>
+                        <span>Desenvolvimento Web</span>
+                    </a>
+                    <a href="trafego.html" class="dropdown-item">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Gestão de Tráfego</span>
+                    </a>
+                    <a href="automacao.html" class="dropdown-item">
+                        <i class="fas fa-cogs"></i>
+                        <span>Automação & TI</span>
+                    </a>
+                </div>
+            </li>
+            <li><a href="#about">Sobre</a></li>
+            <li><a href="#team">Equipa</a></li>
+            <li><a href="#products">Produtos</a></li>
+            <li><a href="#process">Processo</a></li>
+            <li><a href="#testimonials">Clientes</a></li>
+            <li><a href="agendamento.html" class="nav-cta">Agendar Grátis</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-grid-bg"></div>
+    <!-- floating code rain bg -->
+    <div class="hero-code-bg">
+        <div class="code-rain">const empresa = {
+  nome: "SuaEmpresa",
+  online: false, // ← isso precisa mudar
+  clientes: [],
+  vendas: 0
+}
+
+// Problema detectado:
+// Sem presença digital = sem crescimento
+
+async function buildPresenca() {
+  const site = await BmLev.criar({
+    performance: 100,
+    seo: "otimizado",
+    conversao: "alta",
+    responsivo: true,
+    seguro: true,
+  })
+
+  const resultado = await site.publicar()
+  // ✓ Site no ar em 45 dias
+  // ✓ Google PageSpeed: 98
+  // ✓ Conversão: +180%
+  return resultado
+}
+
+// Tecnologias utilizadas:
+import React from 'react'
+import { NextJS, WordPress } from 'frameworks'
+import { MySQL, PostgreSQL } from 'databases'
+import { AWS, Vercel } from 'cloud'
+
+// Performance garantida:
+const metrics = {
+  LCP: "< 2.5s",      // ✓
+  FID: "< 100ms",     // ✓
+  CLS: "< 0.1",       // ✓
+  SEO: 98,            // ✓
+  Acessibilidade: 95, // ✓
+}
+
+// Seu site está pronto.
+// Seus clientes estão esperando.
+buildPresenca()</div>
+    </div>
+
+    <div class="hero-inner">
+        <div data-aos="fade-up" data-aos-duration="900">
+            <div class="hero-breadcrumb">
+                <a href="index.html">BmLev Services</a>
+                <span>/</span>
+                <span>Desenvolvimento Web</span>
+            </div>
+            <div class="hero-badge">
+                <div class="hero-badge-dot"></div>
+                Desenvolvimento & Engenharia Web
+            </div>
+            <h1 class="hero-title">
+                Seu site é seu
+                <strong>melhor vendedor.</strong>
+                <em>O seu está trabalhando?</em>
+            </h1>
+            <p class="hero-desc">
+                Um site lento, feio ou difícil de usar não é neutro — ele <strong>afasta clientes ativamente.</strong> Construímos plataformas digitais de alta performance que convertem visitantes em clientes, 24 horas por dia, sem tirar férias.
+            </p>
+            <div class="hero-actions">
+                <a href="#contato" class="btn-primary">Quero um Site que Vende <i class="fas fa-arrow-right"></i></a>
+                <a href="#projetos" class="btn-secondary">Ver Projetos <i class="fas fa-chevron-down"></i></a>
+            </div>
+        </div>
+
+        <!-- Terminal widget -->
+        <div data-aos="fade-left" data-aos-delay="300" data-aos-duration="900">
+            <div class="hero-terminal">
+                <div class="terminal-bar">
+                    <div class="t-dot r"></div>
+                    <div class="t-dot y"></div>
+                    <div class="t-dot g"></div>
+                    <div class="terminal-url">bmlev.services — deploy</div>
+                </div>
+                <div class="terminal-body">
+                    <div class="t-line"><span class="t-prompt">$</span><span class="t-cmd">bmlev build --project=seusite</span></div>
+                    <div class="t-out">Analisando requisitos...</div>
+                    <div class="t-out green">✓ Estrutura criada</div>
+                    <div class="t-out green">✓ Design responsivo</div>
+                    <div class="t-out green">✓ SEO configurado</div>
+                    <div class="t-out green">✓ Performance otimizada</div>
+                    <div class="t-out green">✓ SSL instalado</div>
+                    <div class="t-line" style="margin-top:0.5rem;"><span class="t-prompt">$</span><span class="t-cmd">bmlev deploy --production</span></div>
+                    <div class="t-out blue">▶ Build completo em 12.4s</div>
+                    <div class="t-out blue">▶ Deploy em andamento...</div>
+                    <div class="t-out green">✓ Site no ar! seusite.com.br</div>
+                    <div class="t-line" style="margin-top:0.5rem;"><span class="t-prompt">$</span><span class="t-cmd">bmlev lighthouse --audit</span></div>
+                    <div class="t-out orange">Performance: 98 · SEO: 100</div>
+                    <div class="t-out orange">Acessibilidade: 95 · BP: 100</div>
+                    <div class="t-line" style="margin-top:0.8rem;"><span class="t-prompt">$</span><span class="t-cursor"></span></div>
+                </div>
+            </div>
+            <div class="perf-badges">
+                <div class="perf-badge"><i class="fas fa-tachometer-alt" style="color:rgba(255,255,255,0.3);font-size:0.65rem;"></i> Performance <span class="perf-score green">98</span></div>
+                <div class="perf-badge"><i class="fas fa-search" style="color:rgba(255,255,255,0.3);font-size:0.65rem;"></i> SEO <span class="perf-score green">100</span></div>
+                <div class="perf-badge"><i class="fas fa-universal-access" style="color:rgba(255,255,255,0.3);font-size:0.65rem;"></i> A11y <span class="perf-score blue">95</span></div>
+                <div class="perf-badge"><i class="fas fa-shield-alt" style="color:rgba(255,255,255,0.3);font-size:0.65rem;"></i> Segurança <span class="perf-score green">100</span></div>
+            </div>
+        </div>
+    </div>
+    <div class="hero-scroll">
+        <div class="hero-scroll-line"></div>
+        Scroll
+    </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+    <div class="marquee-track">
+        <span class="marquee-item">React.js <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Next.js <span class="marquee-dot"></span></span>
+        <span class="marquee-item">WordPress <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Node.js <span class="marquee-dot"></span></span>
+        <span class="marquee-item">E-commerce <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Landing Page <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Sistema Web <span class="marquee-dot"></span></span>
+        <span class="marquee-item">API REST <span class="marquee-dot"></span></span>
+        <span class="marquee-item">PostgreSQL <span class="marquee-dot"></span></span>
+        <span class="marquee-item">AWS · Vercel <span class="marquee-dot"></span></span>
+        <span class="marquee-item">SEO Técnico <span class="marquee-dot"></span></span>
+        <span class="marquee-item">UI/UX Design <span class="marquee-dot"></span></span>
+        <span class="marquee-item">React.js <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Next.js <span class="marquee-dot"></span></span>
+        <span class="marquee-item">WordPress <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Node.js <span class="marquee-dot"></span></span>
+        <span class="marquee-item">E-commerce <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Landing Page <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Sistema Web <span class="marquee-dot"></span></span>
+        <span class="marquee-item">API REST <span class="marquee-dot"></span></span>
+        <span class="marquee-item">PostgreSQL <span class="marquee-dot"></span></span>
+        <span class="marquee-item">AWS · Vercel <span class="marquee-dot"></span></span>
+        <span class="marquee-item">SEO Técnico <span class="marquee-dot"></span></span>
+        <span class="marquee-item">UI/UX Design <span class="marquee-dot"></span></span>
+    </div>
+</div>
+
+<!-- DOR / PROBLEMA -->
+<section class="pain-section">
+    <div class="pain-inner">
+        <div class="pain-layout">
+            <div class="pain-left" data-aos="fade-right">
+                <div class="section-label">O Custo da Inação</div>
+                <h2 class="section-title">O que um site<br><strong>ruim custa para você</strong></h2>
+                <p class="pain-lead">
+                    Não ter um bom site não é apenas uma oportunidade perdida — é <strong>perda ativa de receita todos os dias.</strong> Os números abaixo são médias de mercado que se aplicam diretamente ao seu negócio.
+                </p>
+                <div class="metric-pill" data-aos="fade-up">
+                    <div class="mp-num">53%</div>
+                    <div class="mp-text">dos visitantes <strong>abandonam o site</strong> se ele demorar mais de 3 segundos para carregar — e nunca voltam</div>
+                </div>
+                <div class="metric-pill" data-aos="fade-up" data-aos-delay="80">
+                    <div class="mp-num">88%</div>
+                    <div class="mp-text">dos consumidores não voltam a um site após <strong>uma experiência ruim</strong> no mobile</div>
+                </div>
+                <div class="metric-pill" data-aos="fade-up" data-aos-delay="160">
+                    <div class="mp-num">+200%</div>
+                    <div class="mp-text">de aumento médio na taxa de conversão com um site <strong>redesenhado estrategicamente</strong></div>
+                </div>
+            </div>
+            <div class="pain-right" data-aos="fade-left">
+                <div class="pain-item">
+                    <div class="pain-icon"><i class="fas fa-hourglass-half"></i></div>
+                    <div class="pain-body">
+                        <div class="pain-title">Site lento que espanta clientes antes do "olá"</div>
+                        <div class="pain-text">Cada segundo a mais no carregamento reduz a conversão em 7%. Um site que leva 5 segundos para abrir pode estar jogando fora metade dos seus leads — silenciosamente.</div>
+                    </div>
+                </div>
+                <div class="pain-item">
+                    <div class="pain-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <div class="pain-body">
+                        <div class="pain-title">Site que não funciona no celular (onde estão seus clientes)</div>
+                        <div class="pain-text">70% das visitas hoje são mobile. Se o seu site não é responsivo, você está entregando uma experiência horrível para a maioria das pessoas que tentam te encontrar.</div>
+                    </div>
+                </div>
+                <div class="pain-item">
+                    <div class="pain-icon"><i class="fas fa-eye-slash"></i></div>
+                    <div class="pain-body">
+                        <div class="pain-title">Invisível para o Google — e para clientes em busca</div>
+                        <div class="pain-text">Um site sem SEO técnico é como uma loja no fundo de um beco sem placa. Seu cliente ideal está pesquisando o que você vende agora — e encontrando seu concorrente.</div>
+                    </div>
+                </div>
+                <div class="pain-item">
+                    <div class="pain-icon"><i class="fas fa-frown"></i></div>
+                    <div class="pain-body">
+                        <div class="pain-title">Design desatualizado que quebra a confiança em segundos</div>
+                        <div class="pain-text">75% dos consumidores julgam a credibilidade de uma empresa pelo design do site. Um visual antiquado comunica "essa empresa não se preocupa com detalhes" — exatamente o oposto do que você quer transmitir.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TIPOS DE PROJETOS -->
+<section class="projects-section" id="projetos">
+    <div class="projects-inner">
+        <div class="projects-header">
+            <div data-aos="fade-right">
+                <div class="section-label">O Que Desenvolvemos</div>
+                <h2 class="section-title">Cada projeto<br><strong>para o seu objetivo</strong></h2>
+            </div>
+            <div data-aos="fade-left">
+                <p class="projects-desc">
+                    Não existe receita de bolo em desenvolvimento web. <strong>Cada solução é projetada do zero para o problema específico do cliente</strong> — com a tecnologia certa, o design certo e a arquitetura certa para escalar.
+                </p>
+            </div>
+        </div>
+        <div class="projects-grid">
+            <div class="proj-card" data-aos="fade-up">
+                <div class="proj-num">01</div>
+                <div class="proj-icon-wrap"><i class="fas fa-globe proj-icon"></i></div>
+                <div class="proj-title">Sites Institucionais</div>
+                <div class="proj-text">Presença digital profissional que transmite autoridade, gera confiança e converte visitantes em contatos qualificados. Design exclusivo, copy persuasiva e SEO desde o primeiro dia.</div>
+                <div class="proj-tags">
+                    <span class="proj-tag">Next.js</span>
+                    <span class="proj-tag">WordPress</span>
+                    <span class="proj-tag">SEO</span>
+                    <span class="proj-tag">CMS</span>
+                </div>
+            </div>
+            <div class="proj-card" data-aos="fade-up" data-aos-delay="80">
+                <div class="proj-num">02</div>
+                <div class="proj-icon-wrap"><i class="fas fa-shopping-cart proj-icon"></i></div>
+                <div class="proj-title">E-commerce & Lojas Virtuais</div>
+                <div class="proj-text">Lojas digitais otimizadas para conversão — do catálogo ao checkout. Integração com meios de pagamento, controle de estoque, nota fiscal automática e painel de gestão completo.</div>
+                <div class="proj-tags">
+                    <span class="proj-tag">WooCommerce</span>
+                    <span class="proj-tag">Shopify</span>
+                    <span class="proj-tag">Custom</span>
+                    <span class="proj-tag">PIX/Boleto</span>
+                </div>
+            </div>
+            <div class="proj-card" data-aos="fade-up" data-aos-delay="160">
+                <div class="proj-num">03</div>
+                <div class="proj-icon-wrap"><i class="fas fa-rocket proj-icon"></i></div>
+                <div class="proj-title">Landing Pages de Alta Conversão</div>
+                <div class="proj-text">Páginas construídas com uma única missão: converter. Estrutura persuasiva, carregamento ultra-rápido, formulários otimizados e integração com seu CRM e ferramentas de marketing.</div>
+                <div class="proj-tags">
+                    <span class="proj-tag">A/B Testing</span>
+                    <span class="proj-tag">CRO</span>
+                    <span class="proj-tag">Analytics</span>
+                    <span class="proj-tag">Heatmap</span>
+                </div>
+            </div>
+            <div class="proj-card" data-aos="fade-up" data-aos-delay="0">
+                <div class="proj-num">04</div>
+                <div class="proj-icon-wrap"><i class="fas fa-cogs proj-icon"></i></div>
+                <div class="proj-title">Sistemas Web & Plataformas</div>
+                <div class="proj-text">Aplicações web sob medida: portais de clientes, sistemas de gestão, intranets, plataformas SaaS e dashboards. Arquitetura escalável, API robusta e segurança de ponta.</div>
+                <div class="proj-tags">
+                    <span class="proj-tag">React</span>
+                    <span class="proj-tag">Node.js</span>
+                    <span class="proj-tag">API REST</span>
+                    <span class="proj-tag">PostgreSQL</span>
+                </div>
+            </div>
+            <div class="proj-card" data-aos="fade-up" data-aos-delay="80">
+                <div class="proj-num">05</div>
+                <div class="proj-icon-wrap"><i class="fas fa-sync-alt proj-icon"></i></div>
+                <div class="proj-title">Redesign & Otimização</div>
+                <div class="proj-text">Transformamos sites lentos, desatualizados ou que não convertem em ferramentas poderosas de aquisição. Auditoria completa + redesign estratégico com manutenção do SEO existente.</div>
+                <div class="proj-tags">
+                    <span class="proj-tag">Auditoria</span>
+                    <span class="proj-tag">Performance</span>
+                    <span class="proj-tag">UI/UX</span>
+                    <span class="proj-tag">Core Web Vitals</span>
+                </div>
+            </div>
+            <div class="proj-card" data-aos="fade-up" data-aos-delay="160">
+                <div class="proj-num">06</div>
+                <div class="proj-icon-wrap"><i class="fas fa-plug proj-icon"></i></div>
+                <div class="proj-title">Integrações & APIs</div>
+                <div class="proj-text">Conectamos seu site ao ecossistema de ferramentas da sua empresa: ERP, CRM, WhatsApp, plataformas de pagamento, sistemas de email e qualquer outro serviço via API.</div>
+                <div class="proj-tags">
+                    <span class="proj-tag">Webhooks</span>
+                    <span class="proj-tag">REST API</span>
+                    <span class="proj-tag">HubSpot</span>
+                    <span class="proj-tag">RD Station</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TECNOLOGIAS -->
+<section class="tech-section" id="tecnologias">
+    <div class="tech-inner">
+        <div class="tech-header" data-aos="fade-up">
+            <div class="section-label">Stack Tecnológico</div>
+            <h2 class="section-title">Ferramentas de <strong>nível mundial</strong></h2>
+        </div>
+        <div class="tech-groups">
+            <div class="tech-group" data-aos="fade-up">
+                <div class="tech-group-title">Front-end</div>
+                <div class="tech-list">
+                    <div class="tech-item"><div class="tech-dot green"></div>React.js</div>
+                    <div class="tech-item"><div class="tech-dot green"></div>Next.js</div>
+                    <div class="tech-item"><div class="tech-dot green"></div>TypeScript</div>
+                    <div class="tech-item"><div class="tech-dot green"></div>Tailwind CSS</div>
+                    <div class="tech-item"><div class="tech-dot green"></div>Framer Motion</div>
+                </div>
+            </div>
+            <div class="tech-group" data-aos="fade-up" data-aos-delay="80">
+                <div class="tech-group-title">Back-end & CMS</div>
+                <div class="tech-list">
+                    <div class="tech-item"><div class="tech-dot blue"></div>Node.js</div>
+                    <div class="tech-item"><div class="tech-dot blue"></div>WordPress</div>
+                    <div class="tech-item"><div class="tech-dot blue"></div>PHP / Laravel</div>
+                    <div class="tech-item"><div class="tech-dot blue"></div>Strapi (Headless)</div>
+                    <div class="tech-item"><div class="tech-dot blue"></div>GraphQL</div>
+                </div>
+            </div>
+            <div class="tech-group" data-aos="fade-up" data-aos-delay="160">
+                <div class="tech-group-title">Banco de Dados</div>
+                <div class="tech-list">
+                    <div class="tech-item"><div class="tech-dot orange"></div>PostgreSQL</div>
+                    <div class="tech-item"><div class="tech-dot orange"></div>MySQL</div>
+                    <div class="tech-item"><div class="tech-dot orange"></div>MongoDB</div>
+                    <div class="tech-item"><div class="tech-dot orange"></div>Redis (Cache)</div>
+                    <div class="tech-item"><div class="tech-dot orange"></div>Supabase</div>
+                </div>
+            </div>
+            <div class="tech-group" data-aos="fade-up" data-aos-delay="240">
+                <div class="tech-group-title">Infraestrutura</div>
+                <div class="tech-list">
+                    <div class="tech-item"><div class="tech-dot purple"></div>AWS / Vercel</div>
+                    <div class="tech-item"><div class="tech-dot purple"></div>Cloudflare CDN</div>
+                    <div class="tech-item"><div class="tech-dot purple"></div>Docker</div>
+                    <div class="tech-item"><div class="tech-dot purple"></div>CI/CD Pipeline</div>
+                    <div class="tech-item"><div class="tech-dot purple"></div>SSL / HTTPS</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PERFORMANCE -->
+<section class="perf-section" id="performance">
+    <div class="perf-inner">
+        <div class="perf-layout">
+            <div class="perf-content" data-aos="fade-right">
+                <div class="section-label">Performance & Qualidade</div>
+                <h2 class="section-title">Sites que o<br><strong>Google ama entregar</strong></h2>
+                <p class="perf-body">
+                    Performance não é luxo — é requisito. <strong>O Google prioriza sites rápidos no ranking.</strong> Usuários abandonam sites lentos. Cada ponto a mais no PageSpeed é mais tráfego orgânico e mais conversão. Entregamos padrão 90+ em todos os projetos.
+                </p>
+                <div class="perf-list">
+                    <div class="perf-item">
+                        <div class="perf-check"><i class="fas fa-check"></i></div>
+                        <div>
+                            <div class="perf-item-title">Core Web Vitals otimizados</div>
+                            <div class="perf-item-text">LCP abaixo de 2.5s, FID abaixo de 100ms e CLS abaixo de 0.1 — as métricas que o Google usa para rankear sites.</div>
+                        </div>
+                    </div>
+                    <div class="perf-item">
+                        <div class="perf-check"><i class="fas fa-check"></i></div>
+                        <div>
+                            <div class="perf-item-title">Otimização de imagens e assets</div>
+                            <div class="perf-item-text">Conversão para formatos modernos (WebP/AVIF), lazy loading inteligente e compressão sem perda de qualidade visual.</div>
+                        </div>
+                    </div>
+                    <div class="perf-item">
+                        <div class="perf-check"><i class="fas fa-check"></i></div>
+                        <div>
+                            <div class="perf-item-title">CDN global e cache inteligente</div>
+                            <div class="perf-item-text">Arquivos servidos do servidor mais próximo do visitante, com cache configurado para carregamento instantâneo em revisitas.</div>
+                        </div>
+                    </div>
+                    <div class="perf-item">
+                        <div class="perf-check"><i class="fas fa-check"></i></div>
+                        <div>
+                            <div class="perf-item-title">SEO técnico desde a base</div>
+                            <div class="perf-item-text">Sitemap, schema markup, meta tags, URLs amigáveis, breadcrumbs e estrutura semântica — tudo configurado para máxima visibilidade.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div data-aos="fade-left" data-aos-delay="200">
+                <div class="lighthouse-card">
+                    <div class="lh-title">// Lighthouse Report — Projeto BmLev</div>
+                    <div class="lh-scores">
+                        <div class="lh-score">
+                            <div class="lh-circle">
+                                <svg width="80" height="80" viewBox="0 0 80 80">
+                                    <circle cx="40" cy="40" r="34" stroke="#e8e8e8" stroke-width="6" fill="none"/>
+                                    <circle cx="40" cy="40" r="34" stroke="#4ade80" stroke-width="6" fill="none" stroke-dasharray="213.6" stroke-dashoffset="17" stroke-linecap="round"/>
+                                </svg>
+                                <div class="lh-circle-num" style="color:#4ade80;">98</div>
+                            </div>
+                            <div class="lh-label">Performance</div>
+                        </div>
+                        <div class="lh-score">
+                            <div class="lh-circle">
+                                <svg width="80" height="80" viewBox="0 0 80 80">
+                                    <circle cx="40" cy="40" r="34" stroke="#e8e8e8" stroke-width="6" fill="none"/>
+                                    <circle cx="40" cy="40" r="34" stroke="#4ade80" stroke-width="6" fill="none" stroke-dasharray="213.6" stroke-dashoffset="0" stroke-linecap="round"/>
+                                </svg>
+                                <div class="lh-circle-num" style="color:#4ade80;">100</div>
+                            </div>
+                            <div class="lh-label">SEO</div>
+                        </div>
+                        <div class="lh-score">
+                            <div class="lh-circle">
+                                <svg width="80" height="80" viewBox="0 0 80 80">
+                                    <circle cx="40" cy="40" r="34" stroke="#e8e8e8" stroke-width="6" fill="none"/>
+                                    <circle cx="40" cy="40" r="34" stroke="#60a5fa" stroke-width="6" fill="none" stroke-dasharray="213.6" stroke-dashoffset="11" stroke-linecap="round"/>
+                                </svg>
+                                <div class="lh-circle-num" style="color:#60a5fa;">95</div>
+                            </div>
+                            <div class="lh-label">Acessibilidade</div>
+                        </div>
+                        <div class="lh-score">
+                            <div class="lh-circle">
+                                <svg width="80" height="80" viewBox="0 0 80 80">
+                                    <circle cx="40" cy="40" r="34" stroke="#e8e8e8" stroke-width="6" fill="none"/>
+                                    <circle cx="40" cy="40" r="34" stroke="#4ade80" stroke-width="6" fill="none" stroke-dasharray="213.6" stroke-dashoffset="0" stroke-linecap="round"/>
+                                </svg>
+                                <div class="lh-circle-num" style="color:#4ade80;">100</div>
+                            </div>
+                            <div class="lh-label">Boas Práticas</div>
+                        </div>
+                    </div>
+                    <div class="lh-bar-section">
+                        <div class="lh-bar-item">
+                            <div class="lh-bar-header"><span>Largest Contentful Paint</span><span style="color:#4ade80;">1.2s</span></div>
+                            <div class="lh-bar"><div class="lh-bar-fill" style="width:95%;background:#4ade80;"></div></div>
+                        </div>
+                        <div class="lh-bar-item">
+                            <div class="lh-bar-header"><span>Total Blocking Time</span><span style="color:#4ade80;">18ms</span></div>
+                            <div class="lh-bar"><div class="lh-bar-fill" style="width:98%;background:#4ade80;"></div></div>
+                        </div>
+                        <div class="lh-bar-item">
+                            <div class="lh-bar-header"><span>Cumulative Layout Shift</span><span style="color:#4ade80;">0.01</span></div>
+                            <div class="lh-bar"><div class="lh-bar-fill" style="width:99%;background:#4ade80;"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROCESSO -->
+<section class="process-section" id="processo">
+    <div class="process-inner">
+        <div class="process-header" data-aos="fade-up">
+            <div class="section-label">Metodologia</div>
+            <h2 class="section-title">Do briefing ao <strong>go-live</strong> em 45 dias</h2>
+        </div>
+        <div class="process-grid">
+            <div class="proc-step" data-aos="fade-up">
+                <div class="proc-num">01</div>
+                <div class="proc-title">Briefing</div>
+                <div class="proc-text">Entendemos objetivos, público e funcionalidades necessárias antes de escrever uma linha de código.</div>
+            </div>
+            <div class="proc-step" data-aos="fade-up" data-aos-delay="60">
+                <div class="proc-num">02</div>
+                <div class="proc-title">Wireframe</div>
+                <div class="proc-text">Estrutura e fluxo das páginas aprovados antes do design. Sem surpresas no caminho.</div>
+            </div>
+            <div class="proc-step" data-aos="fade-up" data-aos-delay="120">
+                <div class="proc-num">03</div>
+                <div class="proc-title">Design UI/UX</div>
+                <div class="proc-text">Protótipo visual em alta fidelidade. Você aprova cada pixel antes do desenvolvimento.</div>
+            </div>
+            <div class="proc-step" data-aos="fade-up" data-aos-delay="180">
+                <div class="proc-num">04</div>
+                <div class="proc-title">Desenvolvimento</div>
+                <div class="proc-text">Código limpo, semântico e escalável. Acesso ao progresso em tempo real via ambiente de staging.</div>
+            </div>
+            <div class="proc-step" data-aos="fade-up" data-aos-delay="240">
+                <div class="proc-num">05</div>
+                <div class="proc-title">Testes & QA</div>
+                <div class="proc-text">Testes em todos os dispositivos, navegadores e velocidades de conexão antes do lançamento.</div>
+            </div>
+            <div class="proc-step" data-aos="fade-up" data-aos-delay="300">
+                <div class="proc-num">06</div>
+                <div class="proc-title">Go-live & Suporte</div>
+                <div class="proc-text">Deploy com acompanhamento e suporte técnico pós-lançamento incluso por 30 dias.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- RESULTADOS -->
+<section class="results-section" id="resultados">
+    <div class="results-bg-text">&lt;/dev&gt;</div>
+    <div class="results-inner">
+        <div class="results-header" data-aos="fade-up">
+            <div class="section-label">Impacto Comprovado</div>
+            <h2 class="section-title" style="color:white;">Números de <strong>projetos reais</strong></h2>
+        </div>
+        <div class="stats-4" data-aos="fade-up">
+            <div class="s4-item">
+                <div class="s4-num" data-count="180">0<span>%</span></div>
+                <div class="s4-label">Aumento médio em conversões</div>
+            </div>
+            <div class="s4-item">
+                <div class="s4-num" data-count="300">0<span>+</span></div>
+                <div class="s4-label">Projetos entregues</div>
+            </div>
+            <div class="s4-item">
+                <div class="s4-num">45</div>
+                <div class="s4-label">Dias médios para entrega</div>
+            </div>
+            <div class="s4-item">
+                <div class="s4-num" data-count="98">0</div>
+                <div class="s4-label">PageSpeed médio entregue</div>
+            </div>
+        </div>
+        <div class="cases-grid" data-aos="fade-up">
+            <div class="case-card">
+                <div class="case-type">E-commerce — Moda</div>
+                <div class="case-title">Loja Virtual do Zero</div>
+                <div class="case-desc">"Nosso site antigo carregava em 8 segundos e vendia quase nada. Precisávamos de uma virada."</div>
+                <div class="case-metrics">
+                    <div class="case-metric">Carregamento de 8s → 1.3s</div>
+                    <div class="case-metric">Conversão aumentou 340%</div>
+                    <div class="case-metric">Faturamento online +9.000.000 AOA/mês</div>
+                </div>
+            </div>
+            <div class="case-card">
+                <div class="case-type">Sistema Web — Saúde</div>
+                <div class="case-title">Portal do Paciente</div>
+                <div class="case-desc">"Precisávamos de um sistema de agendamento online e área do paciente integrada ao prontuário."</div>
+                <div class="case-metrics">
+                    <div class="case-metric">2.400 agendamentos online/mês</div>
+                    <div class="case-metric">Redução de 60% em ligações</div>
+                    <div class="case-metric">NPS da clínica: de 42 para 78</div>
+                </div>
+            </div>
+            <div class="case-card">
+                <div class="case-type">Landing Page — B2B SaaS</div>
+                <div class="case-title">Página de Captação</div>
+                <div class="case-desc">"Investíamos em tráfego mas a taxa de conversão da landing page era de 1.2% — abaixo do mercado."</div>
+                <div class="case-metrics">
+                    <div class="case-metric">Conversão: 1.2% → 6.8%</div>
+                    <div class="case-metric">CPL reduziu em 72%</div>
+                    <div class="case-metric">ROI de ads multiplicou 4x</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PREÇOS -->
+<section class="pricing-section" id="planos">
+    <div class="pricing-inner">
+        <div class="pricing-header" data-aos="fade-up">
+            <div class="section-label">Investimento</div>
+            <h2 class="section-title">Planos de <strong>desenvolvimento</strong></h2>
+        </div>
+        <p class="pricing-subtitle" data-aos="fade-up">Um site que converte bem é o melhor investimento de marketing que você pode fazer — ele trabalha 24 horas, 365 dias por ano, sem salário e sem férias.</p>
+        <div class="pricing-grid">
+            <div class="p-card" data-aos="fade-up">
+                <div class="p-name">Presença</div>
+                <div class="p-price">245.000 AOA</div>
+                <div class="p-period">pagamento único</div>
+                <p class="p-desc">Para negócios que precisam de uma presença digital profissional e confiável para atrair e converter clientes.</p>
+                <ul class="p-features">
+                    <li><i class="fas fa-check"></i> Site institucional (até 6 páginas)</li>
+                    <li><i class="fas fa-check"></i> Design responsivo (mobile + desktop)</li>
+                    <li><i class="fas fa-check"></i> CMS para edição própria</li>
+                    <li><i class="fas fa-check"></i> SEO técnico básico</li>
+                    <li><i class="fas fa-check"></i> Formulário de contato integrado</li>
+                    <li><i class="fas fa-check"></i> Integração Google Analytics</li>
+                    <li><i class="fas fa-check"></i> 30 dias de suporte pós-entrega</li>
+                    <li class="dim"><i class="fas fa-times"></i> E-commerce</li>
+                    <li class="dim"><i class="fas fa-times"></i> Integrações avançadas</li>
+                </ul>
+                <a href="#contato" class="btn-p">Começar com Presença</a>
+            </div>
+            <div class="p-card featured" data-aos="fade-up" data-aos-delay="100">
+                <div class="p-badge">Mais Contratado</div>
+                <div class="p-name">Performance</div>
+                <div class="p-price">545.000 AOA</div>
+                <div class="p-period">pagamento único ou 3x</div>
+                <p class="p-desc">A solução completa para empresas que querem um site que realmente gera negócio — com e-commerce ou sistema de agendamento incluso.</p>
+                <ul class="p-features">
+                    <li><i class="fas fa-check"></i> Site completo (páginas ilimitadas)</li>
+                    <li><i class="fas fa-check"></i> Design UI/UX exclusivo</li>
+                    <li><i class="fas fa-check"></i> E-commerce OU sistema de agendamento</li>
+                    <li><i class="fas fa-check"></i> SEO técnico avançado</li>
+                    <li><i class="fas fa-check"></i> PageSpeed 90+ garantido</li>
+                    <li><i class="fas fa-check"></i> Integração com CRM e WhatsApp</li>
+                    <li><i class="fas fa-check"></i> Painel administrativo completo</li>
+                    <li><i class="fas fa-check"></i> 90 dias de suporte pós-entrega</li>
+                    <li><i class="fas fa-check"></i> Treinamento da equipe incluso</li>
+                </ul>
+                <a href="#contato" class="btn-p-feat">Quero o Plano Performance</a>
+            </div>
+            <div class="p-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="p-name">Enterprise</div>
+                <div class="p-price">Sob consulta</div>
+                <div class="p-period">proposta personalizada</div>
+                <p class="p-desc">Para sistemas web complexos, plataformas SaaS, marketplaces ou projetos com integrações avançadas e alto volume de acessos.</p>
+                <ul class="p-features">
+                    <li><i class="fas fa-check"></i> Arquitetura de sistema personalizada</li>
+                    <li><i class="fas fa-check"></i> Time dedicado (dev + design + QA)</li>
+                    <li><i class="fas fa-check"></i> Infraestrutura escalável na nuvem</li>
+                    <li><i class="fas fa-check"></i> API customizada e documentada</li>
+                    <li><i class="fas fa-check"></i> Painel de analytics avançado</li>
+                    <li><i class="fas fa-check"></i> Monitoramento 24/7</li>
+                    <li><i class="fas fa-check"></i> SLA contratual de uptime 99.9%</li>
+                    <li><i class="fas fa-check"></i> Suporte técnico mensal incluso</li>
+                </ul>
+                <a href="#contato" class="btn-p">Solicitar Proposta</a>
+            </div>
+        </div>
+        <p class="pricing-note" data-aos="fade-up"><strong>Precisa de manutenção ou hospedagem mensal?</strong> Oferecemos planos de suporte contínuo a partir de 24.500 AOA/mês — seu site sempre atualizado, seguro e funcionando.</p>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+    <div class="faq-inner">
+        <div class="faq-header" data-aos="fade-up">
+            <div class="section-label">Dúvidas Técnicas</div>
+            <h2 class="section-title">Antes de <strong>decidir</strong></h2>
+        </div>
+        <div class="faq-item" data-aos="fade-up">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                Quanto tempo leva para ficar pronto?
+                <div class="faq-icon"><i class="fas fa-plus"></i></div>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">Sites institucionais ficam prontos em 20 a 30 dias. Projetos com e-commerce ou funcionalidades avançadas levam 45 a 60 dias. Sistemas web e plataformas complexas têm prazo definido no escopo. O cronograma detalhado é acordado antes de começar, e você acompanha o progresso em tempo real no nosso ambiente de staging.</div>
+            </div>
+        </div>
+        <div class="faq-item" data-aos="fade-up">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                Posso editar o site sozinho depois de pronto?
+                <div class="faq-icon"><i class="fas fa-plus"></i></div>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">Sim. Todos os nossos projetos incluem um CMS (sistema de gerenciamento de conteúdo) intuitivo que permite editar textos, imagens, adicionar páginas e publicar novos conteúdos sem precisar de programador. Realizamos um treinamento prático com a sua equipe na entrega do projeto.</div>
+            </div>
+        </div>
+        <div class="faq-item" data-aos="fade-up">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                Vocês cuidam da hospedagem e do domínio?
+                <div class="faq-icon"><i class="fas fa-plus"></i></div>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">Sim. Cuidamos de todo o processo de hospedagem, configuração de servidor, SSL (HTTPS), CDN e domínio se necessário. O domínio fica registrado no seu nome e você tem acesso total. A hospedagem pode ser gerenciada por nós (plano de suporte mensal) ou transferida para a sua gestão após a entrega — você escolhe.</div>
+            </div>
+        </div>
+        <div class="faq-item" data-aos="fade-up">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                O site vai aparecer no Google?
+                <div class="faq-icon"><i class="fas fa-plus"></i></div>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">Todo projeto inclui SEO técnico — a base que o Google precisa para indexar seu site corretamente: sitemap, robots.txt, schema markup, URLs amigáveis e meta tags otimizadas. Isso garante que o Google encontre e entenda seu site. Para aparecer nas primeiras posições para palavras-chave competitivas, recomendamos combinar com nosso serviço de SEO orgânico e marketing de conteúdo.</div>
+            </div>
+        </div>
+        <div class="faq-item" data-aos="fade-up">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                E se eu precisar de alterações após a entrega?
+                <div class="faq-icon"><i class="fas fa-plus"></i></div>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">Todos os planos incluem um período de suporte pós-entrega (30 ou 90 dias) para ajustes e correções. Para alterações contínuas, reformas ou novas funcionalidades, oferecemos planos de suporte mensal com banco de horas, ou orçamento pontual por demanda. Nenhuma alteração é feita sem sua aprovação prévia e orçamento acordado.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-section" id="contato">
+    <div class="cta-inner">
+        <div class="cta-badge" data-aos="fade-up">
+            <div class="cta-badge-dot"></div>
+            Orçamento em 24h — Sem compromisso
+        </div>
+        <h2 class="cta-title" data-aos="fade-up">
+            Seu próximo cliente<br>
+            está procurando por você agora.<br>
+            <strong>Você aparece para ele?</strong>
+        </h2>
+        <p class="cta-text" data-aos="fade-up">
+            Conte-nos sobre o seu projeto e receba um orçamento detalhado em até 24 horas — com escopo, prazo e tecnologia recomendada. Nenhuma taxa oculta, nenhuma surpresa.
+        </p>
+        <div class="cta-actions" data-aos="fade-up">
+            <a href="https://wa.me/5511999990000?text=Olá!%20Preciso%20de%20um%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20desenvolvimento%20web%20da%20BmLev." target="_blank" class="btn-primary" style="padding:1rem 2.5rem;font-size:0.95rem;">
+                <i class="fab fa-whatsapp"></i> Solicitar Orçamento Grátis
+            </a>
+            <a href="mailto:contato@bmlevservices.com.br" class="btn-secondary" style="padding:1rem 2rem;font-size:0.9rem;">
+                <i class="fas fa-envelope"></i> Enviar por Email
+            </a>
+        </div>
+        <div class="cta-guarantee" data-aos="fade-up">
+            <i class="fas fa-shield-alt"></i>
+            Orçamento gratuito • Você é dono do código • Sem fidelidade após entrega
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-bottom">
+            <div class="footer-copy">© 2025 BmLev Services — Desenvolvimento Web</div>
+            <div class="footer-links-row">
+                <a href="index.html">Início</a>
+                <a href="index.html#services">Todos os Serviços</a>
+                <a href="index.html#contact">Contato</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/5511999990000?text=Olá!%20Tenho%20interesse%20em%20Desenvolvimento%20Web." class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+    AOS.init({ once: true, offset: 80, duration: 750, easing: 'ease-out-cubic' });
+
+    window.addEventListener('scroll', () => {
+        document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
+    document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open')));
+
+    // Dropdown menu
+    const servicesMenu = document.getElementById('servicesMenu');
+    if (servicesMenu) {
+        const servicesToggle = servicesMenu.querySelector('a');
+        servicesToggle.addEventListener('click', (e) => {
+            e.preventDefault();
+            servicesMenu.classList.toggle('active');
+        });
+        // Allow dropdown items to navigate normally
+        const dropdownItems = servicesMenu.querySelectorAll('.dropdown-item');
+        dropdownItems.forEach(item => {
+            item.addEventListener('click', () => {
+                servicesMenu.classList.remove('active');
+            });
+        });
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!servicesMenu.contains(e.target)) {
+                servicesMenu.classList.remove('active');
+            }
+        });
+    }
+
+    // Counters
+    const counterObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const target = parseInt(el.getAttribute('data-count'));
+            const span = el.querySelector('span');
+            const suffix = span ? span.textContent : '';
+            let count = 0;
+            const inc = target / 60;
+            const timer = setInterval(() => {
+                count += inc;
+                if (count >= target) {
+                    el.textContent = target;
+                    if (suffix) { const s = document.createElement('span'); s.textContent = suffix; el.appendChild(s); }
+                    clearInterval(timer);
+                } else {
+                    el.textContent = Math.floor(count);
+                    if (suffix) { const s = document.createElement('span'); s.textContent = suffix; el.appendChild(s); }
+                }
+            }, 22);
+            counterObserver.unobserve(el);
+        });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('[data-count]').forEach(c => counterObserver.observe(c));
+
+    // FAQ
+    function toggleFaq(btn) {
+        const item = btn.parentElement;
+        const answer = item.querySelector('.faq-answer');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(i => {
+            i.classList.remove('open');
+            i.querySelector('.faq-answer').style.maxHeight = '0';
+        });
+        if (!isOpen) {
+            item.classList.add('open');
+            answer.style.maxHeight = answer.scrollHeight + 40 + 'px';
+        }
+    }
+</script>
+</body>
+</html>

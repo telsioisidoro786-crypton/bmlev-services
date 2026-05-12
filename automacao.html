@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BmLev Services — Automação & TI em Angola. WhatsApp Bot, CRM, integração de processos e transformação digital para empresas angolanas.">
+    <title>Automação & TI — BmLev Services</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
+<style>
+/* ═══════════════════════════════════════════════════════════
+   TOKENS
+═══════════════════════════════════════════════════════════ */
+:root {
+    --black:    #0a0a0a;
+    --white:    #ffffff;
+    --gray-100: #f7f7f7;
+    --gray-200: #e8e8e8;
+    --gray-400: #a0a0a0;
+    --gray-600: #555555;
+}
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'DM Sans',sans-serif; background:var(--white); color:var(--black); overflow-x:hidden; }
+h1,h2,h3,h4 { font-family:'Cormorant Garamond',serif; }
+a { text-decoration:none; color:inherit; }
+::-webkit-scrollbar { width:4px; }
+::-webkit-scrollbar-track { background:var(--white); }
+::-webkit-scrollbar-thumb { background:var(--black); }
+
+/* ═══════════════════════════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════════════════════════ */
+.navbar {
+    position:fixed; top:0; left:0; right:0; z-index:1000;
+    padding:1.5rem 0;
+    background:rgba(255,255,255,0.95);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid transparent;
+    transition:all 0.4s ease;
+}
+.navbar.scrolled { padding:1rem 0; border-bottom:1px solid var(--gray-200); }
+.nav-inner { max-width:1300px; margin:0 auto; padding:0 2rem; display:flex; align-items:center; justify-content:space-between; }
+.nav-logo { font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:700; color:var(--black); letter-spacing:-0.5px; display:flex; align-items:center; height:44px; }
+.nav-logo span { font-weight:300; }
+.nav-links { display:flex; gap:2.5rem; list-style:none; align-items:center; }
+.nav-links a { color:var(--gray-600); font-size:0.875rem; font-weight:500; transition:color 0.3s; position:relative; }
+.nav-links a::after { content:''; position:absolute; bottom:-3px; left:0; width:0; height:1px; background:var(--black); transition:width 0.3s ease; }
+.nav-links a:hover { color:var(--black); }
+.nav-links a:hover::after { width:100%; }
+.nav-back { display:inline-flex; align-items:center; gap:6px; font-size:0.8rem; color:var(--gray-400); transition:color 0.3s; }
+.nav-back:hover { color:var(--black); }
+.nav-back::after { display:none!important; }
+.nav-cta { background:var(--black); color:var(--white)!important; padding:0.6rem 1.4rem; font-size:0.85rem!important; font-weight:500!important; border:1px solid var(--black); transition:all 0.3s ease; }
+.nav-cta:hover { background:var(--white)!important; color:var(--black)!important; }
+.nav-cta::after { display:none!important; }
+.hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:4px; }
+.hamburger span { display:block; width:22px; height:1.5px; background:var(--black); transition:all 0.3s ease; }
+@media(max-width:768px){
+    .nav-links { display:none; }
+    .hamburger { display:flex; }
+    .nav-links.open { display:flex; flex-direction:column; position:fixed; inset:0; background:var(--white); justify-content:center; align-items:center; gap:2rem; z-index:999; }
+    .nav-links.open a { font-size:1.5rem; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   HERO — layout full-width partido ao meio (distinto do tráfego)
+═══════════════════════════════════════════════════════════ */
+.hero {
+    min-height:100vh;
+    background:var(--black);
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    position:relative;
+    overflow:hidden;
+    padding-top:64px;
+}
+/* Linha vertical divisória */
+.hero::after {
+    content:'';
+    position:absolute; top:0; left:50%; bottom:0;
+    width:1px;
+    background:rgba(255,255,255,0.06);
+    pointer-events:none;
+}
+.hero-grid-bg {
+    position:absolute; inset:0;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);
+    background-size:70px 70px;
+    pointer-events:none;
+}
+.hero-orb { position:absolute; border-radius:50%; filter:blur(130px); pointer-events:none; }
+.hero-orb-1 { width:500px; height:500px; background:rgba(255,255,255,0.03); bottom:-150px; left:-100px; animation:orbFloat 16s ease-in-out infinite; }
+.hero-orb-2 { width:350px; height:350px; background:rgba(255,255,255,0.025); top:-80px; right:25%; animation:orbFloat 20s ease-in-out infinite reverse; }
+@keyframes orbFloat { 0%,100%{transform:translate(0,0);} 50%{transform:translate(20px,-30px);} }
+
+/* Coluna esquerda — copy */
+.hero-left {
+    padding:7rem 4rem 5rem 3rem;
+    display:flex; flex-direction:column; justify-content:center;
+    position:relative; z-index:2;
+    max-width:700px;
+}
+.hero-breadcrumb {
+    font-size:0.68rem; letter-spacing:3px; text-transform:uppercase;
+    color:rgba(255,255,255,0.2); margin-bottom:1.5rem;
+    display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+    font-family:'Space Mono',monospace;
+}
+.hero-breadcrumb a { color:rgba(255,255,255,0.2); transition:color 0.3s; }
+.hero-breadcrumb a:hover { color:rgba(255,255,255,0.55); }
+.hero-breadcrumb i { font-size:0.5rem; }
+.hero-badge {
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1);
+    padding:0.4rem 1rem; font-size:0.7rem; letter-spacing:2px;
+    text-transform:uppercase; color:rgba(255,255,255,0.45); margin-bottom:1.8rem;
+    font-family:'Space Mono',monospace;
+}
+.hero-badge-dot { width:6px; height:6px; background:#fff; border-radius:50%; animation:pulse 2s ease-in-out infinite; flex-shrink:0; }
+@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.2;} }
+.hero-title {
+    font-size:clamp(2.8rem,4vw,5.5rem);
+    font-weight:300; color:var(--white);
+    line-height:1.02; letter-spacing:-2.5px;
+    margin-bottom:1.5rem;
+}
+.hero-title strong { font-weight:700; }
+.hero-title em { font-style:italic; font-weight:300; color:rgba(255,255,255,0.38); display:block; }
+.hero-desc {
+    font-size:1rem; color:rgba(255,255,255,0.45);
+    line-height:1.9; max-width:460px;
+    margin-bottom:2.5rem; font-weight:300;
+}
+.hero-desc strong { color:rgba(255,255,255,0.82); font-weight:500; }
+.hero-actions { display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:3rem; }
+.btn-primary { background:var(--white); color:var(--black); padding:0.9rem 2rem; font-size:0.875rem; font-weight:600; display:inline-flex; align-items:center; gap:10px; border:1px solid var(--white); transition:all 0.3s ease; }
+.btn-primary:hover { background:transparent; color:var(--white); }
+.btn-secondary { background:transparent; color:rgba(255,255,255,0.55); padding:0.9rem 2rem; font-size:0.875rem; font-weight:500; display:inline-flex; align-items:center; gap:10px; border:1px solid rgba(255,255,255,0.15); transition:all 0.3s ease; }
+.btn-secondary:hover { border-color:rgba(255,255,255,0.5); color:var(--white); }
+.hero-trust { display:flex; align-items:center; gap:2rem; flex-wrap:wrap; }
+.hero-trust-item { display:flex; align-items:center; gap:0.5rem; font-size:0.73rem; color:rgba(255,255,255,0.25); }
+.hero-trust-item i { font-size:0.65rem; }
+
+/* Coluna direita — fluxo de automação animado */
+.hero-right {
+    position:relative; z-index:2;
+    display:flex; align-items:center; justify-content:center;
+    padding:7rem 3rem 5rem 4rem;
+}
+.auto-flow { display:flex; flex-direction:column; gap:0; width:100%; max-width:380px; }
+.af-node {
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    padding:1.1rem 1.5rem;
+    display:flex; align-items:center; gap:1.1rem;
+    position:relative; transition:all 0.35s;
+    cursor:default;
+}
+.af-node:hover { background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.16); }
+.af-node-icon {
+    width:40px; height:40px; flex-shrink:0;
+    background:rgba(255,255,255,0.07);
+    display:flex; align-items:center; justify-content:center;
+    font-size:1rem;
+}
+.af-node-icon.wa    { color:#25d366; }
+.af-node-icon.crm   { color:#4285f4; }
+.af-node-icon.proc  { color:#f59e0b; }
+.af-node-icon.bot   { color:#a78bfa; }
+.af-node-icon.dash  { color:#34d399; }
+.af-node-body { flex:1; }
+.af-node-title { font-size:0.82rem; font-weight:600; color:var(--white); margin-bottom:2px; }
+.af-node-sub   { font-size:0.68rem; color:rgba(255,255,255,0.28); font-family:'Space Mono',monospace; }
+.af-node-status {
+    font-size:0.55rem; letter-spacing:1.5px; text-transform:uppercase;
+    padding:2px 8px; font-weight:600; flex-shrink:0;
+}
+.af-node-status.active { background:rgba(52,211,153,0.12); color:#34d399; border:1px solid rgba(52,211,153,0.2); }
+.af-node-status.running { background:rgba(245,158,11,0.12); color:#f59e0b; border:1px solid rgba(245,158,11,0.2); animation:blink 1.8s ease-in-out infinite; }
+.af-node-status.idle { background:rgba(255,255,255,0.05); color:rgba(255,255,255,0.25); border:1px solid rgba(255,255,255,0.08); }
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+
+/* Setas entre nós */
+.af-arrow {
+    display:flex; align-items:center; justify-content:center;
+    height:32px; position:relative;
+}
+.af-arrow::before {
+    content:''; position:absolute; left:50%; top:0; bottom:0;
+    width:1px; background:rgba(255,255,255,0.1);
+    transform:translateX(-50%);
+}
+.af-arrow i { font-size:0.6rem; color:rgba(255,255,255,0.2); position:relative; z-index:1; background:var(--black); padding:2px; }
+
+/* Bloco de métricas hero */
+.af-metrics {
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:1px; background:rgba(255,255,255,0.06);
+    margin-top:1.5rem;
+}
+.af-metric {
+    background:var(--black); padding:1rem 1.2rem;
+    text-align:center;
+}
+.af-metric-val { font-family:'Cormorant Garamond',serif; font-size:1.8rem; font-weight:700; color:var(--white); letter-spacing:-1px; }
+.af-metric-lbl { font-size:0.6rem; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,0.2); margin-top:2px; font-family:'Space Mono',monospace; }
+
+.hero-scroll { position:absolute; bottom:2rem; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:8px; color:rgba(255,255,255,0.2); font-size:0.62rem; letter-spacing:2.5px; text-transform:uppercase; z-index:3; }
+.hero-scroll-line { width:1px; height:40px; background:rgba(255,255,255,0.1); animation:scrollLine 2s ease-in-out infinite; }
+@keyframes scrollLine { 0%{transform:scaleY(0);transform-origin:top;} 50%{transform:scaleY(1);transform-origin:top;} 51%{transform:scaleY(1);transform-origin:bottom;} 100%{transform:scaleY(0);transform-origin:bottom;} }
+
+/* ═══════════════════════════════════════════════════════════
+   MARQUEE
+═══════════════════════════════════════════════════════════ */
+.marquee-section { background:var(--black); border-top:1px solid rgba(255,255,255,0.05); border-bottom:1px solid rgba(255,255,255,0.05); padding:1.1rem 0; overflow:hidden; }
+.marquee-track { display:flex; white-space:nowrap; animation:marquee 32s linear infinite; }
+.marquee-item { display:inline-flex; align-items:center; gap:1.5rem; padding:0 2rem; font-size:0.68rem; letter-spacing:3px; text-transform:uppercase; color:rgba(255,255,255,0.18); font-weight:500; font-family:'Space Mono',monospace; }
+.marquee-dot { width:4px; height:4px; background:rgba(255,255,255,0.12); border-radius:50%; }
+@keyframes marquee { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+/* ═══════════════════════════════════════════════════════════
+   PARTILHADO
+═══════════════════════════════════════════════════════════ */
+.section-label { font-size:0.68rem; letter-spacing:3px; text-transform:uppercase; color:var(--gray-400); font-weight:600; margin-bottom:0.8rem; }
+.section-title { font-size:clamp(2.2rem,3.5vw,3.8rem); font-weight:300; letter-spacing:-1.5px; line-height:1.1; color:var(--black); }
+.section-title strong { font-weight:700; }
+
+/* ═══════════════════════════════════════════════════════════
+   DORES — layout em linha horizontal (distinto)
+═══════════════════════════════════════════════════════════ */
+.pain-section { padding:7rem 0; background:var(--black); position:relative; overflow:hidden; }
+.pain-section::before { content:'MANUAL'; position:absolute; font-family:'Cormorant Garamond',serif; font-size:20vw; font-weight:700; color:rgba(255,255,255,0.018); top:50%; left:50%; transform:translate(-50%,-50%); pointer-events:none; white-space:nowrap; letter-spacing:-6px; }
+.pain-inner { max-width:1300px; margin:0 auto; padding:0 2rem; position:relative; z-index:2; }
+.pain-header { margin-bottom:4rem; display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:end; }
+.pain-header .section-label { color:rgba(255,255,255,0.28); }
+.pain-header .section-title { color:var(--white); }
+.pain-header-desc { font-size:0.95rem; color:rgba(255,255,255,0.35); line-height:1.85; font-weight:300; }
+.pain-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:rgba(255,255,255,0.06); }
+.pain-card {
+    background:var(--black); padding:2.5rem 2rem;
+    border-top:2px solid transparent;
+    transition:all 0.35s;
+}
+.pain-card:hover { background:#0e0e0e; border-top-color:var(--white); }
+.pain-num { font-family:'Space Mono',monospace; font-size:0.65rem; color:rgba(255,255,255,0.18); letter-spacing:2px; margin-bottom:1.5rem; }
+.pain-icon { font-size:1.6rem; color:rgba(255,255,255,0.18); margin-bottom:1rem; transition:color 0.35s; }
+.pain-card:hover .pain-icon { color:rgba(255,255,255,0.65); }
+.pain-title { font-size:1rem; font-weight:600; color:var(--white); margin-bottom:0.65rem; }
+.pain-text { font-size:0.82rem; color:rgba(255,255,255,0.3); line-height:1.8; font-weight:300; }
+
+/* ═══════════════════════════════════════════════════════════
+   SERVIÇOS — 3 serviços principais em destaque
+═══════════════════════════════════════════════════════════ */
+.services-section { padding:8rem 0; background:var(--white); }
+.services-inner { max-width:1300px; margin:0 auto; padding:0 2rem; }
+.services-header { text-align:center; margin-bottom:5rem; }
+.services-header .section-title { max-width:700px; margin:0 auto; }
+.services-header p { font-size:0.95rem; color:var(--gray-600); font-weight:300; line-height:1.85; max-width:560px; margin:1.2rem auto 0; }
+
+/* Serviço 1 — WhatsApp Bot (destaque full-width) */
+.svc-featured {
+    display:grid; grid-template-columns:1fr 1fr;
+    border:1px solid var(--gray-200); margin-bottom:1.5rem;
+    overflow:hidden; transition:border-color 0.3s;
+}
+.svc-featured:hover { border-color:var(--black); }
+.svc-featured-content { padding:4rem; display:flex; flex-direction:column; justify-content:center; }
+.svc-featured-visual {
+    background:var(--black);
+    display:flex; align-items:center; justify-content:center;
+    padding:3rem; min-height:380px;
+    position:relative; overflow:hidden;
+}
+.svc-featured-visual::before {
+    content:''; position:absolute; inset:0;
+    background-image:linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);
+    background-size:40px 40px;
+}
+.svc-tag { display:inline-flex; align-items:center; gap:6px; background:var(--gray-100); border:1px solid var(--gray-200); padding:3px 10px; font-size:0.58rem; letter-spacing:2px; text-transform:uppercase; color:var(--gray-400); font-weight:600; margin-bottom:1.2rem; }
+.svc-title { font-family:'Cormorant Garamond',serif; font-size:2.4rem; font-weight:600; color:var(--black); margin-bottom:1rem; line-height:1.1; letter-spacing:-0.5px; }
+.svc-desc { font-size:0.9rem; color:var(--gray-600); line-height:1.85; font-weight:300; margin-bottom:1.8rem; }
+.svc-list { list-style:none; display:flex; flex-direction:column; gap:0.6rem; margin-bottom:2rem; }
+.svc-list li { font-size:0.83rem; color:var(--gray-600); display:flex; align-items:flex-start; gap:0.75rem; line-height:1.5; }
+.svc-list li i { font-size:0.6rem; color:var(--black); flex-shrink:0; margin-top:4px; }
+.svc-price-line { display:flex; align-items:baseline; gap:0.5rem; margin-bottom:1.5rem; }
+.svc-price { font-family:'Cormorant Garamond',serif; font-size:2.4rem; font-weight:700; color:var(--black); letter-spacing:-1px; }
+.svc-price-sub { font-size:0.8rem; color:var(--gray-400); font-weight:300; }
+.svc-price-old { font-family:'Cormorant Garamond',serif; font-size:1.1rem; color:var(--gray-400); text-decoration:line-through; }
+.svc-cta { display:inline-flex; align-items:center; gap:10px; background:var(--black); color:var(--white); padding:0.85rem 1.8rem; font-size:0.85rem; font-weight:600; border:1px solid var(--black); transition:all 0.3s; }
+.svc-cta:hover { background:transparent; color:var(--black); }
+.svc-cta.wa { background:#25d366; border-color:#25d366; color:#fff; }
+.svc-cta.wa:hover { background:transparent; color:#25d366; border-color:#25d366; }
+
+/* Chat mockup */
+.chat-mock { width:100%; max-width:320px; position:relative; z-index:1; }
+.cm-header { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); padding:0.9rem 1.2rem; display:flex; align-items:center; gap:0.8rem; margin-bottom:2px; }
+.cm-avatar { width:36px; height:36px; background:#25d366; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1rem; color:#fff; flex-shrink:0; }
+.cm-name { font-size:0.82rem; font-weight:600; color:var(--white); }
+.cm-status { font-size:0.65rem; color:#34d399; }
+.cm-body { background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); border-top:none; padding:1rem; display:flex; flex-direction:column; gap:0.75rem; }
+.cm-msg { max-width:78%; padding:0.6rem 0.9rem; font-size:0.75rem; line-height:1.55; border-radius:0; }
+.cm-msg.bot { background:rgba(255,255,255,0.07); color:rgba(255,255,255,0.75); align-self:flex-start; border:1px solid rgba(255,255,255,0.06); }
+.cm-msg.user { background:rgba(37,211,102,0.12); color:rgba(255,255,255,0.65); align-self:flex-end; border:1px solid rgba(37,211,102,0.15); }
+.cm-typing { display:flex; gap:4px; align-items:center; padding:0.5rem 0; }
+.cm-typing span { width:6px; height:6px; background:rgba(255,255,255,0.2); border-radius:50%; animation:typingDot 1.2s ease-in-out infinite; }
+.cm-typing span:nth-child(2) { animation-delay:0.2s; }
+.cm-typing span:nth-child(3) { animation-delay:0.4s; }
+@keyframes typingDot { 0%,60%,100%{transform:translateY(0);opacity:0.3;} 30%{transform:translateY(-5px);opacity:1;} }
+
+/* Grid de serviços secundários (2 colunas) */
+.svc-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+.svc-card {
+    border:1px solid var(--gray-200); padding:3rem;
+    position:relative; overflow:hidden; transition:all 0.35s;
+    display:flex; flex-direction:column;
+}
+.svc-card::before { content:''; position:absolute; bottom:0; left:0; width:0; height:2px; background:var(--black); transition:width 0.45s cubic-bezier(.4,0,.2,1); }
+.svc-card:hover { border-color:var(--black); }
+.svc-card:hover::before { width:100%; }
+.svc-card-num { font-family:'Space Mono',monospace; font-size:0.62rem; color:var(--gray-400); letter-spacing:2px; margin-bottom:1.5rem; }
+.svc-card-icon { width:52px; height:52px; background:var(--gray-100); border:1px solid var(--gray-200); display:flex; align-items:center; justify-content:center; font-size:1.2rem; color:var(--black); margin-bottom:1.5rem; transition:all 0.35s; }
+.svc-card:hover .svc-card-icon { background:var(--black); color:var(--white); border-color:var(--black); }
+.svc-card-title { font-family:'Cormorant Garamond',serif; font-size:1.7rem; font-weight:600; color:var(--black); margin-bottom:0.75rem; line-height:1.15; }
+.svc-card-desc { font-size:0.875rem; color:var(--gray-600); line-height:1.85; font-weight:300; flex:1; margin-bottom:1.5rem; }
+.svc-card-features { list-style:none; display:flex; flex-direction:column; gap:0.45rem; margin-bottom:1.8rem; }
+.svc-card-features li { font-size:0.8rem; color:var(--gray-400); display:flex; align-items:center; gap:8px; }
+.svc-card-features li::before { content:'—'; font-size:0.7rem; flex-shrink:0; }
+.svc-card-foot { display:flex; align-items:baseline; justify-content:space-between; }
+.svc-card-price { font-family:'Cormorant Garamond',serif; font-size:1.8rem; font-weight:700; color:var(--black); letter-spacing:-0.5px; }
+.svc-card-price sub { font-size:0.9rem; font-weight:400; letter-spacing:0; }
+
+/* ═══════════════════════════════════════════════════════════
+   RESULTADOS
+═══════════════════════════════════════════════════════════ */
+.results-section { padding:7rem 0; background:var(--gray-100); }
+.results-inner { max-width:1300px; margin:0 auto; padding:0 2rem; }
+.results-layout { display:grid; grid-template-columns:1fr 1fr; gap:6rem; align-items:center; }
+.results-left .section-label { margin-bottom:0.8rem; }
+.results-left p { font-size:0.95rem; color:var(--gray-600); line-height:1.9; font-weight:300; margin-top:1.2rem; }
+.results-left p strong { color:var(--black); font-weight:600; }
+.results-numbers { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--gray-200); margin-top:2.5rem; }
+.rn-item { background:var(--white); padding:2rem 1.8rem; border-bottom:2px solid transparent; transition:border-color 0.3s; }
+.rn-item:hover { border-bottom-color:var(--black); }
+.rn-num { font-family:'Cormorant Garamond',serif; font-size:3.5rem; font-weight:700; color:var(--black); letter-spacing:-2px; line-height:1; }
+.rn-lbl { font-size:0.72rem; color:var(--gray-400); letter-spacing:1.5px; text-transform:uppercase; margin-top:0.4rem; }
+/* Testemunho direita */
+.results-right { display:flex; flex-direction:column; gap:1.5rem; }
+.testimonial-card {
+    background:var(--white); border:1px solid var(--gray-200);
+    padding:2rem 2.2rem; position:relative;
+    transition:border-color 0.3s;
+}
+.testimonial-card:hover { border-color:var(--black); }
+.tc-quote-mark { font-family:'Cormorant Garamond',serif; font-size:4rem; color:var(--gray-200); line-height:0.75; margin-bottom:0.8rem; user-select:none; }
+.tc-text { font-size:0.9rem; color:var(--gray-600); line-height:1.85; font-weight:300; margin-bottom:1.2rem; }
+.tc-author { display:flex; align-items:center; gap:0.75rem; }
+.tc-av { width:38px; height:38px; border-radius:50%; background:var(--black); display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond',serif; font-size:1rem; font-weight:700; color:var(--white); flex-shrink:0; }
+.tc-name { font-size:0.85rem; font-weight:600; color:var(--black); }
+.tc-role { font-size:0.7rem; color:var(--gray-400); }
+.tc-result-tag { position:absolute; top:1.2rem; right:1.2rem; background:var(--gray-100); border:1px solid var(--gray-200); padding:3px 10px; font-size:0.58rem; letter-spacing:1.5px; text-transform:uppercase; color:var(--gray-400); font-weight:600; }
+
+/* ═══════════════════════════════════════════════════════════
+   PROCESSO — timeline horizontal invertida
+═══════════════════════════════════════════════════════════ */
+.process-section { padding:8rem 0; background:var(--white); }
+.process-inner { max-width:1300px; margin:0 auto; padding:0 2rem; }
+.process-header { text-align:center; margin-bottom:5rem; }
+.process-header p { font-size:0.95rem; color:var(--gray-600); font-weight:300; line-height:1.85; max-width:560px; margin:1rem auto 0; }
+.timeline { display:flex; flex-direction:column; gap:0; border:1px solid var(--gray-200); }
+.tl-item {
+    display:grid; grid-template-columns:200px 1fr;
+    border-bottom:1px solid var(--gray-200);
+    transition:background 0.3s;
+}
+.tl-item:last-child { border-bottom:none; }
+.tl-item:hover { background:var(--gray-100); }
+.tl-left {
+    padding:2.5rem 2rem;
+    border-right:1px solid var(--gray-200);
+    display:flex; flex-direction:column; justify-content:center;
+    gap:0.5rem; background:var(--gray-100);
+    transition:background 0.3s;
+}
+.tl-item:hover .tl-left { background:var(--gray-200); }
+.tl-step { font-family:'Space Mono',monospace; font-size:0.6rem; color:var(--gray-400); letter-spacing:2px; text-transform:uppercase; }
+.tl-phase { font-family:'Cormorant Garamond',serif; font-size:1.4rem; font-weight:600; color:var(--black); }
+.tl-days { font-size:0.7rem; color:var(--gray-400); font-weight:300; }
+.tl-right { padding:2.5rem 3rem; display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; align-items:start; }
+.tl-content {}
+.tl-title { font-size:1rem; font-weight:600; color:var(--black); margin-bottom:0.5rem; }
+.tl-desc { font-size:0.83rem; color:var(--gray-600); line-height:1.75; font-weight:300; }
+.tl-deliverables { display:flex; flex-direction:column; gap:0.4rem; }
+.tl-del { font-size:0.78rem; color:var(--gray-400); display:flex; align-items:center; gap:8px; }
+.tl-del i { font-size:0.6rem; color:var(--gray-400); }
+
+/* ═══════════════════════════════════════════════════════════
+   PLANOS — grid 3 colunas sobre fundo preto
+═══════════════════════════════════════════════════════════ */
+.pricing-section { padding:8rem 0; background:var(--black); position:relative; overflow:hidden; }
+.pricing-bg { position:absolute; font-family:'Cormorant Garamond',serif; font-size:22vw; font-weight:700; color:rgba(255,255,255,0.018); top:50%; left:-3%; transform:translateY(-50%); pointer-events:none; letter-spacing:-10px; white-space:nowrap; }
+.pricing-inner { max-width:1300px; margin:0 auto; padding:0 2rem; position:relative; z-index:2; }
+.pricing-header { margin-bottom:4rem; display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:end; }
+.pricing-header .section-label { color:rgba(255,255,255,0.28); }
+.pricing-header .section-title { color:var(--white); }
+.pricing-header p { font-size:0.9rem; color:rgba(255,255,255,0.32); line-height:1.85; font-weight:300; }
+.pricing-header p strong { color:rgba(255,255,255,0.7); font-weight:500; }
+.pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:rgba(255,255,255,0.06); }
+.plan-card { background:var(--black); padding:3rem 2.5rem; position:relative; transition:background 0.3s; }
+.plan-card.highlight { background:var(--white); }
+.plan-card:hover:not(.highlight) { background:#0f0f0f; }
+.plan-badge { display:inline-flex; align-items:center; gap:6px; font-size:0.55rem; letter-spacing:2.5px; text-transform:uppercase; font-weight:600; padding:3px 10px; margin-bottom:1.5rem; font-family:'Space Mono',monospace; }
+.plan-card:not(.highlight) .plan-badge { background:rgba(255,255,255,0.07); color:rgba(255,255,255,0.38); border:1px solid rgba(255,255,255,0.1); }
+.plan-card.highlight .plan-badge { background:var(--black); color:var(--white); }
+.plan-name { font-family:'Cormorant Garamond',serif; font-size:1.8rem; font-weight:600; margin-bottom:0.4rem; }
+.plan-card:not(.highlight) .plan-name { color:var(--white); }
+.plan-card.highlight .plan-name { color:var(--black); }
+.plan-tagline { font-size:0.8rem; font-weight:300; margin-bottom:2rem; }
+.plan-card:not(.highlight) .plan-tagline { color:rgba(255,255,255,0.28); }
+.plan-card.highlight .plan-tagline { color:var(--gray-600); }
+.plan-price { margin-bottom:2rem; }
+.plan-price-val { font-family:'Cormorant Garamond',serif; font-size:3.2rem; font-weight:700; letter-spacing:-2px; line-height:1; }
+.plan-card:not(.highlight) .plan-price-val { color:var(--white); }
+.plan-card.highlight .plan-price-val { color:var(--black); }
+.plan-price-sub { font-size:1rem; font-weight:400; letter-spacing:0; }
+.plan-price-period { font-size:0.75rem; font-weight:300; margin-top:4px; }
+.plan-card:not(.highlight) .plan-price-period { color:rgba(255,255,255,0.25); }
+.plan-card.highlight .plan-price-period { color:var(--gray-400); }
+.plan-divider { height:1px; margin-bottom:2rem; }
+.plan-card:not(.highlight) .plan-divider { background:rgba(255,255,255,0.07); }
+.plan-card.highlight .plan-divider { background:var(--gray-200); }
+.plan-features { list-style:none; display:flex; flex-direction:column; gap:0.7rem; margin-bottom:2.5rem; }
+.plan-features li { font-size:0.83rem; display:flex; align-items:flex-start; gap:0.75rem; line-height:1.5; }
+.plan-card:not(.highlight) .plan-features li { color:rgba(255,255,255,0.5); }
+.plan-card.highlight .plan-features li { color:var(--gray-600); }
+.plan-features li i { font-size:0.65rem; flex-shrink:0; margin-top:3px; }
+.plan-card:not(.highlight) .plan-features li i { color:rgba(255,255,255,0.25); }
+.plan-card.highlight .plan-features li i { color:var(--black); }
+.plan-features li.star { font-weight:600; }
+.plan-card.highlight .plan-features li.star { color:var(--black); }
+.plan-cta { display:block; width:100%; padding:0.95rem; text-align:center; font-size:0.85rem; font-weight:600; transition:all 0.3s; }
+.plan-card:not(.highlight) .plan-cta { background:rgba(255,255,255,0.07); color:rgba(255,255,255,0.7); border:1px solid rgba(255,255,255,0.12); }
+.plan-card:not(.highlight) .plan-cta:hover { background:var(--white); color:var(--black); border-color:var(--white); }
+.plan-card.highlight .plan-cta { background:var(--black); color:var(--white); border:1px solid var(--black); }
+.plan-card.highlight .plan-cta:hover { background:transparent; color:var(--black); }
+
+/* ═══════════════════════════════════════════════════════════
+   INTEGRAÇÕES — grid de logos/ferramentas
+═══════════════════════════════════════════════════════════ */
+.integrations-section { padding:7rem 0; background:var(--gray-100); }
+.int-inner { max-width:1300px; margin:0 auto; padding:0 2rem; }
+.int-header { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:end; margin-bottom:4rem; }
+.int-header-desc { font-size:0.95rem; color:var(--gray-600); line-height:1.85; font-weight:300; }
+.int-header-desc strong { color:var(--black); }
+.int-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:1.5rem; }
+.int-card {
+    background:var(--white); border:1px solid var(--gray-200);
+    padding:1.8rem 1.2rem; text-align:center;
+    transition:all 0.3s; display:flex; flex-direction:column;
+    align-items:center; gap:0.6rem;
+}
+.int-card:hover { border-color:var(--black); transform:translateY(-4px); box-shadow:0 8px 28px rgba(0,0,0,0.07); }
+.int-icon { font-size:2rem; }
+.int-name { font-size:0.72rem; font-weight:600; color:var(--black); }
+.int-type { font-size:0.62rem; color:var(--gray-400); }
+/* Cores das ferramentas */
+.int-icon.whatsapp { color:#25d366; }
+.int-icon.google    { color:#4285f4; }
+.int-icon.notion    { color:#000; }
+.int-icon.zapier    { color:#ff4a00; }
+.int-icon.gmail     { color:#ea4335; }
+.int-icon.sheets    { color:#34a853; }
+.int-icon.trello    { color:#0052cc; }
+.int-icon.airtable  { color:#f6aa29; }
+.int-icon.slack     { color:#4a154b; }
+.int-icon.make      { color:#6d00cc; }
+.int-icon.hubspot   { color:#ff7a59; }
+.int-icon.typeform  { color:#262627; }
+
+/* ═══════════════════════════════════════════════════════════
+   FAQ
+═══════════════════════════════════════════════════════════ */
+.faq-section { padding:7rem 0; background:var(--white); }
+.faq-inner { max-width:900px; margin:0 auto; padding:0 2rem; }
+.faq-header { text-align:center; margin-bottom:4rem; }
+.faq-list { display:flex; flex-direction:column; }
+.faq-item { border-bottom:1px solid var(--gray-200); }
+.faq-item:first-child { border-top:1px solid var(--gray-200); }
+.faq-question { width:100%; background:none; border:none; cursor:pointer; padding:1.5rem 0; display:flex; align-items:center; justify-content:space-between; gap:1rem; font-family:'DM Sans',sans-serif; font-size:1rem; font-weight:500; color:var(--black); text-align:left; transition:color 0.2s; }
+.faq-question:hover { color:var(--gray-600); }
+.faq-icon { width:28px; height:28px; background:var(--gray-100); display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:var(--black); flex-shrink:0; transition:all 0.3s; }
+.faq-item.open .faq-icon { background:var(--black); color:var(--white); transform:rotate(45deg); }
+.faq-answer { max-height:0; overflow:hidden; transition:max-height 0.4s cubic-bezier(0,1,0,1); }
+.faq-item.open .faq-answer { transition:max-height 0.5s ease-in-out; }
+.faq-answer-inner { padding:0 0 1.5rem; font-size:0.9rem; color:var(--gray-600); line-height:1.85; font-weight:300; }
+.faq-answer-inner strong { color:var(--black); font-weight:600; }
+
+/* ═══════════════════════════════════════════════════════════
+   CTA FINAL
+═══════════════════════════════════════════════════════════ */
+.urgency-section {
+    padding:9rem 0; background:var(--black);
+    position:relative; overflow:hidden;
+}
+/* Elemento decorativo — círculo grande */
+.urgency-section::before {
+    content:'';
+    position:absolute; right:-200px; top:50%;
+    transform:translateY(-50%);
+    width:700px; height:700px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,0.04);
+    pointer-events:none;
+}
+.urgency-section::after {
+    content:'';
+    position:absolute; right:-100px; top:50%;
+    transform:translateY(-50%);
+    width:450px; height:450px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,0.06);
+    pointer-events:none;
+}
+.urgency-inner { max-width:1300px; margin:0 auto; padding:0 2rem; display:grid; grid-template-columns:1fr 1fr; gap:6rem; align-items:center; position:relative; z-index:2; }
+.urgency-left {}
+.urgency-label { display:inline-flex; align-items:center; gap:8px; font-size:0.68rem; letter-spacing:3px; text-transform:uppercase; color:rgba(255,255,255,0.28); margin-bottom:1.5rem; font-family:'Space Mono',monospace; }
+.urgency-dot { width:6px; height:6px; background:#fff; border-radius:50%; animation:pulse 2s ease-in-out infinite; }
+.urgency-title { font-size:clamp(2.4rem,3.8vw,4rem); font-weight:300; color:var(--white); letter-spacing:-1.5px; line-height:1.08; margin-bottom:1.2rem; }
+.urgency-title strong { font-weight:700; display:block; }
+.urgency-desc { font-size:0.95rem; color:rgba(255,255,255,0.35); line-height:1.85; font-weight:300; }
+.urgency-right { display:flex; flex-direction:column; gap:1rem; }
+.urgency-action-card {
+    background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);
+    padding:1.5rem 2rem;
+    display:flex; align-items:center; gap:1.5rem;
+    transition:all 0.3s; cursor:pointer;
+}
+.urgency-action-card:hover { background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.18); transform:translateX(8px); }
+.ua-icon { width:46px; height:46px; background:rgba(255,255,255,0.08); display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; }
+.ua-icon.wa { background:rgba(37,211,102,0.12); color:#25d366; }
+.ua-icon.cal { background:rgba(255,255,255,0.07); color:rgba(255,255,255,0.65); }
+.ua-text {}
+.ua-title { font-size:0.9rem; font-weight:600; color:var(--white); margin-bottom:2px; }
+.ua-sub { font-size:0.75rem; color:rgba(255,255,255,0.3); }
+.ua-arrow { margin-left:auto; font-size:0.8rem; color:rgba(255,255,255,0.2); transition:all 0.3s; }
+.urgency-action-card:hover .ua-arrow { color:rgba(255,255,255,0.8); transform:translateX(4px); }
+.urgency-guarantee { display:flex; align-items:center; gap:0.5rem; margin-top:0.5rem; font-size:0.75rem; color:rgba(255,255,255,0.18); }
+.urgency-guarantee i { font-size:0.7rem; }
+
+/* ═══════════════════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════════════════ */
+footer { background:var(--black); border-top:1px solid rgba(255,255,255,0.06); }
+.footer-inner { max-width:1300px; margin:0 auto; padding:0 2rem; }
+.footer-top { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:4rem; padding:5rem 0 4rem; border-bottom:1px solid rgba(255,255,255,0.06); }
+.footer-brand-name { font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:700; color:var(--white); margin-bottom:0.8rem; }
+.footer-tagline { font-size:0.875rem; color:rgba(255,255,255,0.22); line-height:1.75; font-weight:300; max-width:280px; margin-bottom:1.5rem; }
+.footer-socials { display:flex; gap:0.75rem; }
+.social-btn { width:36px; height:36px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.08); display:flex; align-items:center; justify-content:center; font-size:0.8rem; color:rgba(255,255,255,0.32); transition:all 0.3s; }
+.social-btn:hover { background:var(--white); color:var(--black); border-color:var(--white); }
+.footer-col-title { font-size:0.65rem; letter-spacing:3px; text-transform:uppercase; color:rgba(255,255,255,0.2); font-weight:600; margin-bottom:1.5rem; }
+.footer-links { list-style:none; display:flex; flex-direction:column; gap:0.75rem; }
+.footer-links a { font-size:0.875rem; color:rgba(255,255,255,0.3); font-weight:300; transition:color 0.3s; }
+.footer-links a:hover { color:var(--white); }
+.footer-bottom { display:flex; justify-content:space-between; align-items:center; padding:1.5rem 0; flex-wrap:wrap; gap:1rem; }
+.footer-copy { font-size:0.78rem; color:rgba(255,255,255,0.16); font-weight:300; }
+.footer-legal { display:flex; gap:1.5rem; }
+.footer-legal a { font-size:0.78rem; color:rgba(255,255,255,0.16); transition:color 0.3s; }
+.footer-legal a:hover { color:rgba(255,255,255,0.5); }
+
+/* ═══════════════════════════════════════════════════════════
+   WHATSAPP FLOAT
+═══════════════════════════════════════════════════════════ */
+.whatsapp-float { position:fixed; bottom:2rem; right:2rem; width:52px; height:52px; background:var(--black); border:1px solid rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; color:var(--white); font-size:1.3rem; transition:all 0.3s; z-index:500; box-shadow:0 4px 20px rgba(0,0,0,0.3); }
+.whatsapp-float:hover { background:#25d366; border-color:#25d366; transform:scale(1.1); }
+
+/* ═══════════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════════ */
+@media(max-width:1100px){
+    .hero { grid-template-columns:1fr; }
+    .hero::after { display:none; }
+    .hero-right { display:none; }
+    .hero-left { padding:7rem 2rem 5rem; max-width:100%; }
+    .pain-grid { grid-template-columns:repeat(2,1fr); }
+    .svc-featured { grid-template-columns:1fr; }
+    .svc-featured-visual { display:none; }
+    .svc-grid { grid-template-columns:1fr; }
+    .results-layout { grid-template-columns:1fr; gap:3rem; }
+    .timeline .tl-right { grid-template-columns:1fr; }
+    .pricing-grid { grid-template-columns:1fr; }
+    .int-grid { grid-template-columns:repeat(4,1fr); }
+    .int-header { grid-template-columns:1fr; gap:1.5rem; }
+    .urgency-inner { grid-template-columns:1fr; gap:3rem; }
+    .pricing-header { grid-template-columns:1fr; gap:1.5rem; }
+    .footer-top { grid-template-columns:1fr 1fr; gap:2.5rem; }
+}
+@media(max-width:768px){
+    .pain-header { grid-template-columns:1fr; gap:1.5rem; }
+    .pain-grid { grid-template-columns:1fr; }
+    .results-numbers { grid-template-columns:1fr 1fr; }
+    .int-grid { grid-template-columns:repeat(3,1fr); }
+    .tl-item { grid-template-columns:1fr; }
+    .tl-left { border-right:none; border-bottom:1px solid var(--gray-200); }
+    .tl-right { padding:2rem; }
+    .footer-top { grid-template-columns:1fr; gap:2rem; }
+    .footer-bottom { flex-direction:column; text-align:center; }
+}
+@media(max-width:480px){
+    .int-grid { grid-template-columns:repeat(2,1fr); }
+    .results-numbers { grid-template-columns:1fr; }
+}
+
+        /* ===== TOPNAV UNIVERSAL ===== */
+        .navbar { padding: 1.15rem 0; }
+        .nav-inner { max-width: 1320px; }
+        .nav-logo span { font-weight: 300; }
+        .nav-links { align-items: center; gap: 1.4rem; }
+        .nav-menu-item { position: relative; display: flex; align-items: center; }
+        .nav-dropdown-trigger {
+            display: inline-flex; align-items: center; gap: 0.45rem;
+            border: 0; background: transparent; color: var(--gray-600);
+            font: inherit; font-size: 0.875rem; font-weight: 500;
+            letter-spacing: 0.3px; cursor: pointer; padding: 0;
+            transition: color 0.3s ease;
+        }
+        .nav-dropdown-trigger:hover { color: var(--black); }
+        .nav-dropdown-trigger .dropdown-toggle { color: var(--gray-400); }
+        .nav-menu-item.active .nav-dropdown-trigger,
+        .nav-menu-item.active .dropdown-toggle { color: var(--black); }
+        .dropdown-menu {
+            position: absolute; top: calc(100% + 0.95rem); left: 0;
+            min-width: 260px; padding: 0.55rem; background: var(--white);
+            border: 1px solid var(--gray-200); border-radius: 8px;
+            box-shadow: 0 16px 42px rgba(0,0,0,0.09);
+            opacity: 0; visibility: hidden; transform: translateY(-8px);
+            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+            z-index: 1001;
+        }
+        .services-dropdown { min-width: 540px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.25rem; }
+        .areas-dropdown { min-width: 230px; }
+        .nav-menu-item.active .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-item {
+            display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 0.95rem;
+            color: var(--gray-600); text-decoration: none; border-radius: 6px;
+            font-size: 0.86rem; font-weight: 500; transition: background 0.25s ease, color 0.25s ease;
+        }
+        .dropdown-item::after { display: none !important; }
+        .dropdown-item i { width: 1rem; text-align: center; color: var(--gray-400); font-size: 0.9rem; }
+        .dropdown-item:hover { background: var(--gray-100); color: var(--black); }
+        .dropdown-item:hover i { color: var(--black); }
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .nav-links.open {
+                display: flex; flex-direction: column; position: fixed; inset: 0;
+                background: var(--white); align-items: stretch; justify-content: center;
+                gap: 0.75rem; z-index: 999; padding: 5rem 2rem;
+            }
+            .nav-links.open > li { width: min(100%, 360px); margin: 0 auto; }
+            .nav-links.open a,
+            .nav-links.open .nav-dropdown-trigger { font-size: 1.15rem; color: var(--black); width: 100%; justify-content: space-between; }
+            .nav-links.open .dropdown-menu { position: static; display: none; min-width: 0; width: 100%; box-shadow: none; border: 0; border-radius: 0; padding: 0.35rem 0 0 0; margin: 0; opacity: 1; visibility: visible; transform: none; }
+            .nav-links.open .nav-menu-item.active .dropdown-menu { display: grid; }
+            .nav-links.open .services-dropdown { grid-template-columns: 1fr; }
+            .nav-links.open .dropdown-item { font-size: 0.95rem; padding: 0.7rem 0.8rem; }
+            .nav-cta { display: inline-flex; justify-content: center; width: 100%; }
+        }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ NAVBAR ══════════════ -->
+<nav class="navbar" id="navbar">
+    <div class="nav-inner">
+        <a href="index.html" class="nav-logo"><img src="assets/images/logo-principal.png" alt="BmLev"></a>
+        <ul class="nav-links" id="navLinks">
+            <li class="nav-menu-item" id="servicesMenu">
+                <a href="#services">
+                    Serviços
+                    <span class="dropdown-toggle"><i class="fas fa-chevron-down"></i></span>
+                </a>
+                <div class="dropdown-menu">
+                    <a href="marketing.html" class="dropdown-item">
+                        <i class="fas fa-bullseye"></i>
+                        <span>Marketing Digital</span>
+                    </a>
+                    <a href="consultoria.html" class="dropdown-item">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Consultoria Empresarial</span>
+                    </a>
+                    <a href="branding.html" class="dropdown-item">
+                        <i class="fas fa-palette"></i>
+                        <span>Branding & Identidade</span>
+                    </a>
+                    <a href="web.html" class="dropdown-item">
+                        <i class="fas fa-code"></i>
+                        <span>Desenvolvimento Web</span>
+                    </a>
+                    <a href="trafego.html" class="dropdown-item">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Gestão de Tráfego</span>
+                    </a>
+                    <a href="automacao.html" class="dropdown-item">
+                        <i class="fas fa-cogs"></i>
+                        <span>Automação & TI</span>
+                    </a>
+                </div>
+            </li>
+            <li><a href="#about">Sobre</a></li>
+            <li><a href="#team">Equipa</a></li>
+            <li><a href="#products">Produtos</a></li>
+            <li><a href="#process">Processo</a></li>
+            <li><a href="#testimonials">Clientes</a></li>
+            <li><a href="agendamento.html" class="nav-cta">Agendar Grátis</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero" id="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+
+    <!-- Esquerda -->
+    <div class="hero-left">
+        <div class="hero-breadcrumb">
+            <a href="index.html">BmLev</a>
+            <i class="fas fa-chevron-right"></i>
+            <a href="index.html#services">Serviços</a>
+            <i class="fas fa-chevron-right"></i>
+            <span style="color:rgba(255,255,255,0.5)">Automação & TI</span>
+        </div>
+        <div class="hero-badge">
+            <div class="hero-badge-dot"></div>
+            Transformação Digital — Angola
+        </div>
+        <h1 class="hero-title">
+            O seu negócio<br>
+            <strong>a trabalhar sozinho.</strong>
+            <em>24 horas por dia.</em>
+        </h1>
+        <p class="hero-desc">
+            <strong>WhatsApp Bot, CRM, automação de processos e integrações.</strong> Eliminamos tarefas repetitivas, automatizamos o atendimento e conectamos todas as ferramentas do seu negócio — para que a sua equipa foque no que realmente importa.
+        </p>
+        <div class="hero-actions">
+            <a href="https://wa.me/244937341683?text=Olá!%20Quero%20saber%20mais%20sobre%20Automação%20e%20TI." target="_blank" class="btn-primary">
+                <i class="fab fa-whatsapp"></i> Falar com Especialista
+            </a>
+            <a href="#servicos" class="btn-secondary">
+                Ver os Serviços <i class="fas fa-arrow-down"></i>
+            </a>
+        </div>
+        <div class="hero-trust">
+            <div class="hero-trust-item"><i class="fas fa-check"></i> Redução de 60% em tarefas manuais</div>
+            <div class="hero-trust-item"><i class="fas fa-check"></i> Bot WhatsApp activo em 7 dias</div>
+            <div class="hero-trust-item"><i class="fas fa-check"></i> Sem código, sem complicações</div>
+        </div>
+    </div>
+
+    <!-- Direita — fluxo de automação animado -->
+    <div class="hero-right" data-aos="fade-left" data-aos-delay="200">
+        <div class="auto-flow">
+
+            <div class="af-node">
+                <div class="af-node-icon wa"><i class="fab fa-whatsapp"></i></div>
+                <div class="af-node-body">
+                    <div class="af-node-title">WhatsApp Bot</div>
+                    <div class="af-node-sub">Atendimento 24/7 · pt-AO</div>
+                </div>
+                <div class="af-node-status active">Activo</div>
+            </div>
+
+            <div class="af-arrow"><i class="fas fa-chevron-down"></i></div>
+
+            <div class="af-node">
+                <div class="af-node-icon crm"><i class="fas fa-database"></i></div>
+                <div class="af-node-body">
+                    <div class="af-node-title">CRM — Qualificação</div>
+                    <div class="af-node-sub">Lead registado automaticamente</div>
+                </div>
+                <div class="af-node-status running">A correr</div>
+            </div>
+
+            <div class="af-arrow"><i class="fas fa-chevron-down"></i></div>
+
+            <div class="af-node">
+                <div class="af-node-icon proc"><i class="fas fa-cogs"></i></div>
+                <div class="af-node-body">
+                    <div class="af-node-title">Notificação à Equipa</div>
+                    <div class="af-node-sub">WhatsApp + Email em simultâneo</div>
+                </div>
+                <div class="af-node-status active">Activo</div>
+            </div>
+
+            <div class="af-arrow"><i class="fas fa-chevron-down"></i></div>
+
+            <div class="af-node">
+                <div class="af-node-icon bot"><i class="fas fa-robot"></i></div>
+                <div class="af-node-body">
+                    <div class="af-node-title">Follow-up Automático</div>
+                    <div class="af-node-sub">Sequência 1h · 24h · 72h</div>
+                </div>
+                <div class="af-node-status running">A correr</div>
+            </div>
+
+            <div class="af-arrow"><i class="fas fa-chevron-down"></i></div>
+
+            <div class="af-node">
+                <div class="af-node-icon dash"><i class="fas fa-chart-bar"></i></div>
+                <div class="af-node-body">
+                    <div class="af-node-title">Dashboard em Tempo Real</div>
+                    <div class="af-node-sub">Relatório gerado automaticamente</div>
+                </div>
+                <div class="af-node-status active">Activo</div>
+            </div>
+
+            <div class="af-metrics">
+                <div class="af-metric">
+                    <div class="af-metric-val">−60%</div>
+                    <div class="af-metric-lbl">Trabalho Manual</div>
+                </div>
+                <div class="af-metric">
+                    <div class="af-metric-val">24/7</div>
+                    <div class="af-metric-lbl">Disponibilidade</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-scroll">
+        Descobrir <div class="hero-scroll-line"></div>
+    </div>
+</section>
+
+<!-- ══════════════ MARQUEE ══════════════ -->
+<div class="marquee-section">
+    <div class="marquee-track">
+        <div class="marquee-item">WhatsApp Bot <div class="marquee-dot"></div></div>
+        <div class="marquee-item">CRM Automatizado <div class="marquee-dot"></div></div>
+        <div class="marquee-item">Zapier & Make <div class="marquee-dot"></div></div>
+        <div class="marquee-item">Google Workspace <div class="marquee-dot"></div></div>
+        <div class="marquee-item">Notion <div class="marquee-dot"></div></div>
+        <div class="marquee-item">Airtable <div class="marquee-dot"></div></div>
+        <div class="marquee-item">Pipeline de Vendas <div class="marquee-dot"></div></div>
+        <div class="marquee-item">Follow-up Automático <div class="marquee-dot"></div></div>
+        <div class="marquee-item">Relatórios Automáticos <div class="marquee-dot"></div></div>
+        <div class="marquee-item">Integrações API <div class="marquee-dot"></div></div>
+        <div class="marquee-item">Onboarding Digital <div class="marquee-dot"></div></div>
+        <div class="marquee-item">Transformação Digital Angola <div class="marquee-dot"></div></div>
+        <!-- duplicado -->
+        <div class="marquee-item">WhatsApp Bot <div class="marquee-dot"></div></div>
+        <div class="marquee-item">CRM Automatizado <div class="marquee-dot"></div></div>
+        <div class="marquee-item">Zapier & Make <div class="marquee-dot"></div></div>
+        <div class="marquee-item">Google Workspace <div class="marquee-dot"></div></div>
+        <div class="marquee-item">Notion <div class="marquee-dot"></div></div>
+        <div class="marquee-item">Airtable <div class="marquee-dot"></div></div>
+        <div class="marquee-item">Pipeline de Vendas <div class="marquee-dot"></div></div>
+        <div class="marquee-item">Follow-up Automático <div class="marquee-dot"></div></div>
+        <div class="marquee-item">Relatórios Automáticos <div class="marquee-dot"></div></div>
+        <div class="marquee-item">Integrações API <div class="marquee-dot"></div></div>
+        <div class="marquee-item">Onboarding Digital <div class="marquee-dot"></div></div>
+        <div class="marquee-item">Transformação Digital Angola <div class="marquee-dot"></div></div>
+    </div>
+</div>
+
+<!-- ══════════════ DORES ══════════════ -->
+<section class="pain-section" id="problema">
+    <div class="pain-inner">
+        <div class="pain-header" data-aos="fade-up">
+            <div>
+                <div class="section-label">O Problema</div>
+                <h2 class="section-title">Quanto custa<br><strong>não automatizar?</strong></h2>
+            </div>
+            <p class="pain-header-desc">Cada hora que a sua equipa passa em tarefas repetitivas é uma hora que não está a vender, a inovar ou a crescer. A automação não substitui as pessoas — liberta-as para o trabalho que realmente cria valor.</p>
+        </div>
+        <div class="pain-grid">
+            <div class="pain-card" data-aos="fade-up" data-aos-delay="0">
+                <div class="pain-num">// 01</div>
+                <div class="pain-icon"><i class="fas fa-clock"></i></div>
+                <div class="pain-title">Horas perdidas todo o dia</div>
+                <div class="pain-text">Copiar dados entre sistemas, enviar emails manuais, actualizar folhas de cálculo, gerar relatórios. A sua equipa perde em média 3 a 5 horas diárias em tarefas que um sistema automatizado faria em segundos.</div>
+            </div>
+            <div class="pain-card" data-aos="fade-up" data-aos-delay="60">
+                <div class="pain-num">// 02</div>
+                <div class="pain-icon"><i class="fas fa-user-clock"></i></div>
+                <div class="pain-title">Leads sem seguimento</div>
+                <div class="pain-text">Mais de 70% das vendas falham por falta de seguimento. Quando o cliente envia mensagem às 23h e só recebe resposta no dia seguinte, ele já comprou noutro lado. Sem automação, perde clientes enquanto dorme.</div>
+            </div>
+            <div class="pain-card" data-aos="fade-up" data-aos-delay="120">
+                <div class="pain-num">// 03</div>
+                <div class="pain-icon"><i class="fas fa-unlink"></i></div>
+                <div class="pain-title">Ferramentas que não comunicam</div>
+                <div class="pain-text">WhatsApp, email, CRM, facturação, stock — cada ferramenta numa ilha. A informação não flui, há erros de comunicação, dados duplicados e decisões tomadas com base em dados desactualizados.</div>
+            </div>
+            <div class="pain-card" data-aos="fade-up" data-aos-delay="180">
+                <div class="pain-num">// 04</div>
+                <div class="pain-icon"><i class="fas fa-chart-line" style="transform:rotate(180deg)"></i></div>
+                <div class="pain-title">Crescimento travado por processos</div>
+                <div class="pain-text">Quando o volume de clientes cresce, os processos manuais explodem. Contratar mais pessoal não resolve o problema — apenas escala o caos. A automação permite crescer sem aumentar proporcionalmente os custos.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ SERVIÇOS ══════════════ -->
+<section class="services-section" id="servicos">
+    <div class="services-inner">
+        <div class="services-header" data-aos="fade-up">
+            <div class="section-label">Os Nossos Serviços</div>
+            <h2 class="section-title">Três pilares da <strong>automação completa</strong></h2>
+            <p>Cada serviço pode ser contratado separadamente ou em conjunto no Pacote Automação Total — com desconto e implementação coordenada.</p>
+        </div>
+
+        <!-- Serviço principal — WhatsApp Bot -->
+        <div class="svc-featured" data-aos="fade-up">
+            <div class="svc-featured-content">
+                <div class="svc-tag"><i class="fab fa-whatsapp"></i> Serviço 01</div>
+                <div class="svc-title">Automação de<br>WhatsApp Business</div>
+                <p class="svc-desc">Chatbot inteligente que atende, qualifica e converte leads no WhatsApp 24 horas por dia, 7 dias por semana, em português angolano — sem que precise de estar disponível. O seu melhor vendedor nunca dorme.</p>
+                <ul class="svc-list">
+                    <li><i class="fas fa-check"></i> Respostas automáticas ilimitadas em pt-AO</li>
+                    <li><i class="fas fa-check"></i> Qualificação automática de leads (nome, necessidade, orçamento)</li>
+                    <li><i class="fas fa-check"></i> Envio de catálogo, preços e apresentações automaticamente</li>
+                    <li><i class="fas fa-check"></i> Integração CRM — lead registado em tempo real</li>
+                    <li><i class="fas fa-check"></i> Encaminhamento inteligente para equipa humana</li>
+                    <li><i class="fas fa-check"></i> Painel de gestão de conversas incluído</li>
+                </ul>
+                <div class="svc-price-line">
+                    <div class="svc-price">95.000 <span style="font-size:1.1rem;font-weight:400">KZ</span></div>
+                    <div class="svc-price-old">130.000 KZ</div>
+                </div>
+                <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+                    <a href="https://wa.me/244937341683?text=Olá!%20Quero%20saber%20mais%20sobre%20o%20WhatsApp%20Bot." target="_blank" class="svc-cta wa"><i class="fab fa-whatsapp"></i> Activar o Bot</a>
+                    <a href="#planos" class="svc-cta">Ver Planos</a>
+                </div>
+            </div>
+            <div class="svc-featured-visual">
+                <div class="chat-mock">
+                    <div class="cm-header">
+                        <div class="cm-avatar"><i class="fas fa-robot"></i></div>
+                        <div>
+                            <div class="cm-name">BmLev Bot</div>
+                            <div class="cm-status">● Online agora</div>
+                        </div>
+                    </div>
+                    <div class="cm-body">
+                        <div class="cm-msg bot">Olá! 👋 Bem-vindo(a) à BmLev Services. Sou o assistente virtual. Como posso ajudar?</div>
+                        <div class="cm-msg user">Quero saber os preços do site</div>
+                        <div class="cm-msg bot">Perfeito! Temos 3 tipos de site. Qual melhor descreve o seu negócio?
+<br><br>1️⃣ Landing Page (vitrine simples)
+<br>2️⃣ Site Institucional
+<br>3️⃣ Loja Online (e-commerce)</div>
+                        <div class="cm-msg user">2</div>
+                        <div class="cm-typing"><span></span><span></span><span></span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grid de serviços secundários -->
+        <div class="svc-grid">
+            <!-- CRM -->
+            <div class="svc-card" data-aos="fade-up" data-aos-delay="0">
+                <div class="svc-card-num">// 02</div>
+                <div class="svc-card-icon"><i class="fas fa-diagram-project"></i></div>
+                <div class="svc-card-title">CRM & Pipeline de Vendas Automatizado</div>
+                <p class="svc-card-desc">Sistema de gestão de clientes com pipeline visual Kanban, follow-up automático por WhatsApp e email, e dashboard de vendas em tempo real. Nunca mais perca um cliente por falta de seguimento.</p>
+                <ul class="svc-card-features">
+                    <li>Pipeline visual drag-and-drop</li>
+                    <li>Follow-up automático WhatsApp + Email</li>
+                    <li>Dashboard de receita em tempo real</li>
+                    <li>Alertas de leads sem resposta há X dias</li>
+                    <li>Relatórios de performance por comercial</li>
+                    <li>Base: Notion / Airtable / HubSpot Free</li>
+                </ul>
+                <div class="svc-card-foot">
+                    <div class="svc-card-price">175.000 <sub>KZ</sub></div>
+                    <a href="https://wa.me/244937341683?text=Olá!%20Tenho%20interesse%20no%20CRM%20automatizado." target="_blank" class="svc-cta" style="padding:0.6rem 1.2rem;font-size:0.8rem;">Saber Mais</a>
+                </div>
+            </div>
+            <!-- Processos -->
+            <div class="svc-card" data-aos="fade-up" data-aos-delay="80">
+                <div class="svc-card-num">// 03</div>
+                <div class="svc-card-icon"><i class="fas fa-cogs"></i></div>
+                <div class="svc-card-title">Automação de Processos Empresariais</div>
+                <p class="svc-card-desc">Integração completa entre as ferramentas do seu negócio — Google Workspace, Notion, Airtable, Zapier, Make. Elimine o trabalho manual e faça os sistemas comunicar automaticamente entre si.</p>
+                <ul class="svc-card-features">
+                    <li>Formulário → CRM + Email + WhatsApp automático</li>
+                    <li>Venda → actualiza stock + gera factura + envia recibo</li>
+                    <li>Novo colaborador → cria conta + envia manual</li>
+                    <li>Relatórios automáticos no Google Sheets</li>
+                    <li>Alertas e notificações em tempo real</li>
+                    <li>Formação da equipa incluída (2h)</li>
+                </ul>
+                <div class="svc-card-foot">
+                    <div class="svc-card-price">145.000 <sub>KZ</sub></div>
+                    <a href="https://wa.me/244937341683?text=Olá!%20Tenho%20interesse%20na%20Automação%20de%20Processos." target="_blank" class="svc-cta" style="padding:0.6rem 1.2rem;font-size:0.8rem;">Saber Mais</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ RESULTADOS ══════════════ -->
+<section class="results-section" id="resultados">
+    <div class="results-inner">
+        <div class="results-layout">
+            <div class="results-left" data-aos="fade-right">
+                <div class="section-label">Resultados Reais</div>
+                <h2 class="section-title">O que muda<br><strong>após a automação</strong></h2>
+                <p>As empresas angolanas que implementam automação com a BmLev reportam melhorias imediatas e consistentes. <strong>Estes são números reais de clientes reais</strong> — não projecções.</p>
+                <div class="results-numbers">
+                    <div class="rn-item">
+                        <div class="rn-num"><span data-count="60">0</span>%</div>
+                        <div class="rn-lbl">Menos trabalho manual</div>
+                    </div>
+                    <div class="rn-item">
+                        <div class="rn-num"><span data-count="45">0</span>%</div>
+                        <div class="rn-lbl">+ taxa de resposta a leads</div>
+                    </div>
+                    <div class="rn-item">
+                        <div class="rn-num"><span data-count="30">0</span>%</div>
+                        <div class="rn-lbl">+ taxa de fecho de vendas</div>
+                    </div>
+                    <div class="rn-item">
+                        <div class="rn-num">24<span style="font-size:1.8rem">/7</span></div>
+                        <div class="rn-lbl">Disponibilidade</div>
+                    </div>
+                </div>
+            </div>
+            <div class="results-right" data-aos="fade-left" data-aos-delay="100">
+                <div class="testimonial-card">
+                    <div class="tc-result-tag">+60% conversão</div>
+                    <div class="tc-quote-mark">"</div>
+                    <p class="tc-text">O bot qualifica os leads antes de chegarem a mim. Economizo 3 horas por dia e a taxa de conversão subiu 60%. Respondia a 20 mensagens por dia manualmente — agora o bot trata de 200 por dia sozinho.</p>
+                    <div class="tc-author">
+                        <div class="tc-av">K</div>
+                        <div><div class="tc-name">Kizua M.</div><div class="tc-role">CEO, Distribuidora KM Lda · Luanda</div></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="tc-result-tag">−15h/semana</div>
+                    <div class="tc-quote-mark">"</div>
+                    <p class="tc-text">Poupamos 15 horas semanais de trabalho manual. O ROI foi imediato logo no primeiro mês. A integração WhatsApp + Google Sheets + Notion mudou completamente o fluxo operacional da empresa.</p>
+                    <div class="tc-author">
+                        <div class="tc-av">R</div>
+                        <div><div class="tc-name">Rui T.</div><div class="tc-role">Director de Operações, LogiAngola</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ PROCESSO ══════════════ -->
+<section class="process-section" id="processo">
+    <div class="process-inner">
+        <div class="process-header" data-aos="fade-up">
+            <div class="section-label">Como Implementamos</div>
+            <h2 class="section-title">Do diagnóstico<br>ao sistema <strong>em produção</strong></h2>
+            <p>Uma implementação cuidadosa garante que a equipa adopta as novas ferramentas e que os sistemas funcionam sem falhas desde o primeiro dia.</p>
+        </div>
+        <div class="timeline" data-aos="fade-up" data-aos-delay="80">
+            <div class="tl-item">
+                <div class="tl-left">
+                    <div class="tl-step">Fase 01</div>
+                    <div class="tl-phase">Diagnóstico</div>
+                    <div class="tl-days">Dias 1–3</div>
+                </div>
+                <div class="tl-right">
+                    <div class="tl-content">
+                        <div class="tl-title">Mapeamento de Processos Actuais</div>
+                        <div class="tl-desc">Analisamos todos os processos actuais da empresa: como chegam os leads, como são tratados, quais ferramentas usam, onde estão os gargalos e quanto tempo cada processo demora. Identificamos as 3–5 automações de maior impacto imediato.</div>
+                    </div>
+                    <div class="tl-deliverables">
+                        <div class="tl-del"><i class="fas fa-file-alt"></i> Mapa de processos documentado</div>
+                        <div class="tl-del"><i class="fas fa-file-alt"></i> Relatório de oportunidades de automação</div>
+                        <div class="tl-del"><i class="fas fa-file-alt"></i> Proposta técnica detalhada</div>
+                    </div>
+                </div>
+            </div>
+            <div class="tl-item">
+                <div class="tl-left">
+                    <div class="tl-step">Fase 02</div>
+                    <div class="tl-phase">Setup</div>
+                    <div class="tl-days">Dias 4–14</div>
+                </div>
+                <div class="tl-right">
+                    <div class="tl-content">
+                        <div class="tl-title">Configuração dos Sistemas</div>
+                        <div class="tl-desc">Implementamos todos os sistemas definidos na fase anterior: WhatsApp Bot (fluxos e respostas), CRM (pipeline e campos), automações de processos (Zapier/Make), e dashboards de acompanhamento. Cada sistema é testado exaustivamente antes de entrar em produção.</div>
+                    </div>
+                    <div class="tl-deliverables">
+                        <div class="tl-del"><i class="fas fa-robot"></i> WhatsApp Bot configurado</div>
+                        <div class="tl-del"><i class="fas fa-database"></i> CRM estruturado e populado</div>
+                        <div class="tl-del"><i class="fas fa-cogs"></i> Automações activas e testadas</div>
+                        <div class="tl-del"><i class="fas fa-chart-bar"></i> Dashboard montado</div>
+                    </div>
+                </div>
+            </div>
+            <div class="tl-item">
+                <div class="tl-left">
+                    <div class="tl-step">Fase 03</div>
+                    <div class="tl-phase">Formação</div>
+                    <div class="tl-days">Dias 14–18</div>
+                </div>
+                <div class="tl-right">
+                    <div class="tl-content">
+                        <div class="tl-title">Onboarding da Equipa</div>
+                        <div class="tl-desc">A melhor automação falha se a equipa não a adoptar. Fazemos sessões de formação práticas (não teóricas) onde cada colaborador usa os sistemas com casos reais do seu dia-a-dia. Entregamos um manual de utilização interno personalizado.</div>
+                    </div>
+                    <div class="tl-deliverables">
+                        <div class="tl-del"><i class="fas fa-users"></i> Sessões formação práticas</div>
+                        <div class="tl-del"><i class="fas fa-book"></i> Manual interno entregue</div>
+                        <div class="tl-del"><i class="fas fa-video"></i> Vídeos de referência gravados</div>
+                    </div>
+                </div>
+            </div>
+            <div class="tl-item">
+                <div class="tl-left">
+                    <div class="tl-step">Fase 04</div>
+                    <div class="tl-phase">Go-Live</div>
+                    <div class="tl-days">Dias 18–30</div>
+                </div>
+                <div class="tl-right">
+                    <div class="tl-content">
+                        <div class="tl-title">Activação & Suporte Pós-Entrega</div>
+                        <div class="tl-desc">Activação dos sistemas em produção com monitorização activa durante os primeiros 30 dias. Qualquer falha ou ajuste é tratado no próprio dia. Período de suporte dedicado incluso em todos os planos.</div>
+                    </div>
+                    <div class="tl-deliverables">
+                        <div class="tl-del"><i class="fas fa-rocket"></i> Sistemas activos em produção</div>
+                        <div class="tl-del"><i class="fas fa-headset"></i> Suporte 30–90 dias incluído</div>
+                        <div class="tl-del"><i class="fas fa-sync"></i> Optimizações contínuas</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ PLANOS ══════════════ -->
+<section class="pricing-section" id="planos">
+    <div class="pricing-bg">PLANOS</div>
+    <div class="pricing-inner">
+        <div class="pricing-header" data-aos="fade-up">
+            <div>
+                <div class="section-label">Planos & Preços</div>
+                <h2 class="section-title">Escolha o nível<br><strong>de automação</strong></h2>
+            </div>
+            <p>Pode começar com um único serviço e expandir gradualmente, ou escolher o <strong>Pacote Automação Total</strong> para transformação digital completa com desconto. Todos os preços em Kwanza.</p>
+        </div>
+        <div class="pricing-grid" data-aos="fade-up" data-aos-delay="100">
+
+            <!-- WhatsApp Bot -->
+            <div class="plan-card">
+                <div class="plan-badge"><i class="fab fa-whatsapp"></i> WhatsApp Bot</div>
+                <div class="plan-name">Basic Bot</div>
+                <div class="plan-tagline">Para começar o atendimento automático</div>
+                <div class="plan-price">
+                    <div class="plan-price-val">55.000<span class="plan-price-sub"> KZ</span></div>
+                    <div class="plan-price-period">implementação única · +30.000 KZ/mês manutenção</div>
+                </div>
+                <div class="plan-divider"></div>
+                <ul class="plan-features">
+                    <li><i class="fas fa-check"></i> 5 fluxos de conversação</li>
+                    <li><i class="fas fa-check"></i> Menu de produtos/serviços</li>
+                    <li><i class="fas fa-check"></i> Respostas automáticas FAQ</li>
+                    <li><i class="fas fa-check"></i> Encaminhamento para humano</li>
+                    <li><i class="fas fa-check"></i> WhatsApp Business normal</li>
+                    <li style="opacity:0.3"><i class="fas fa-times"></i> Qualificação avançada</li>
+                    <li style="opacity:0.3"><i class="fas fa-times"></i> Integração CRM</li>
+                </ul>
+                <a href="https://wa.me/244937341683?text=Olá!%20Tenho%20interesse%20no%20Basic%20Bot." target="_blank" class="plan-cta">Começar com Basic Bot</a>
+            </div>
+
+            <!-- Sales Bot — highlight -->
+            <div class="plan-card highlight">
+                <div class="plan-badge"><i class="fas fa-star"></i> Mais Popular</div>
+                <div class="plan-name">Sales Bot</div>
+                <div class="plan-tagline">O bot que qualifica e vende</div>
+                <div class="plan-price">
+                    <div class="plan-price-val">95.000<span class="plan-price-sub"> KZ</span></div>
+                    <div class="plan-price-period">implementação única · +45.000 KZ/mês manutenção</div>
+                </div>
+                <div class="plan-divider"></div>
+                <ul class="plan-features">
+                    <li class="star"><i class="fas fa-check"></i> 12 fluxos de conversação</li>
+                    <li class="star"><i class="fas fa-check"></i> Qualificação automática de leads</li>
+                    <li><i class="fas fa-check"></i> Integração Google Sheets / Notion</li>
+                    <li><i class="fas fa-check"></i> Follow-up automático 1h · 24h · 72h</li>
+                    <li><i class="fas fa-check"></i> Relatórios semanais automáticos</li>
+                    <li><i class="fas fa-check"></i> WhatsApp Business API</li>
+                    <li><i class="fas fa-check"></i> Painel de gestão de conversas</li>
+                </ul>
+                <a href="https://wa.me/244937341683?text=Olá!%20Tenho%20interesse%20no%20Sales%20Bot." target="_blank" class="plan-cta">Começar com Sales Bot</a>
+            </div>
+
+            <!-- Pacote Total -->
+            <div class="plan-card">
+                <div class="plan-badge"><i class="fas fa-bolt"></i> Pack Total</div>
+                <div class="plan-name">Automação Total</div>
+                <div class="plan-tagline">Bot + CRM + Processos integrados</div>
+                <div class="plan-price">
+                    <div class="plan-price-val">380.000<span class="plan-price-sub"> KZ</span></div>
+                    <div class="plan-price-period">implementação completa · suporte 90 dias</div>
+                </div>
+                <div class="plan-divider"></div>
+                <ul class="plan-features">
+                    <li class="star"><i class="fas fa-check"></i> Enterprise Bot (20+ fluxos)</li>
+                    <li class="star"><i class="fas fa-check"></i> CRM completo com pipeline</li>
+                    <li class="star"><i class="fas fa-check"></i> 6 automações de processos</li>
+                    <li><i class="fas fa-check"></i> Dashboard em tempo real</li>
+                    <li><i class="fas fa-check"></i> Multi-atendente (até 15 users)</li>
+                    <li><i class="fas fa-check"></i> 5 sessões de formação</li>
+                    <li><i class="fas fa-check"></i> 90 dias suporte dedicado</li>
+                    <li><i class="fas fa-check"></i> 3 reuniões de acompanhamento</li>
+                </ul>
+                <a href="https://wa.me/244937341683?text=Olá!%20Tenho%20interesse%20no%20Pacote%20Automação%20Total." target="_blank" class="plan-cta">Começar com Pack Total</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ INTEGRAÇÕES ══════════════ -->
+<section class="integrations-section" id="integracoes">
+    <div class="int-inner">
+        <div class="int-header" data-aos="fade-up">
+            <div>
+                <div class="section-label">Integrações</div>
+                <h2 class="section-title">Conectamos<br><strong>todas as ferramentas</strong></h2>
+            </div>
+            <p class="int-header-desc">Se a ferramenta tem API, conseguimos integrá-la. Trabalhamos com o ecossistema completo de produtividade e negócio — desde o mais simples ao mais complexo. <strong>Os seus dados fluem sem intervenção manual.</strong></p>
+        </div>
+        <div class="int-grid">
+            <div class="int-card" data-aos="fade-up" data-aos-delay="0">
+                <div class="int-icon whatsapp"><i class="fab fa-whatsapp"></i></div>
+                <div class="int-name">WhatsApp</div>
+                <div class="int-type">Atendimento</div>
+            </div>
+            <div class="int-card" data-aos="fade-up" data-aos-delay="40">
+                <div class="int-icon google"><i class="fab fa-google"></i></div>
+                <div class="int-name">Google Workspace</div>
+                <div class="int-type">Produtividade</div>
+            </div>
+            <div class="int-card" data-aos="fade-up" data-aos-delay="80">
+                <div class="int-icon notion"><i class="fas fa-square"></i></div>
+                <div class="int-name">Notion</div>
+                <div class="int-type">CRM / Wiki</div>
+            </div>
+            <div class="int-card" data-aos="fade-up" data-aos-delay="120">
+                <div class="int-icon zapier"><i class="fas fa-bolt"></i></div>
+                <div class="int-name">Zapier</div>
+                <div class="int-type">Automação</div>
+            </div>
+            <div class="int-card" data-aos="fade-up" data-aos-delay="160">
+                <div class="int-icon gmail"><i class="fas fa-envelope"></i></div>
+                <div class="int-name">Gmail</div>
+                <div class="int-type">Email</div>
+            </div>
+            <div class="int-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="int-icon sheets"><i class="fas fa-table"></i></div>
+                <div class="int-name">Google Sheets</div>
+                <div class="int-type">Dados / Reports</div>
+            </div>
+            <div class="int-card" data-aos="fade-up" data-aos-delay="0">
+                <div class="int-icon trello"><i class="fab fa-trello"></i></div>
+                <div class="int-name">Trello</div>
+                <div class="int-type">Gestão de Tarefas</div>
+            </div>
+            <div class="int-card" data-aos="fade-up" data-aos-delay="40">
+                <div class="int-icon airtable"><i class="fas fa-database"></i></div>
+                <div class="int-name">Airtable</div>
+                <div class="int-type">CRM / Base dados</div>
+            </div>
+            <div class="int-card" data-aos="fade-up" data-aos-delay="80">
+                <div class="int-icon slack"><i class="fab fa-slack"></i></div>
+                <div class="int-name">Slack</div>
+                <div class="int-type">Comunicação</div>
+            </div>
+            <div class="int-card" data-aos="fade-up" data-aos-delay="120">
+                <div class="int-icon make"><i class="fas fa-project-diagram"></i></div>
+                <div class="int-name">Make</div>
+                <div class="int-type">Automação</div>
+            </div>
+            <div class="int-card" data-aos="fade-up" data-aos-delay="160">
+                <div class="int-icon hubspot"><i class="fab fa-hubspot"></i></div>
+                <div class="int-name">HubSpot</div>
+                <div class="int-type">CRM</div>
+            </div>
+            <div class="int-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="int-icon typeform"><i class="fas fa-wpforms"></i></div>
+                <div class="int-name">Typeform</div>
+                <div class="int-type">Formulários</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ FAQ ══════════════ -->
+<section class="faq-section" id="faq">
+    <div class="faq-inner">
+        <div class="faq-header" data-aos="fade-up">
+            <div class="section-label">Perguntas Frequentes</div>
+            <h2 class="section-title">Tudo o que precisa<br>de <strong>saber</strong></h2>
+        </div>
+        <div class="faq-list">
+            <div class="faq-item" data-aos="fade-up">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    O bot de WhatsApp parece humano ou fica claro que é automático?
+                    <div class="faq-icon"><i class="fas fa-plus"></i></div>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">Configuramos o bot com linguagem natural adaptada ao tom da sua empresa — pode ser formal ou descontraído. O bot <strong>não finge ser humano</strong>: quando perguntado directamente, indica que é um assistente virtual. Esta transparência é fundamental para a confiança do cliente e para cumprir as normas das plataformas. O que fazemos é tornar a comunicação tão fluida e útil que os clientes ficam satisfeitos mesmo sabendo que é automático.</div>
+                </div>
+            </div>
+            <div class="faq-item" data-aos="fade-up">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    Precisam de acesso às minhas ferramentas e dados?
+                    <div class="faq-icon"><i class="fas fa-plus"></i></div>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">Sim, precisamos de acesso de administrador às ferramentas que vamos integrar. Trabalhamos sempre com <strong>permissões mínimas necessárias</strong> e documentamos cada acesso. Após a implementação, pode revogar os nossos acessos e os sistemas continuam a funcionar de forma autónoma. Os seus dados são sempre seus — nunca os armazenamos nos nossos servidores.</div>
+                </div>
+            </div>
+            <div class="faq-item" data-aos="fade-up">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    Em quanto tempo o bot de WhatsApp fica activo?
+                    <div class="faq-icon"><i class="fas fa-plus"></i></div>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">O <strong>Basic Bot</strong> pode estar activo em 3 a 5 dias úteis. O <strong>Sales Bot</strong> demora 7 a 10 dias (inclui setup da API, criação de todos os fluxos e testes). O <strong>Enterprise Bot</strong> (Pacote Total) demora 2 a 3 semanas. O tempo depende da complexidade dos fluxos e da rapidez com que nos fornece as informações necessárias (textos, preços, produtos).</div>
+                </div>
+            </div>
+            <div class="faq-item" data-aos="fade-up">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    O que acontece se o bot falhar ou responder errado?
+                    <div class="faq-icon"><i class="fas fa-plus"></i></div>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">Nenhum sistema é perfeito, por isso configuramos sempre um <strong>mecanismo de fallback</strong>: quando o bot não reconhece a mensagem ou o cliente pede para falar com humano, é encaminhado imediatamente para a equipa real. O painel de gestão permite ver todas as conversas em tempo real e intervir quando necessário. Durante o período de suporte pós-entrega, qualquer ajuste nos fluxos é tratado em menos de 24 horas.</div>
+                </div>
+            </div>
+            <div class="faq-item" data-aos="fade-up">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    As automações continuam a funcionar se deixarmos de trabalhar com a BmLev?
+                    <div class="faq-icon"><i class="fas fa-plus"></i></div>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">Sim. Toda a implementação é feita nas suas próprias contas (Zapier, Notion, Airtable, WhatsApp Business, etc.). Os sistemas são seus — construímos na sua infraestrutura, não na nossa. Após a entrega, a sua equipa é formada para gerir e fazer ajustes básicos. Para alterações mais complexas pode contratar as nossas horas de suporte avulso.</div>
+                </div>
+            </div>
+            <div class="faq-item" data-aos="fade-up">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    Funciona para pequenos negócios ou só para grandes empresas?
+                    <div class="faq-icon"><i class="fas fa-plus"></i></div>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">A automação tem ROI imediato independentemente do tamanho. Um pequeno negócio que recebe 20 mensagens por dia no WhatsApp beneficia tanto como uma empresa de 50 pessoas. O <strong>Basic Bot (55.000 KZ)</strong> é desenhado precisamente para negócios em crescimento que precisam de profissionalizar o atendimento sem grandes investimentos. O retorno é normalmente recuperado nos primeiros 2 a 3 meses.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ CTA FINAL ══════════════ -->
+<section class="urgency-section" id="contato">
+    <div class="urgency-inner">
+        <div class="urgency-left" data-aos="fade-right">
+            <div class="urgency-label">
+                <div class="urgency-dot"></div>
+                Novas Implementações — Vagas Abertas
+            </div>
+            <h2 class="urgency-title">
+                Cada hora<br>
+                <strong>ainda manual</strong><br>
+                é uma hora perdida.
+            </h2>
+            <p class="urgency-desc">A sua concorrência já está a automatizar. O momento de agir é agora — antes que a diferença seja ainda maior. Agende uma demonstração gratuita de 45 minutos e veja exactamente como a automação funcionaria no seu negócio específico.</p>
+        </div>
+        <div class="urgency-right" data-aos="fade-left" data-aos-delay="120">
+            <a href="https://wa.me/244937341683?text=Olá!%20Quero%20agendar%20uma%20demo%20gratuita%20de%20Automação." target="_blank" class="urgency-action-card">
+                <div class="ua-icon wa"><i class="fab fa-whatsapp"></i></div>
+                <div class="ua-text">
+                    <div class="ua-title">Agendar Demo Gratuita — WhatsApp</div>
+                    <div class="ua-sub">Resposta em menos de 2 horas · +244 937 341 683</div>
+                </div>
+                <div class="ua-arrow"><i class="fas fa-arrow-right"></i></div>
+            </a>
+            <a href="agendamento.html" class="urgency-action-card">
+                <div class="ua-icon cal"><i class="fas fa-calendar-alt"></i></div>
+                <div class="ua-text">
+                    <div class="ua-title">Agendar Reunião Online</div>
+                    <div class="ua-sub">Escolha data e hora no calendário · 45 min</div>
+                </div>
+                <div class="ua-arrow"><i class="fas fa-arrow-right"></i></div>
+            </a>
+            <div class="urgency-guarantee">
+                <i class="fas fa-shield-alt"></i>
+                Demo 100% gratuita &nbsp;·&nbsp; Sem compromisso &nbsp;·&nbsp; Vemos o seu negócio em concreto
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-top">
+            <div>
+                <div class="footer-brand-name">BmLev Services</div>
+                <p class="footer-tagline">Automatizamos processos, conectamos ferramentas e transformamos empresas angolanas com tecnologia orientada a resultados.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://wa.me/244937341683" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div>
+                <div class="footer-col-title">Serviços</div>
+                <ul class="footer-links">
+                    <li><a href="marketing-digital.html">Marketing Digital</a></li>
+                    <li><a href="consultoria-empresarial.html">Consultoria</a></li>
+                    <li><a href="branding-identidade.html">Branding</a></li>
+                    <li><a href="desenvolvimento-web.html">Desenvolvimento Web</a></li>
+                    <li><a href="trafego.html">Gestão de Tráfego</a></li>
+                    <li><a href="automacao.html">Automação & TI</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-col-title">Empresa</div>
+                <ul class="footer-links">
+                    <li><a href="index.html#about">Sobre Nós</a></li>
+                    <li><a href="index.html#team">Equipa</a></li>
+                    <li><a href="index.html#testimonials">Cases</a></li>
+                    <li><a href="loja.html">Loja</a></li>
+                    <li><a href="index.html#contact">Contacto</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-col-title">Suporte</div>
+                <ul class="footer-links">
+                    <li><a href="agendamento.html">Agendar Reunião</a></li>
+                    <li><a href="https://wa.me/244937341683" target="_blank">WhatsApp Directo</a></li>
+                    <li><a href="index.html#contact">Formulário de Contacto</a></li>
+                    <li><a href="loja.html">Ver Planos & Preços</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-copy">© 2025 BmLev Services — Automação & TI em Angola</div>
+            <div class="footer-legal">
+                <a href="#">Privacidade</a>
+                <a href="#">Termos de Uso</a>
+                <a href="index.html">Início</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/244937341683?text=Olá!%20Tenho%20interesse%20em%20Automação%20e%20TI." class="whatsapp-float" target="_blank" title="WhatsApp BmLev">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- SCRIPTS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+    AOS.init({ once: true, offset: 80, duration: 750, easing: 'ease-out-cubic' });
+
+    // Navbar scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 60));
+
+    // Mobile menu
+    function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
+    document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open')));
+
+    // Dropdown menu
+    const servicesMenu = document.getElementById('servicesMenu');
+    if (servicesMenu) {
+        const servicesToggle = servicesMenu.querySelector('a');
+        servicesToggle.addEventListener('click', (e) => {
+            e.preventDefault();
+            servicesMenu.classList.toggle('active');
+        });
+        // Allow dropdown items to navigate normally
+        const dropdownItems = servicesMenu.querySelectorAll('.dropdown-item');
+        dropdownItems.forEach(item => {
+            item.addEventListener('click', () => {
+                servicesMenu.classList.remove('active');
+            });
+        });
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!servicesMenu.contains(e.target)) {
+                servicesMenu.classList.remove('active');
+            }
+        });
+    }
+
+    // Counter
+    const counters = document.querySelectorAll('[data-count]');
+    const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (!e.isIntersecting) return;
+            const el = e.target;
+            const target = parseFloat(el.getAttribute('data-count'));
+            let count = 0;
+            const inc = target / 60;
+            const t = setInterval(() => {
+                count += inc;
+                if (count >= target) { el.textContent = Math.round(target); clearInterval(t); }
+                else el.textContent = Math.floor(count);
+            }, 22);
+            obs.unobserve(el);
+        });
+    }, { threshold: 0.5 });
+    counters.forEach(c => obs.observe(c));
+
+    // FAQ
+    function toggleFaq(btn) {
+        const item = btn.parentElement;
+        const answer = item.querySelector('.faq-answer');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(i => {
+            i.classList.remove('open');
+            i.querySelector('.faq-answer').style.maxHeight = '0';
+        });
+        if (!isOpen) {
+            item.classList.add('open');
+            answer.style.maxHeight = answer.scrollHeight + 48 + 'px';
+        }
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,3050 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BmLev Services — Marketing, Consultoria e Soluções Digitais para empresas que querem crescer.">
+    <title>BmLev Services — Soluções Digitais & Consultoria</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --black: #0a0a0a;
+            --white: #ffffff;
+            --gray-100: #f7f7f7;
+            --gray-200: #e8e8e8;
+            --gray-400: #a0a0a0;
+            --gray-600: #555555;
+            --accent: #0a0a0a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--white);
+            color: var(--black);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--white); }
+        ::-webkit-scrollbar-thumb { background: var(--black); }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            padding: 1.5rem 0;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid transparent;
+            transition: all 0.4s ease;
+        }
+        .navbar.scrolled {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        .nav-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--black);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            height: 55px;
+        }
+        .nav-logo img { height: 100%; width: auto; }
+        .nav-logo span { font-weight: 300; }
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray-600);
+            font-size: 0.875rem;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -3px; left: 0;
+            width: 0; height: 1px;
+            background: var(--black);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover { color: var(--black); }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-cta {
+            background: var(--black);
+            color: var(--white) !important;
+            padding: 0.6rem 1.4rem;
+            font-size: 0.85rem !important;
+            font-weight: 500 !important;
+            letter-spacing: 0.5px !important;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid var(--black);
+        }
+        .nav-cta:hover {
+            background: var(--white) !important;
+            color: var(--black) !important;
+        }
+        .nav-cta::after { display: none !important; }
+
+        /* Mobile menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 4px;
+        }
+        .hamburger span {
+            display: block;
+            width: 22px;
+            height: 1.5px;
+            background: var(--black);
+            transition: all 0.3s ease;
+        }
+
+        /* ===== DROPDOWN MENU ===== */
+        .nav-menu-item {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .nav-menu-item > a {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .dropdown-toggle {
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65rem;
+            transition: transform 0.3s;
+            color: var(--gray-400);
+        }
+        .nav-menu-item.active .dropdown-toggle {
+            transform: rotate(180deg);
+            color: var(--black);
+        }
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 0.8rem;
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            padding: 0.8rem 0;
+            min-width: 240px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+        .nav-menu-item.active .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0.75rem 1.5rem;
+            color: var(--gray-600);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .dropdown-item:hover {
+            background: var(--gray-100);
+            color: var(--black);
+            padding-left: 1.8rem;
+        }
+        .dropdown-item i {
+            font-size: 0.9rem;
+            color: var(--gray-400);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            background: var(--black);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-grid-bg {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+        .hero-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            pointer-events: none;
+        }
+        .hero-orb-1 {
+            width: 500px; height: 500px;
+            background: rgba(255,255,255,0.04);
+            top: -100px; right: -100px;
+            animation: orbFloat 12s ease-in-out infinite;
+        }
+        .hero-orb-2 {
+            width: 300px; height: 300px;
+            background: rgba(255,255,255,0.03);
+            bottom: -50px; left: 10%;
+            animation: orbFloat 15s ease-in-out infinite reverse;
+        }
+        @keyframes orbFloat {
+            0%,100% { transform: translate(0,0); }
+            50% { transform: translate(30px,-40px); }
+        }
+        .hero-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 8rem 2rem 6rem;
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.12);
+            padding: 0.4rem 1rem;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 2rem;
+        }
+        .hero-badge-dot {
+            width: 6px; height: 6px;
+            background: #fff;
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%,100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        .hero-title {
+            font-size: clamp(3rem, 5vw, 5.5rem);
+            font-weight: 300;
+            color: var(--white);
+            line-height: 1.05;
+            letter-spacing: -2px;
+            margin-bottom: 1.5rem;
+        }
+        .hero-title strong {
+            font-weight: 700;
+            display: block;
+        }
+        .hero-title em {
+            font-style: italic;
+            font-weight: 300;
+            color: rgba(255,255,255,0.5);
+        }
+        .hero-desc {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.5);
+            line-height: 1.8;
+            max-width: 440px;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background: var(--white);
+            color: var(--black);
+            padding: 0.9rem 2rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-decoration: none;
+            letter-spacing: 0.3px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            border: 1px solid var(--white);
+        }
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--white);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: rgba(255,255,255,0.7);
+            padding: 0.9rem 2rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-decoration: none;
+            letter-spacing: 0.3px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover {
+            border-color: rgba(255,255,255,0.6);
+            color: var(--white);
+        }
+        .hero-visual {
+            position: relative;
+        }
+
+        /* ===== DASHBOARD DE GRÁFICOS ===== */
+        .hero-dashboard {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .dash-row {
+            display: grid;
+            gap: 1rem;
+        }
+        .dash-row-top { grid-template-columns: 1.3fr 0.7fr; }
+        .dash-row-bot { grid-template-columns: 0.7fr 1.3fr; }
+
+        .dash-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.09);
+            padding: 1.5rem 1.6rem 1.3rem;
+            backdrop-filter: blur(14px);
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.3s;
+        }
+        .dash-card:hover { border-color: rgba(255,255,255,0.18); }
+
+        /* individual float speeds */
+        .dash-card:nth-child(1) { animation: dashF1 8s ease-in-out infinite; }
+        .dash-card:nth-child(2) { animation: dashF2 10s ease-in-out infinite; }
+        .dash-row-bot .dash-card:nth-child(1) { animation: dashF3 9s ease-in-out infinite; }
+        .dash-row-bot .dash-card:nth-child(2) { animation: dashF1 11s ease-in-out infinite; }
+        @keyframes dashF1 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+        @keyframes dashF2 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+        @keyframes dashF3 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+        .dash-label {
+            font-size: 0.6rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.3);
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+        }
+        .dash-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: -1.5px;
+            line-height: 1;
+            margin-bottom: 0.25rem;
+        }
+        .dash-sub {
+            font-size: 0.68rem;
+            color: rgba(255,255,255,0.25);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .dash-trend {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            font-size: 0.62rem;
+            font-weight: 700;
+            padding: 1px 6px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+        }
+        .dash-trend.up   { background: rgba(74,222,128,0.13); color: #4ade80; }
+        .dash-trend.down { background: rgba(248,113,113,0.13); color: #f87171; }
+
+        /* --- Area Chart (ROI) --- */
+        .chart-area-wrap { margin-top: 0.9rem; height: 64px; position: relative; }
+        .chart-area-svg  { width: 100%; height: 100%; display: block; overflow: visible; }
+        .area-bg-line {
+            stroke: rgba(255,255,255,0.07);
+            stroke-width: 1;
+            fill: none;
+            stroke-dasharray: 4 4;
+        }
+        .area-path {
+            fill: none;
+            stroke: rgba(255,255,255,0.7);
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 500;
+            stroke-dashoffset: 500;
+            animation: drawPath 2s ease forwards 0.6s;
+        }
+        .area-fill {
+            fill: url(#areaG);
+            opacity: 0;
+            animation: fadeIn 0.6s ease forwards 2.4s;
+        }
+        @keyframes drawPath { to { stroke-dashoffset: 0; } }
+        @keyframes fadeIn   { to { opacity: 1; } }
+
+        .chart-x {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 5px;
+        }
+        .chart-x span {
+            font-size: 0.54rem;
+            color: rgba(255,255,255,0.18);
+            letter-spacing: 0.3px;
+        }
+
+        /* --- Bar Chart (Tráfego) --- */
+        .chart-bars-wrap {
+            margin-top: 0.8rem;
+            display: flex;
+            align-items: flex-end;
+            gap: 5px;
+            height: 52px;
+        }
+        .bar-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            height: 100%;
+            justify-content: flex-end;
+        }
+        .bar-fill {
+            width: 100%;
+            border-radius: 2px 2px 0 0;
+            transform-origin: bottom;
+            transform: scaleY(0);
+            animation: growBar 0.8s cubic-bezier(.34,1.56,.64,1) forwards;
+        }
+        .bar-col:nth-child(1) .bar-fill { background:rgba(255,255,255,.15); animation-delay:.3s; }
+        .bar-col:nth-child(2) .bar-fill { background:rgba(255,255,255,.20); animation-delay:.4s; }
+        .bar-col:nth-child(3) .bar-fill { background:rgba(255,255,255,.27); animation-delay:.5s; }
+        .bar-col:nth-child(4) .bar-fill { background:rgba(255,255,255,.34); animation-delay:.6s; }
+        .bar-col:nth-child(5) .bar-fill { background:rgba(255,255,255,.42); animation-delay:.7s; }
+        .bar-col:nth-child(6) .bar-fill { background:rgba(255,255,255,.55); animation-delay:.8s; }
+        .bar-col:nth-child(7) .bar-fill { background:rgba(255,255,255,.78); animation-delay:.9s; }
+        @keyframes growBar { to { transform: scaleY(1); } }
+        .bar-lbl { font-size: 0.5rem; color: rgba(255,255,255,.18); }
+
+        /* --- Donut (Satisfação) --- */
+        .donut-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.3rem;
+            padding: 0.5rem 0 0.2rem;
+            height: 100%;
+        }
+        .donut-svg { width: 78px; height: 78px; }
+        .donut-bg {
+            fill: none;
+            stroke: rgba(255,255,255,0.07);
+            stroke-width: 7;
+        }
+        .donut-arc {
+            fill: none;
+            stroke: rgba(255,255,255,0.75);
+            stroke-width: 7;
+            stroke-linecap: round;
+            stroke-dasharray: 220;
+            stroke-dashoffset: 220;
+            transform: rotate(-90deg);
+            transform-origin: center;
+            animation: fillArc 1.8s cubic-bezier(.4,0,.2,1) forwards 1s;
+        }
+        @keyframes fillArc { to { stroke-dashoffset: 22; } }
+        .donut-num  { font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:700; color:var(--white); letter-spacing:-1px; line-height:1; }
+        .donut-lbl  { font-size:0.55rem; color:rgba(255,255,255,.28); text-transform:uppercase; letter-spacing:1.5px; text-align:center; }
+
+        /* --- Sparkline (Clientes) --- */
+        .spark-wrap { margin-top: 0.8rem; }
+        .spark-svg  { width: 100%; height: 34px; display: block; overflow: visible; }
+        .spark-line {
+            fill: none;
+            stroke: rgba(255,255,255,0.55);
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 320;
+            stroke-dashoffset: 320;
+            animation: drawPath 1.4s ease forwards 1.2s;
+        }
+        .spark-dot {
+            fill: var(--white);
+            opacity: 0;
+            animation: popIn .3s ease forwards;
+        }
+        .spark-dot:nth-child(2) { animation-delay: 2.6s; }
+        .spark-dot:nth-child(3) { animation-delay: 2.75s; }
+        .spark-dot:nth-child(4) { animation-delay: 2.9s; }
+        @keyframes popIn { 0%{opacity:0;r:0} 60%{r:4px} 100%{opacity:1;r:2.5px} }
+
+        /* ===== SCROLL BADGE ===== */
+        .hero-scroll {
+            position: absolute;
+            bottom: 1.8rem; left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            z-index: 3;
+        }
+        .scroll-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.11);
+            border-radius: 100px;
+            padding: 0.32rem 0.32rem 0.32rem 0.9rem;
+            backdrop-filter: blur(12px);
+            white-space: nowrap;
+        }
+        .scroll-badge-dot {
+            width: 6px; height: 6px;
+            background: rgba(255,255,255,0.85);
+            border-radius: 50%;
+            flex-shrink: 0;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        .scroll-badge-ticker {
+            overflow: hidden;
+            width: 148px;
+            height: 15px;
+            position: relative;
+        }
+        .scroll-badge-track {
+            display: flex;
+            flex-direction: column;
+            animation: ticker 9s linear infinite;
+        }
+        .scroll-badge-item {
+            font-size: 0.6rem;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.5);
+            font-weight: 500;
+            height: 15px;
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        @keyframes ticker {
+            0%,12%   { transform: translateY(0); }
+            14%,26%  { transform: translateY(-15px); }
+            28%,40%  { transform: translateY(-30px); }
+            42%,54%  { transform: translateY(-45px); }
+            56%,68%  { transform: translateY(-60px); }
+            70%,82%  { transform: translateY(-75px); }
+            84%,96%  { transform: translateY(-90px); }
+            98%,100% { transform: translateY(0); }
+        }
+        .scroll-badge-arrow {
+            width: 24px; height: 24px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.58rem;
+            color: rgba(255,255,255,0.55);
+            flex-shrink: 0;
+            animation: arrowBounce 2s ease-in-out infinite;
+        }
+        @keyframes arrowBounce {
+            0%,100% { transform: translateY(0); }
+            50%     { transform: translateY(3px); }
+        }
+        .hero-scroll-line {
+            width: 1px;
+            height: 34px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.2), transparent);
+            animation: scrollLine 2s ease-in-out infinite;
+        }
+        @keyframes scrollLine {
+            0%   { transform: scaleY(0); transform-origin: top; }
+            50%  { transform: scaleY(1); transform-origin: top; }
+            51%  { transform: scaleY(1); transform-origin: bottom; }
+            100% { transform: scaleY(0); transform-origin: bottom; }
+        }
+
+        /* ===== MARQUEE ===== */
+        .marquee-section {
+            background: var(--black);
+            border-top: 1px solid rgba(255,255,255,0.06);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            padding: 1.2rem 0;
+            overflow: hidden;
+        }
+        .marquee-track {
+            display: flex;
+            white-space: nowrap;
+            animation: marquee 20s linear infinite;
+        }
+        .marquee-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 0 2rem;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.25);
+            font-weight: 500;
+        }
+        .marquee-dot {
+            width: 4px; height: 4px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+        }
+        @keyframes marquee {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* ===== STATS ===== */
+        .stats-section {
+            padding: 6rem 0;
+            background: var(--gray-100);
+        }
+        .stats-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+        }
+        .stat-item {
+            padding: 3rem 2rem;
+            border-right: 1px solid var(--gray-200);
+            text-align: center;
+        }
+        .stat-item:last-child { border-right: none; }
+        .stat-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--black);
+            letter-spacing: -2px;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--gray-400);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        /* ===== SECTION HELPERS ===== */
+        .section-label {
+            font-size: 0.72rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gray-400);
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+        .section-title {
+            font-size: clamp(2.5rem, 4vw, 4rem);
+            font-weight: 300;
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+            color: var(--black);
+        }
+        .section-title strong { font-weight: 700; }
+
+        /* ===== SERVICES ===== */
+        .services-section {
+            padding: 8rem 0;
+            background: var(--white);
+        }
+        .services-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .services-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: end;
+            margin-bottom: 5rem;
+        }
+        .services-desc {
+            color: var(--gray-600);
+            font-size: 1rem;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+            border: 1px solid var(--gray-200);
+        }
+        .service-card {
+            padding: 3rem 2.5rem;
+            border-right: 1px solid var(--gray-200);
+            border-bottom: 1px solid var(--gray-200);
+            transition: all 0.4s ease;
+            cursor: default;
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 100%; height: 0;
+            background: var(--black);
+            transition: height 0.4s ease;
+            z-index: 0;
+        }
+        .service-card:hover::before { height: 100%; }
+        .service-card * { position: relative; z-index: 1; }
+        .service-card:hover .service-icon,
+        .service-card:hover .service-title,
+        .service-card:hover .service-desc,
+        .service-card:hover .service-num {
+            color: var(--white) !important;
+        }
+        .service-card:hover .service-icon {
+            background: rgba(255,255,255,0.1);
+        }
+        .service-card:nth-child(3n) { border-right: none; }
+        .service-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.85rem;
+            color: var(--gray-400);
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+            transition: color 0.4s ease;
+        }
+        .service-icon {
+            width: 52px; height: 52px;
+            background: var(--gray-100);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--black);
+            margin-bottom: 1.5rem;
+            transition: all 0.4s ease;
+        }
+        .service-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--black);
+            margin-bottom: 0.8rem;
+            transition: color 0.4s ease;
+        }
+        .service-desc {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            line-height: 1.7;
+            font-weight: 300;
+            transition: color 0.4s ease;
+        }
+
+        /* ===== ABOUT ===== */
+        .about-section {
+            padding: 8rem 0;
+            background: var(--black);
+            position: relative;
+            overflow: hidden;
+        }
+        .about-bg-text {
+            position: absolute;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20vw;
+            font-weight: 700;
+            color: rgba(255,255,255,0.02);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%,-50%);
+            white-space: nowrap;
+            pointer-events: none;
+            letter-spacing: -5px;
+        }
+        .about-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        .about-content .section-label { color: rgba(255,255,255,0.3); }
+        .about-content .section-title { color: var(--white); }
+        .about-body {
+            color: rgba(255,255,255,0.5);
+            font-size: 1rem;
+            line-height: 1.9;
+            font-weight: 300;
+            margin: 1.5rem 0 2.5rem;
+        }
+        .about-visual {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        .about-box {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+        .about-box:hover {
+            background: rgba(255,255,255,0.07);
+            border-color: rgba(255,255,255,0.15);
+        }
+        .about-box-icon {
+            font-size: 1.5rem;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 1rem;
+        }
+        .about-box-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 0.4rem;
+        }
+        .about-box-text {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.35);
+            line-height: 1.6;
+        }
+        .about-box.full { grid-column: span 2; }
+
+        /* ===== PROCESS ===== */
+        .process-section {
+            padding: 8rem 0;
+            background: var(--white);
+        }
+        .process-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .process-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+            position: relative;
+        }
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 42px; left: 8%;
+            width: 84%;
+            height: 1px;
+            background: var(--gray-200);
+            z-index: 0;
+        }
+        .process-step {
+            text-align: center;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        .step-circle {
+            width: 84px; height: 84px;
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--black);
+            transition: all 0.3s ease;
+        }
+        .process-step:hover .step-circle {
+            background: var(--black);
+            color: var(--white);
+            border-color: var(--black);
+        }
+        .step-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--black);
+            margin-bottom: 0.6rem;
+        }
+        .step-desc {
+            font-size: 0.85rem;
+            color: var(--gray-400);
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        /* ===================================================
+           TESTIMONIALS — SECÇÃO COMPLETA
+        =================================================== */
+
+        /* Wrapper */
+        .testimonials-section { background: var(--gray-100); padding: 8rem 0 0; }
+        .testimonials-inner   { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+
+        /* Cabeçalho */
+        .t-header {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 3rem; align-items: end; margin-bottom: 3.5rem;
+        }
+        .t-header-desc { font-size: 0.95rem; color: var(--gray-600); line-height: 1.85; font-weight: 300; }
+        .t-header-desc strong { color: var(--black); font-weight: 600; }
+
+        /* Rating global */
+        .t-rating {
+            display: flex; align-items: center; gap: 2rem;
+            padding: 1.4rem 2rem; background: var(--white);
+            border: 1px solid var(--gray-200); margin-bottom: 3rem; flex-wrap: wrap;
+        }
+        .tr-score {
+            font-family: 'Cormorant Garamond', serif; font-size: 3.8rem;
+            font-weight: 700; color: var(--black); line-height: 1;
+            letter-spacing: -2px; flex-shrink: 0;
+        }
+        .tr-meta { flex-shrink: 0; }
+        .tr-stars { display: flex; gap: 4px; margin-bottom: 5px; }
+        .tr-star  { font-size: 0.85rem; color: #f59e0b; }
+        .tr-count { font-size: 0.75rem; color: var(--gray-400); font-weight: 300; }
+        .tr-divider { width: 1px; height: 44px; background: var(--gray-200); flex-shrink: 0; }
+        .tr-bars { flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 180px; }
+        .tr-row  { display: flex; align-items: center; gap: 8px; }
+        .tr-lbl  { font-size: 0.62rem; color: var(--gray-400); font-weight: 600; width: 10px; text-align: right; flex-shrink: 0; }
+        .tr-track{ flex: 1; height: 4px; background: var(--gray-200); overflow: hidden; }
+        .tr-fill { height: 100%; background: var(--black); }
+        .tr-pct  { font-size: 0.62rem; color: var(--gray-400); width: 30px; flex-shrink: 0; }
+
+        /* Grid de reviews */
+        .t-reviews {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            border: 1px solid var(--gray-200);
+        }
+        .t-card {
+            background: var(--white); padding: 2rem;
+            border-right: 1px solid var(--gray-200);
+            border-bottom: 1px solid var(--gray-200);
+            position: relative; overflow: hidden;
+            transition: all 0.35s ease;
+            display: flex; flex-direction: column;
+        }
+        .t-card:nth-child(3n) { border-right: none; }
+        /* fill hover */
+        .t-card::after {
+            content: ''; position: absolute; inset: 0;
+            background: var(--black); transform: translateY(100%);
+            transition: transform 0.42s cubic-bezier(.4,0,.2,1); z-index: 0;
+        }
+        .t-card:hover::after { transform: translateY(0); }
+        .t-card > * { position: relative; z-index: 1; }
+        .t-card:hover .tc-text  { color: rgba(255,255,255,0.65); }
+        .t-card:hover .tc-name  { color: var(--white); }
+        .t-card:hover .tc-role  { color: rgba(255,255,255,0.4); }
+        .t-card:hover .tc-quote { color: rgba(255,255,255,0.06); }
+        .t-card:hover .tc-star  { color: rgba(255,255,255,0.45); }
+        .t-card:hover .tc-tag   { background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.35); border-color: rgba(255,255,255,0.1); }
+        .t-card:hover .tc-check { color: rgba(74,222,128,0.55); }
+        .t-card:hover .tc-date  { color: rgba(255,255,255,0.25); }
+        .t-card:hover .tc-avatar{ border-color: rgba(255,255,255,0.18); }
+
+        /* Elementos internos do card */
+        .tc-top    { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 0.8rem; }
+        .tc-stars  { display: flex; gap: 3px; }
+        .tc-star   { font-size: 0.8rem; color: #f59e0b; transition: color 0.35s; }
+        .tc-quote  { font-family: 'Cormorant Garamond', serif; font-size: 3.2rem; line-height: 0.75; color: var(--gray-200); transition: color 0.35s; user-select: none; }
+        .tc-text   { font-size: 0.875rem; color: var(--gray-600); line-height: 1.85; font-weight: 300; flex: 1; margin-bottom: 1.4rem; transition: color 0.35s; }
+        .tc-author { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+        .tc-avatar {
+            width: 38px; height: 38px; border-radius: 50%;
+            background: var(--black); border: 2px solid var(--gray-200);
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; font-weight: 700;
+            color: var(--white); overflow: hidden; flex-shrink: 0; transition: border-color 0.35s;
+        }
+        .tc-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .tc-name  { font-size: 0.875rem; font-weight: 600; color: var(--black); transition: color 0.35s; }
+        .tc-role  { font-size: 0.72rem; color: var(--gray-400); font-weight: 300; transition: color 0.35s; }
+        .tc-footer{ display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+        .tc-tag   { font-size: 0.55rem; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; padding: 3px 8px; background: var(--gray-100); color: var(--gray-400); border: 1px solid var(--gray-200); transition: all 0.35s; }
+        .tc-check { font-size: 0.68rem; color: #4ade80; display: flex; align-items: center; gap: 4px; transition: color 0.35s; }
+        .tc-date  { font-size: 0.65rem; color: var(--gray-400); margin-left: auto; transition: color 0.35s; }
+
+        /* Zona de vídeos */
+        .t-videos { background: var(--black); padding: 6rem 0; }
+        .t-videos-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+        .tv-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 3rem; }
+        .tv-header .section-label { color: rgba(255,255,255,0.3); }
+        .tv-header .section-title { color: var(--white); }
+        .tv-count { font-family: 'Cormorant Garamond', serif; font-size: 5rem; font-weight: 700; color: rgba(255,255,255,0.05); letter-spacing: -3px; line-height: 1; }
+        .tv-grid  { display: grid; grid-template-columns: 1.55fr 1fr 1fr; gap: 1px; background: rgba(255,255,255,0.07); }
+        .tv-card  { background: var(--black); cursor: pointer; overflow: hidden; display: flex; flex-direction: column; }
+        .tv-thumb { position: relative; width: 100%; background: #111; overflow: hidden; flex-shrink: 0; }
+        .tv-card:first-child     .tv-thumb { aspect-ratio: 3/2; }
+        .tv-card:not(:first-child).tv-thumb { aspect-ratio: 16/9; }
+        .tv-fallback { position: absolute; inset: 0; background: linear-gradient(135deg,#111,#1c1c1c); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem; }
+        .tv-fallback i    { font-size: 2.2rem; color: rgba(255,255,255,0.1); }
+        .tv-fallback span { font-size: 0.58rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.1); }
+        .tv-grad { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 55%); }
+        .tv-duration { position: absolute; top: 0.65rem; right: 0.65rem; background: rgba(0,0,0,0.65); color: rgba(255,255,255,0.65); font-size: 0.62rem; font-weight: 500; padding: 2px 7px; }
+        .tv-play {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+            width: 52px; height: 52px; border-radius: 50%;
+            background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.95rem; color: var(--white); transition: all 0.3s; backdrop-filter: blur(6px);
+        }
+        .tv-card:first-child .tv-play { width: 64px; height: 64px; font-size: 1.2rem; }
+        .tv-card:hover .tv-play { background: var(--white); color: var(--black); transform: translate(-50%,-50%) scale(1.08); }
+        .tv-info { padding: 1.3rem 1.6rem; border-top: 1px solid rgba(255,255,255,0.06); flex: 1; }
+        .tv-name { font-size: 0.9rem; font-weight: 600; color: var(--white); margin-bottom: 3px; }
+        .tv-role { font-size: 0.72rem; color: rgba(255,255,255,0.3); font-weight: 300; }
+
+        /* Modal de vídeo */
+        .video-modal { position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,0.93); display: none; align-items: center; justify-content: center; backdrop-filter: blur(10px); }
+        .video-modal.open { display: flex; animation: modalIn 0.3s ease both; }
+        @keyframes modalIn { from{opacity:0;transform:scale(0.97)} to{opacity:1;transform:scale(1)} }
+        .vm-content { position: relative; width: 90%; max-width: 900px; }
+        .vm-close { position: absolute; top: -46px; right: 0; width: 36px; height: 36px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); color: var(--white); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.88rem; transition: all 0.25s; }
+        .vm-close:hover { background: var(--white); color: var(--black); }
+        .vm-body { width: 100%; aspect-ratio: 16/9; background: #111; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2rem; }
+        .vm-body iframe, .vm-body video { width: 100%; height: 100%; border: none; display: block; }
+        .vm-body i { font-size: 2.8rem; color: rgba(255,255,255,0.12); }
+        .vm-body p { font-size: 0.85rem; color: rgba(255,255,255,0.28); font-weight: 300; text-align: center; max-width: 340px; line-height: 1.75; }
+
+        /* Formulário de avaliação */
+        .t-form-section { background: var(--white); padding: 7rem 0; }
+        .t-form-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; display: grid; grid-template-columns: 1fr 1.45fr; gap: 6rem; align-items: start; }
+
+        /* Info à esquerda */
+        .tf-info .section-label { margin-bottom: 0.8rem; }
+        .tf-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem,2.8vw,2.8rem); font-weight: 300; letter-spacing: -1px; line-height: 1.12; margin-bottom: 1rem; color: var(--black); }
+        .tf-title strong { font-weight: 700; }
+        .tf-desc { font-size: 0.9rem; color: var(--gray-600); line-height: 1.85; font-weight: 300; margin-bottom: 2.5rem; }
+        .tf-bullets { display: flex; flex-direction: column; gap: 1rem; }
+        .tf-bullet { display: flex; align-items: flex-start; gap: 0.9rem; }
+        .tf-bullet-icon { width: 32px; height: 32px; flex-shrink: 0; background: var(--gray-100); border: 1px solid var(--gray-200); display: flex; align-items: center; justify-content: center; font-size: 0.78rem; color: var(--black); }
+        .tf-bullet-text { font-size: 0.83rem; color: var(--gray-600); line-height: 1.65; font-weight: 300; }
+        .tf-bullet-text strong { color: var(--black); font-weight: 600; }
+        .tf-bullet-text a { color: var(--black); font-weight: 600; text-decoration: none; }
+
+        /* Caixa do formulário à direita */
+        .tf-box { background: var(--gray-100); border: 1px solid var(--gray-200); padding: 2.5rem; }
+        .tf-box-label { font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gray-400); font-weight: 600; margin-bottom: 2rem; }
+
+        /* Estrelas interactivas */
+        .tf-stars-wrap { margin-bottom: 1.5rem; }
+        .tf-stars-wrap > label { display: block; font-size: 0.68rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gray-600); margin-bottom: 0.6rem; font-weight: 500; }
+        .tf-stars-row { display: flex; align-items: center; gap: 0.6rem; }
+        .tf-stars { display: inline-flex; gap: 4px; flex-direction: row-reverse; }
+        .tf-stars input[type="radio"] { display: none; }
+        .tf-stars label { font-size: 1.6rem; color: var(--gray-200); cursor: pointer; transition: color 0.18s; line-height: 1; }
+        .tf-stars label:hover,
+        .tf-stars label:hover ~ label,
+        .tf-stars input[type="radio"]:checked ~ label { color: #f59e0b; }
+        .tf-star-hint { font-size: 0.75rem; color: var(--gray-400); font-weight: 300; }
+
+        /* Grid de campos */
+        .tf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-bottom: 0.9rem; }
+        .tf-field { display: flex; flex-direction: column; gap: 0.45rem; }
+        .tf-field.span2 { grid-column: span 2; }
+        .tf-field label { font-size: 0.67rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gray-600); font-weight: 500; }
+        .tf-field label .req { color: var(--black); }
+        .tf-field input,
+        .tf-field select,
+        .tf-field textarea { width: 100%; padding: 0.85rem 1rem; background: var(--white); border: 1px solid var(--gray-200); font-family: 'DM Sans', sans-serif; font-size: 0.875rem; color: var(--black); outline: none; transition: border-color 0.25s; appearance: none; }
+        .tf-field input:focus,
+        .tf-field select:focus,
+        .tf-field textarea:focus { border-color: var(--black); }
+        .tf-field input::placeholder,
+        .tf-field textarea::placeholder { color: var(--gray-400); font-weight: 300; }
+        .tf-field textarea { resize: vertical; min-height: 100px; }
+        .tf-select-wrap { position: relative; }
+        .tf-select-wrap::after { content: '\f078'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; right: 0.9rem; top: 50%; transform: translateY(-50%); font-size: 0.58rem; color: var(--gray-400); pointer-events: none; }
+
+        /* Upload de foto */
+        .tf-upload { border: 2px dashed var(--gray-200); padding: 1.6rem; text-align: center; cursor: pointer; transition: border-color 0.25s; background: var(--white); position: relative; }
+        .tf-upload:hover     { border-color: var(--black); }
+        .tf-upload.drag-over { border-color: var(--black); background: var(--gray-100); }
+        .tf-upload input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+        .tf-upload-icon  { font-size: 1.4rem; color: var(--gray-400); margin-bottom: 0.4rem; }
+        .tf-upload-text  { font-size: 0.8rem; color: var(--gray-600); font-weight: 300; }
+        .tf-upload-text strong { color: var(--black); font-weight: 600; }
+        .tf-upload-limit { font-size: 0.65rem; color: var(--gray-400); margin-top: 3px; }
+
+        /* Preview da foto */
+        .tf-photo-preview { display: none; align-items: center; gap: 0.9rem; padding: 0.9rem 1rem; background: var(--white); border: 1px solid var(--gray-200); margin-top: 0.5rem; }
+        .tf-photo-preview.show { display: flex; }
+        .tf-preview-img  { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gray-200); flex-shrink: 0; }
+        .tf-preview-name { font-size: 0.8rem; font-weight: 500; color: var(--black); }
+        .tf-preview-size { font-size: 0.7rem; color: var(--gray-400); }
+        .tf-remove-photo { margin-left: auto; background: none; border: none; cursor: pointer; color: var(--gray-400); font-size: 0.85rem; transition: color 0.25s; padding: 0; }
+        .tf-remove-photo:hover { color: var(--black); }
+
+        /* Botão enviar */
+        .tf-submit { width: 100%; padding: 1.05rem; background: var(--black); color: var(--white); border: 1px solid var(--black); font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: all 0.28s; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 1.4rem; }
+        .tf-submit:hover { background: var(--white); color: var(--black); }
+
+        /* Estado de sucesso */
+        .tf-success { display: none; padding: 3.5rem 2rem; text-align: center; background: var(--gray-100); border: 1px solid var(--gray-200); }
+        .tf-success.show { display: block; animation: fadeUp 0.45s ease both; }
+        @keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+        .tf-success-icon  { width: 60px; height: 60px; border-radius: 50%; background: rgba(74,222,128,0.12); border: 2px solid rgba(74,222,128,0.28); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #4ade80; margin: 0 auto 1.2rem; }
+        .tf-success-title { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 600; margin-bottom: 0.6rem; }
+        .tf-success-text  { font-size: 0.875rem; color: var(--gray-600); font-weight: 300; line-height: 1.75; }
+
+        /* ===== TEAM ===== */
+        .team-section {
+            padding: 8rem 0;
+            background: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+        .team-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .team-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: end;
+            margin-bottom: 5rem;
+        }
+        .team-desc {
+            font-size: 1rem;
+            color: var(--gray-600);
+            line-height: 1.85;
+            font-weight: 300;
+        }
+        .team-desc strong { color: var(--black); font-weight: 600; }
+
+        /* Grid de cards */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+            border: 1px solid var(--gray-200);
+        }
+
+        .team-card {
+            border-right: 1px solid var(--gray-200);
+            position: relative;
+            overflow: hidden;
+            cursor: default;
+        }
+        .team-card:last-child { border-right: none; }
+
+        /* foto / avatar block */
+        .team-card-photo {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: var(--gray-100);
+            position: relative;
+            overflow: hidden;
+        }
+        /* Fundo abstracto único por membro — gerado com gradientes */
+        .team-card:nth-child(1) .team-card-photo { background: linear-gradient(135deg, #1a1a1a 0%, #3d3d3d 50%, #1a1a1a 100%); }
+        .team-card:nth-child(2) .team-card-photo { background: linear-gradient(135deg, #0f0f0f 0%, #2a2a2a 50%, #111 100%); }
+        .team-card:nth-child(3) .team-card-photo { background: linear-gradient(135deg, #141414 0%, #323232 50%, #141414 100%); }
+        .team-card:nth-child(4) .team-card-photo { background: linear-gradient(135deg, #111 0%, #2d2d2d 50%, #0f0f0f 100%); }
+
+        /* Padrão de pontos no fundo da foto */
+        .team-card-photo::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+            background-size: 16px 16px;
+        }
+        /* Iniciais centralizadas */
+        .team-card-photo::after {
+            content: attr(data-initials);
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 5vw, 4.5rem);
+            font-weight: 700;
+            color: rgba(255,255,255,0.12);
+            letter-spacing: -2px;
+        }
+
+        /* Monograma grande visível */
+        .team-monogram {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5rem;
+            font-weight: 700;
+            color: rgba(255,255,255,0.13);
+            letter-spacing: -3px;
+            pointer-events: none;
+            transition: opacity 0.4s;
+        }
+        /* Ícone de cargo sobreposto */
+        .team-role-icon {
+            position: absolute;
+            bottom: 1.2rem;
+            left: 1.4rem;
+            width: 38px; height: 38px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.55);
+            transition: all 0.4s;
+        }
+        /* Linha decorativa animada no topo da foto */
+        .team-card-photo-line {
+            position: absolute;
+            top: 0; left: 0;
+            height: 3px;
+            width: 0;
+            background: var(--white);
+            transition: width 0.5s ease;
+        }
+        .team-card:hover .team-card-photo-line { width: 100%; }
+        .team-card:hover .team-role-icon {
+            background: rgba(255,255,255,0.15);
+            border-color: rgba(255,255,255,0.25);
+            color: var(--white);
+        }
+
+        /* Conteúdo do card */
+        .team-card-body {
+            padding: 1.8rem 2rem 2rem;
+            border-top: 1px solid var(--gray-200);
+            position: relative;
+            transition: all 0.4s ease;
+        }
+        .team-card::before {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 100%; height: 0;
+            background: var(--black);
+            transition: height 0.45s ease;
+            z-index: 0;
+        }
+        .team-card:hover::before { height: 44%; } /* só o body */
+        .team-card-body * { position: relative; z-index: 1; }
+
+        .team-card-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--black);
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.3px;
+            transition: color 0.4s;
+        }
+        .team-card:hover .team-card-name { color: var(--white); }
+
+        .team-card-role {
+            font-size: 0.68rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gray-400);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            transition: color 0.4s;
+        }
+        .team-card:hover .team-card-role { color: rgba(255,255,255,0.45); }
+
+        .team-card-bio {
+            font-size: 0.82rem;
+            color: var(--gray-600);
+            line-height: 1.75;
+            font-weight: 300;
+            margin-bottom: 1.4rem;
+            transition: color 0.4s;
+        }
+        .team-card:hover .team-card-bio { color: rgba(255,255,255,0.5); }
+
+        /* Tags de especialidade */
+        .team-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-bottom: 1.4rem;
+        }
+        .team-tag {
+            font-size: 0.6rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            background: var(--gray-100);
+            border: 1px solid var(--gray-200);
+            color: var(--gray-400);
+            padding: 3px 9px;
+            transition: all 0.4s;
+        }
+        .team-card:hover .team-tag {
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.14);
+            color: rgba(255,255,255,0.4);
+        }
+
+        /* Redes sociais do membro */
+        .team-socials {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .team-social-btn {
+            width: 30px; height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--gray-200);
+            color: var(--gray-400);
+            font-size: 0.72rem;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .team-social-btn:hover,
+        .team-card:hover .team-social-btn {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.2);
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* Linha decorativa de separação entre rows */
+        .team-grid-row2 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+            border-top: 1px solid var(--gray-200);
+        }
+        .team-grid-row2 .team-card { border-right: 1px solid var(--gray-200); }
+        .team-grid-row2 .team-card:last-child { border-right: none; }
+
+        /* CTA de recrutamento */
+        .team-cta {
+            margin-top: 4rem;
+            background: var(--black);
+            padding: 3rem 3.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        .team-cta-text {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.7);
+            font-weight: 300;
+            line-height: 1.6;
+        }
+        .team-cta-text strong { color: var(--white); font-weight: 600; }
+        .btn-team-cta {
+            background: var(--white);
+            color: var(--black);
+            padding: 0.85rem 2rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid var(--white);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .btn-team-cta:hover { background: transparent; color: var(--white); }
+
+        /* ===== PRODUCTS ===== */
+        .products-section {
+            padding: 8rem 0;
+            background: var(--black);
+            position: relative;
+            overflow: hidden;
+        }
+        /* fundo grade subtil */
+        .products-section::before {
+            content: '';
+            position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+        }
+        /* texto decorativo de fundo */
+        .products-bg-word {
+            position: absolute;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18vw; font-weight: 700;
+            color: rgba(255,255,255,0.018);
+            bottom: -2vw; right: -1vw;
+            white-space: nowrap; pointer-events: none;
+            letter-spacing: -6px; line-height: 1;
+            user-select: none;
+        }
+        .products-inner {
+            max-width: 1300px; margin: 0 auto;
+            padding: 0 2rem; position: relative; z-index: 2;
+        }
+
+        /* Cabeçalho */
+        .products-header {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 4rem; align-items: end; margin-bottom: 1.5rem;
+        }
+        .products-header .section-label { color: rgba(255,255,255,0.3); }
+        .products-header .section-title { color: var(--white); }
+        .products-header-right {
+            font-size: 0.95rem; color: rgba(255,255,255,0.4);
+            line-height: 1.8; font-weight: 300;
+        }
+        .products-header-right strong { color: rgba(255,255,255,0.75); font-weight: 600; }
+
+        /* Filtros de categoria */
+        .products-filters {
+            display: flex; gap: 0.5rem; flex-wrap: wrap;
+            margin-bottom: 3.5rem;
+        }
+        .pf-btn {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.12);
+            color: rgba(255,255,255,0.35);
+            padding: 0.45rem 1.1rem;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.72rem; font-weight: 600;
+            letter-spacing: 1.5px; text-transform: uppercase;
+            cursor: pointer; transition: all 0.3s;
+        }
+        .pf-btn:hover { border-color: rgba(255,255,255,0.4); color: rgba(255,255,255,0.7); }
+        .pf-btn.active {
+            background: var(--white); color: var(--black);
+            border-color: var(--white);
+        }
+
+        /* ---- GRID DE PRODUTOS ---- */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: rgba(255,255,255,0.06);
+        }
+
+        /* ---- CARD BASE ---- */
+        .prod-card {
+            background: var(--black);
+            position: relative; overflow: hidden;
+            display: flex; flex-direction: column;
+            transition: background 0.35s ease;
+            cursor: default;
+        }
+        .prod-card:hover { background: #0f0f0f; }
+
+        /* Badge de destaque */
+        .prod-badge {
+            position: absolute; top: 1.2rem; left: 1.2rem; z-index: 3;
+            font-size: 0.58rem; letter-spacing: 2px; text-transform: uppercase;
+            font-weight: 700; padding: 4px 10px;
+        }
+        .prod-badge.popular  { background: var(--white); color: var(--black); }
+        .prod-badge.novo     { background: rgba(74,222,128,0.18); color: #4ade80; border: 1px solid rgba(74,222,128,0.3); }
+        .prod-badge.parceiro { background: rgba(96,165,250,0.15); color: #93c5fd; border: 1px solid rgba(96,165,250,0.25); }
+        .prod-badge.destaque { background: rgba(251,191,36,0.15); color: #fbbf24; border: 1px solid rgba(251,191,36,0.25); }
+
+        /* Zona visual do produto */
+        .prod-visual {
+            width: 100%; aspect-ratio: 4/3;
+            background: #111; position: relative;
+            overflow: hidden; flex-shrink: 0;
+        }
+        /* Padrão abstracto único por categoria */
+        .prod-visual::before {
+            content: ''; position: absolute; inset: 0;
+            background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+            background-size: 20px 20px;
+            transition: opacity 0.4s;
+        }
+        .prod-card:hover .prod-visual::before { opacity: 0.5; }
+
+        /* Ícone central grande */
+        .prod-icon-wrap {
+            position: absolute; inset: 0;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            gap: 0.6rem;
+        }
+        .prod-icon-bg {
+            width: 72px; height: 72px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem; border: 1px solid rgba(255,255,255,0.12);
+            transition: all 0.4s;
+        }
+        .prod-card:hover .prod-icon-bg {
+            border-color: rgba(255,255,255,0.28);
+            transform: scale(1.06);
+        }
+        .prod-icon-label {
+            font-size: 0.6rem; letter-spacing: 2.5px;
+            text-transform: uppercase; color: rgba(255,255,255,0.2);
+            font-weight: 600; transition: color 0.4s;
+        }
+        .prod-card:hover .prod-icon-label { color: rgba(255,255,255,0.45); }
+
+        /* Linha animada no fundo do visual */
+        .prod-visual-line {
+            position: absolute; bottom: 0; left: 0;
+            height: 2px; width: 0;
+            transition: width 0.55s ease;
+        }
+        .prod-card:hover .prod-visual-line { width: 100%; }
+
+        /* Gradientes por categoria */
+        .prod-card[data-cat="servicos"] .prod-visual  { background: linear-gradient(135deg,#0d0d0d,#1c1c1c); }
+        .prod-card[data-cat="servicos"] .prod-icon-bg { background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.7); }
+        .prod-card[data-cat="servicos"] .prod-visual-line { background: var(--white); }
+
+        .prod-card[data-cat="parceiros"] .prod-visual  { background: linear-gradient(135deg,#0a0d12,#141c28); }
+        .prod-card[data-cat="parceiros"] .prod-icon-bg { background: rgba(96,165,250,0.06); color: #93c5fd; }
+        .prod-card[data-cat="parceiros"] .prod-visual-line { background: #60a5fa; }
+
+        .prod-card[data-cat="pacotes"] .prod-visual  { background: linear-gradient(135deg,#0d0c0a,#1e1a10); }
+        .prod-card[data-cat="pacotes"] .prod-icon-bg { background: rgba(251,191,36,0.06); color: #fbbf24; }
+        .prod-card[data-cat="pacotes"] .prod-visual-line { background: #fbbf24; }
+
+        /* Corpo do card */
+        .prod-body {
+            padding: 1.8rem 2rem 1.5rem;
+            flex: 1; display: flex; flex-direction: column;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+        .prod-cat-label {
+            font-size: 0.58rem; letter-spacing: 2.5px;
+            text-transform: uppercase; font-weight: 600;
+            margin-bottom: 0.6rem;
+        }
+        .prod-card[data-cat="servicos"]  .prod-cat-label { color: rgba(255,255,255,0.3); }
+        .prod-card[data-cat="parceiros"] .prod-cat-label { color: rgba(96,165,250,0.5); }
+        .prod-card[data-cat="pacotes"]   .prod-cat-label { color: rgba(251,191,36,0.5); }
+
+        .prod-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.45rem; font-weight: 600;
+            color: var(--white); line-height: 1.2;
+            margin-bottom: 0.6rem; letter-spacing: -0.3px;
+        }
+        .prod-desc {
+            font-size: 0.82rem; color: rgba(255,255,255,0.38);
+            line-height: 1.75; font-weight: 300;
+            margin-bottom: 1.2rem; flex: 1;
+        }
+
+        /* O que inclui */
+        .prod-includes {
+            list-style: none; margin-bottom: 1.5rem;
+            display: flex; flex-direction: column; gap: 0.4rem;
+        }
+        .prod-includes li {
+            font-size: 0.76rem; color: rgba(255,255,255,0.38);
+            display: flex; align-items: flex-start; gap: 7px; line-height: 1.5;
+        }
+        .prod-includes li::before {
+            content: '—'; color: rgba(255,255,255,0.2);
+            font-size: 0.7rem; flex-shrink: 0; margin-top: 1px;
+        }
+        .prod-card[data-cat="parceiros"] .prod-includes li::before { color: rgba(96,165,250,0.3); }
+        .prod-card[data-cat="pacotes"]   .prod-includes li::before { color: rgba(251,191,36,0.3); }
+
+        /* Rodapé do card: preço + botão */
+        .prod-footer {
+            padding: 1.2rem 2rem 1.8rem;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            display: flex; align-items: center;
+            justify-content: space-between; gap: 1rem;
+        }
+        .prod-price-wrap {}
+        .prod-price-from {
+            font-size: 0.58rem; letter-spacing: 1.5px;
+            text-transform: uppercase; color: rgba(255,255,255,0.2);
+            margin-bottom: 1px;
+        }
+        .prod-price {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.7rem; font-weight: 700;
+            color: var(--white); letter-spacing: -1px; line-height: 1;
+        }
+        .prod-price sub {
+            font-size: 0.75rem; font-weight: 400;
+            color: rgba(255,255,255,0.35); vertical-align: baseline;
+            letter-spacing: 0; font-family: 'DM Sans', sans-serif;
+        }
+        .prod-price-note {
+            font-size: 0.62rem; color: rgba(255,255,255,0.2);
+            margin-top: 2px; font-weight: 300;
+        }
+
+        /* Botão WhatsApp */
+        .prod-btn {
+            display: inline-flex; align-items: center; gap: 7px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            color: rgba(255,255,255,0.6);
+            padding: 0.6rem 1.1rem;
+            font-size: 0.72rem; font-weight: 600;
+            text-decoration: none; letter-spacing: 0.5px;
+            text-transform: uppercase; transition: all 0.3s;
+            white-space: nowrap;
+        }
+        .prod-btn i { font-size: 0.85rem; }
+        .prod-btn:hover {
+            background: #25D366; color: var(--white);
+            border-color: #25D366;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(37,211,102,0.25);
+        }
+        .prod-card[data-cat="pacotes"] .prod-btn:hover {
+            background: #fbbf24; color: var(--black);
+            border-color: #fbbf24;
+            box-shadow: 0 6px 20px rgba(251,191,36,0.25);
+        }
+
+        /* Card em destaque — ocupa 2 colunas */
+        .prod-card.featured-wide {
+            grid-column: span 2;
+            flex-direction: row;
+        }
+        .prod-card.featured-wide .prod-visual {
+            width: 42%; aspect-ratio: auto; flex-shrink: 0;
+        }
+        .prod-card.featured-wide .prod-content {
+            flex: 1; display: flex; flex-direction: column;
+        }
+        .prod-card.featured-wide .prod-body { border-top: none; border-left: 1px solid rgba(255,255,255,0.06); }
+        .prod-card.featured-wide .prod-footer { border-left: 1px solid rgba(255,255,255,0.06); margin-top: auto; }
+
+        /* Nota de rodapé */
+        .products-note {
+            margin-top: 2.5rem;
+            display: flex; align-items: center; gap: 1rem;
+            padding: 1.4rem 2rem;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.07);
+        }
+        .products-note-icon {
+            width: 36px; height: 36px; flex-shrink: 0;
+            background: rgba(255,255,255,0.06);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.9rem; color: rgba(255,255,255,0.5);
+        }
+        .products-note-text {
+            font-size: 0.8rem; color: rgba(255,255,255,0.3);
+            line-height: 1.65; font-weight: 300;
+        }
+        .products-note-text strong { color: rgba(255,255,255,0.6); font-weight: 600; }
+
+        /* ===== CONTACT ===== */
+        .contact-section {
+            padding: 8rem 0;
+            background: var(--white);
+        }
+        .contact-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: start;
+        }
+        .contact-info { padding-top: 1rem; }
+        .contact-info .section-title { margin-bottom: 1.5rem; }
+        .contact-desc {
+            color: var(--gray-600);
+            font-size: 1rem;
+            line-height: 1.8;
+            font-weight: 300;
+            margin-bottom: 3rem;
+        }
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .contact-detail-icon {
+            width: 42px; height: 42px;
+            background: var(--black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+        .contact-detail-text {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+        }
+        .contact-form {
+            background: var(--gray-100);
+            padding: 3rem;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--gray-600);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            color: var(--black);
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--black);
+        }
+        .form-group textarea { resize: vertical; min-height: 120px; }
+        .btn-submit {
+            width: 100%;
+            background: var(--black);
+            color: var(--white);
+            padding: 1rem;
+            border: none;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn-submit:hover { background: #333; }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--black);
+            padding: 5rem 0 2rem;
+        }
+        .footer-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            padding-bottom: 4rem;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            margin-bottom: 2.5rem;
+        }
+        .footer-brand-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+        .footer-tagline {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.35);
+            line-height: 1.7;
+            max-width: 260px;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+        .footer-socials {
+            display: flex;
+            gap: 0.8rem;
+        }
+        .social-btn {
+            width: 36px; height: 36px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .social-btn:hover {
+            background: var(--white);
+            color: var(--black);
+            border-color: var(--white);
+        }
+        .footer-col-title {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.3);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+        .footer-links a {
+            font-size: 0.875rem;
+            color: rgba(255,255,255,0.45);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 300;
+        }
+        .footer-links a:hover { color: var(--white); }
+        .footer-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .footer-copy {
+            font-size: 0.78rem;
+            color: rgba(255,255,255,0.2);
+            font-weight: 300;
+        }
+        .footer-legal {
+            display: flex;
+            gap: 1.5rem;
+        }
+        .footer-legal a {
+            font-size: 0.78rem;
+            color: rgba(255,255,255,0.2);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-legal a:hover { color: rgba(255,255,255,0.5); }
+
+        /* ===== WHATSAPP FLOAT ===== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem; right: 2rem;
+            width: 52px; height: 52px;
+            background: var(--black);
+            border: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.3rem;
+            text-decoration: none;
+            z-index: 999;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background: #25D366;
+            color: var(--white);
+        }
+
+        /* ===== MOBILE ===== */
+        @media (max-width: 1024px) {
+            .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
+            .hero-visual { display: none; }
+            .services-header { grid-template-columns: 1fr; gap: 1.5rem; }
+            .services-grid { grid-template-columns: 1fr 1fr; }
+            .service-card:nth-child(3n) { border-right: 1px solid var(--gray-200); }
+            .service-card:nth-child(2n) { border-right: none; }
+            .stats-inner { grid-template-columns: 1fr 1fr; }
+            .stat-item:nth-child(2) { border-right: none; }
+            .stat-item { border-bottom: 1px solid var(--gray-200); }
+            .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+            .process-steps { grid-template-columns: 1fr 1fr; gap: 2rem; }
+            .process-steps::before { display: none; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+            .footer-top { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+            /* testimonials */
+            .t-header { grid-template-columns: 1fr; gap: 1.5rem; }
+            .t-reviews { grid-template-columns: 1fr 1fr; }
+            .t-card:nth-child(3n) { border-right: 1px solid var(--gray-200); }
+            .t-card:nth-child(2n) { border-right: none; }
+            .tv-grid { grid-template-columns: 1fr 1fr; }
+            .tv-card:first-child { grid-column: span 2; }
+            .t-form-inner { grid-template-columns: 1fr; gap: 3rem; }
+            /* team */
+            .team-header { grid-template-columns: 1fr; gap: 1.5rem; }
+            .team-grid { grid-template-columns: 1fr 1fr; }
+            .team-card:nth-child(2) { border-right: none; }
+            .team-card:nth-child(3) { border-top: 1px solid var(--gray-200); }
+            .team-card:nth-child(4) { border-top: 1px solid var(--gray-200); border-right: none; }
+            .team-cta { padding: 2.5rem; }
+            /* products */
+            .products-header { grid-template-columns: 1fr; gap: 1.5rem; }
+            .products-grid { grid-template-columns: 1fr 1fr; }
+            .prod-card.featured-wide { grid-column: span 2; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: fixed;
+                top: 0; left: 0; right: 0; bottom: 0;
+                background: var(--white);
+                align-items: center;
+                justify-content: center;
+                gap: 2rem;
+                z-index: 999;
+            }
+            .nav-links.open a { font-size: 1.5rem; }
+            .hero-title { font-size: 3rem; }
+            .services-grid { grid-template-columns: 1fr; }
+            .service-card { border-right: none !important; }
+            .stats-inner { grid-template-columns: 1fr 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+            .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+            .contact-form { padding: 2rem; }
+            /* testimonials mobile */
+            .t-reviews { grid-template-columns: 1fr; }
+            .t-card { border-right: none !important; }
+            .tv-grid { grid-template-columns: 1fr; }
+            .tv-card:first-child { grid-column: span 1; }
+            .tf-grid { grid-template-columns: 1fr; }
+            .tf-field.span2 { grid-column: span 1; }
+            .t-rating { flex-wrap: wrap; gap: 1rem; }
+            .tr-divider { display: none; }
+            /* team mobile */
+            .team-grid { grid-template-columns: 1fr; }
+            .team-card { border-right: none !important; border-top: 1px solid var(--gray-200); }
+            .team-card:first-child { border-top: none; }
+            .team-cta { flex-direction: column; align-items: flex-start; padding: 2rem; }
+            /* products mobile */
+            .products-grid { grid-template-columns: 1fr; }
+            .prod-card.featured-wide { grid-column: span 1; flex-direction: column; }
+            .prod-card.featured-wide .prod-visual { width: 100%; aspect-ratio: 4/3; }
+            .prod-card.featured-wide .prod-body { border-top: 1px solid rgba(255,255,255,0.06); border-left: none; }
+            .prod-card.featured-wide .prod-footer { border-left: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+    <div class="nav-inner">
+        <a href="index.html" class="nav-logo"><img src="assets/images/logo-principal.png" alt="BmLev"></a>
+        <ul class="nav-links" id="navLinks">
+            <li class="nav-menu-item" id="servicesMenu">
+                <a href="#services">
+                    Serviços
+                    <span class="dropdown-toggle"><i class="fas fa-chevron-down"></i></span>
+                </a>
+                <div class="dropdown-menu">
+                    <a href="marketing.html" class="dropdown-item">
+                        <i class="fas fa-bullseye"></i>
+                        <span>Marketing Digital</span>
+                    </a>
+                    <a href="consultoria.html" class="dropdown-item">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Consultoria Empresarial</span>
+                    </a>
+                    <a href="branding.html" class="dropdown-item">
+                        <i class="fas fa-palette"></i>
+                        <span>Branding & Identidade</span>
+                    </a>
+                    <a href="web.html" class="dropdown-item">
+                        <i class="fas fa-code"></i>
+                        <span>Desenvolvimento Web</span>
+                    </a>
+                    <a href="trafego.html" class="dropdown-item">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Gestão de Tráfego</span>
+                    </a>
+                    <a href="automacao.html" class="dropdown-item">
+                        <i class="fas fa-cogs"></i>
+                        <span>Automação & TI</span>
+                    </a>
+                </div>
+            </li>
+            <li><a href="#about">Sobre</a></li>
+            <li><a href="#team">Equipa</a></li>
+            <li><a href="#products">Produtos</a></li>
+            <li><a href="#process">Processo</a></li>
+            <li><a href="#testimonials">Clientes</a></li>
+            <li><a href="agendamento.html" class="nav-cta">Agendar Grátis</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-inner">
+        <div class="hero-content" data-aos="fade-up" data-aos-duration="900">
+            <div class="hero-badge">
+                <div class="hero-badge-dot"></div>
+                Serviços Digitais & Consultoria
+            </div>
+            <h1 class="hero-title">
+                Estratégia que
+                <strong>Transforma</strong>
+                <em>negócios.</em>
+            </h1>
+            <p class="hero-desc">
+                Elevamos empresas com marketing digital preciso, consultoria estratégica e soluções tecnológicas que geram resultados mensuráveis.
+            </p>
+            <div class="hero-actions">
+                <a href="#contact" class="btn-primary">
+                    Iniciar Projeto <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="#services" class="btn-secondary">
+                    Nossos Serviços <i class="fas fa-chevron-down"></i>
+                </a>
+            </div>
+        </div>
+        <div class="hero-visual" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+            <div class="hero-dashboard">
+
+                <!-- SVG gradient definition -->
+                <svg width="0" height="0" style="position:absolute">
+                    <defs>
+                        <linearGradient id="areaG" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="rgba(255,255,255,0.15)"/>
+                            <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+
+                <!-- TOP ROW: ROI área chart  |  Donut satisfação -->
+                <div class="dash-row dash-row-top">
+
+                    <!-- Card 1 — ROI com Area Chart -->
+                    <div class="dash-card">
+                        <div class="dash-label">ROI Médio dos Clientes</div>
+                        <div class="dash-value">+240%</div>
+                        <div class="dash-sub">
+                            <span class="dash-trend up"><i class="fas fa-arrow-up"></i> 18%</span>
+                            vs. ano anterior
+                        </div>
+                        <div class="chart-area-wrap">
+                            <svg class="chart-area-svg" viewBox="0 0 220 64" preserveAspectRatio="none">
+                                <!-- grid lines -->
+                                <line class="area-bg-line" x1="0" y1="16" x2="220" y2="16"/>
+                                <line class="area-bg-line" x1="0" y1="32" x2="220" y2="32"/>
+                                <line class="area-bg-line" x1="0" y1="48" x2="220" y2="48"/>
+                                <!-- area fill -->
+                                <path class="area-fill" d="M0,60 C18,56 36,48 55,40 C74,32 88,36 108,26 C128,16 148,20 168,11 C184,5 200,3 220,1 L220,64 L0,64 Z"/>
+                                <!-- line -->
+                                <path class="area-path" d="M0,60 C18,56 36,48 55,40 C74,32 88,36 108,26 C128,16 148,20 168,11 C184,5 200,3 220,1"/>
+                            </svg>
+                            <div class="chart-x">
+                                <span>Jan</span><span>Mar</span><span>Mai</span><span>Jul</span><span>Set</span><span>Dez</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 — Donut Satisfação -->
+                    <div class="dash-card">
+                        <div class="dash-label">Satisfação Geral</div>
+                        <div class="donut-wrap">
+                            <svg class="donut-svg" viewBox="0 0 80 80">
+                                <circle class="donut-bg"  cx="40" cy="40" r="30"/>
+                                <circle class="donut-arc" cx="40" cy="40" r="30"/>
+                            </svg>
+                            <div class="donut-num">98%</div>
+                            <div class="donut-lbl">Aprovação</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOTTOM ROW: Clientes sparkline  |  Tráfego barras -->
+                <div class="dash-row dash-row-bot">
+
+                    <!-- Card 3 — Clientes Sparkline -->
+                    <div class="dash-card">
+                        <div class="dash-label">Clientes Ativos</div>
+                        <div class="dash-value" style="font-size:1.9rem;">150+</div>
+                        <div class="dash-sub">Em Angola</div>
+                        <div class="spark-wrap">
+                            <svg class="spark-svg" viewBox="0 0 110 34" preserveAspectRatio="none">
+                                <polyline class="spark-line" points="0,30 15,25 30,27 45,18 60,20 75,11 90,8 110,2"/>
+                                <circle class="spark-dot" cx="75"  cy="11" r="2.5"/>
+                                <circle class="spark-dot" cx="90"  cy="8"  r="2.5"/>
+                                <circle class="spark-dot" cx="110" cy="2"  r="2.5"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 — Tráfego Barras -->
+                    <div class="dash-card">
+                        <div class="dash-label">Tráfego Orgânico</div>
+                        <div style="display:flex;align-items:baseline;gap:0.5rem;margin-bottom:0.25rem;">
+                            <div class="dash-value" style="font-size:1.9rem;">+320%</div>
+                            <span class="dash-trend up"><i class="fas fa-arrow-up"></i> crescimento</span>
+                        </div>
+                        <div class="chart-bars-wrap">
+                            <div class="bar-col"><div class="bar-fill" style="height:28%;"></div><span class="bar-lbl">F</span></div>
+                            <div class="bar-col"><div class="bar-fill" style="height:38%;"></div><span class="bar-lbl">M</span></div>
+                            <div class="bar-col"><div class="bar-fill" style="height:47%;"></div><span class="bar-lbl">A</span></div>
+                            <div class="bar-col"><div class="bar-fill" style="height:57%;"></div><span class="bar-lbl">M</span></div>
+                            <div class="bar-col"><div class="bar-fill" style="height:68%;"></div><span class="bar-lbl">J</span></div>
+                            <div class="bar-col"><div class="bar-fill" style="height:82%;"></div><span class="bar-lbl">A</span></div>
+                            <div class="bar-col"><div class="bar-fill" style="height:100%;"></div><span class="bar-lbl">N</span></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="hero-scroll">
+        <div class="scroll-badge">
+            <div class="scroll-badge-dot"></div>
+            <div class="scroll-badge-ticker">
+                <div class="scroll-badge-track">
+                    <span class="scroll-badge-item">Marketing Digital</span>
+                    <span class="scroll-badge-item">Consultoria Estratégica</span>
+                    <span class="scroll-badge-item">Branding & Identidade</span>
+                    <span class="scroll-badge-item">Gestão de Tráfego</span>
+                    <span class="scroll-badge-item">Desenvolvimento Web</span>
+                    <span class="scroll-badge-item">Análise de Dados</span>
+                    <span class="scroll-badge-item">Automação & TI</span>
+                    <!-- repeat first for seamless loop -->
+                    <span class="scroll-badge-item">Marketing Digital</span>
+                </div>
+            </div>
+            <div class="scroll-badge-arrow"><i class="fas fa-chevron-down"></i></div>
+        </div>
+        <div class="hero-scroll-line"></div>
+    </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+    <div class="marquee-track">
+        <!-- duplicated for infinite effect -->
+        <span class="marquee-item">Marketing Digital <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Consultoria Estratégica <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Branding & Identidade <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Gestão de Tráfego <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Desenvolvimento Web <span class="marquee-dot"></span></span>
+        <span class="marquee-item">SEO & Performance <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Automação de Processos <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Análise de Dados <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Marketing Digital <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Consultoria Estratégica <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Branding & Identidade <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Gestão de Tráfego <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Desenvolvimento Web <span class="marquee-dot"></span></span>
+        <span class="marquee-item">SEO & Performance <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Automação de Processos <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Análise de Dados <span class="marquee-dot"></span></span>
+    </div>
+</div>
+
+<!-- STATS -->
+<section class="stats-section">
+    <div class="stats-inner">
+        <div class="stat-item" data-aos="fade-up">
+            <div class="stat-num" data-count="150">0</div>
+            <div class="stat-label">Clientes Atendidos</div>
+        </div>
+        <div class="stat-item" data-aos="fade-up" data-aos-delay="100">
+            <div class="stat-num" data-count="8">0</div>
+            <div class="stat-label">Anos de Mercado</div>
+        </div>
+        <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
+            <div class="stat-num" data-count="240">0</div>
+            <div class="stat-label">% ROI Médio</div>
+        </div>
+        <div class="stat-item" data-aos="fade-up" data-aos-delay="300">
+            <div class="stat-num" data-count="98">0</div>
+            <div class="stat-label">% Satisfação</div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+    <div class="services-inner">
+        <div class="services-header">
+            <div data-aos="fade-right">
+                <div class="section-label">O Que Fazemos</div>
+                <h2 class="section-title">Soluções para <strong>cada desafio</strong> do seu negócio</h2>
+            </div>
+            <div data-aos="fade-left">
+                <p class="services-desc">
+                    Combinamos dados, criatividade e tecnologia para entregar resultados que impulsionam o crescimento sustentável da sua empresa, do planejamento à execução.
+                </p>
+            </div>
+        </div>
+        <div class="services-grid">
+            <div class="service-card" data-aos="fade-up">
+                <div class="service-num">01</div>
+                <div class="service-icon"><i class="fas fa-bullhorn"></i></div>
+                <div class="service-title">Marketing Digital</div>
+                <div class="service-desc">Campanhas estratégicas que conectam sua marca ao público certo, maximizando conversões e retorno sobre investimento.</div>
+            </div>
+            <div class="service-card" data-aos="fade-up" data-aos-delay="80">
+                <div class="service-num">02</div>
+                <div class="service-icon"><i class="fas fa-lightbulb"></i></div>
+                <div class="service-title">Consultoria Empresarial</div>
+                <div class="service-desc">Análise profunda do seu negócio com planos de ação concretos para otimizar processos e acelerar o crescimento.</div>
+            </div>
+            <div class="service-card" data-aos="fade-up" data-aos-delay="160">
+                <div class="service-num">03</div>
+                <div class="service-icon"><i class="fas fa-palette"></i></div>
+                <div class="service-title">Branding & Identidade</div>
+                <div class="service-desc">Construção e fortalecimento da sua marca com identidade visual coesa que gera reconhecimento e autoridade no mercado.</div>
+            </div>
+            <div class="service-card" data-aos="fade-up" data-aos-delay="0">
+                <div class="service-num">04</div>
+                <div class="service-icon"><i class="fas fa-code"></i></div>
+                <div class="service-title">Desenvolvimento Web</div>
+                <div class="service-desc">Sites e plataformas digitais de alta performance, projetados para converter visitantes em clientes e escalar com seu negócio.</div>
+            </div>
+            <div class="service-card" data-aos="fade-up" data-aos-delay="80">
+                <div class="service-num">05</div>
+                <div class="service-icon"><i class="fas fa-chart-bar"></i></div>
+                <div class="service-title">Gestão de Tráfego</div>
+                <div class="service-desc">Gerenciamento especializado de anúncios pagos no Google, Meta e demais plataformas com foco em resultados e escalabilidade.</div>
+            </div>
+            <div class="service-card" data-aos="fade-up" data-aos-delay="160">
+                <div class="service-num">06</div>
+                <div class="service-icon"><i class="fas fa-cogs"></i></div>
+                <div class="service-title">Automação & TI</div>
+                <div class="service-desc">Automatize processos operacionais e reduza custos com tecnologia inteligente que libera sua equipe para o que realmente importa.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+    <div class="about-bg-text">BmLev</div>
+    <div class="about-inner">
+        <div class="about-content" data-aos="fade-right">
+            <div class="section-label">Quem Somos</div>
+            <h2 class="section-title" style="color:white;">Parceiros de <strong>resultados</strong>, não apenas de serviços</h2>
+            <p class="about-body">
+                A BmLev Services nasceu com um propósito claro: ser a parceira estratégica que negócios precisam para crescer no ambiente digital. Unimos especialistas em marketing, tecnologia e gestão para entregar soluções que vão além do esperado.
+                <br><br>
+                Acreditamos que cada empresa tem um potencial único, e nossa missão é desbloqueá-lo com estratégia, criatividade e dados precisos.
+            </p>
+            <a href="#contact" class="btn-primary">Conhecer a Equipe <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="about-visual" data-aos="fade-left" data-aos-delay="200">
+            <div class="about-box">
+                <div class="about-box-icon"><i class="fas fa-trophy"></i></div>
+                <div class="about-box-title">Excelência</div>
+                <div class="about-box-text">Padrão de qualidade elevado em cada entrega.</div>
+            </div>
+            <div class="about-box">
+                <div class="about-box-icon"><i class="fas fa-handshake"></i></div>
+                <div class="about-box-title">Parceria Real</div>
+                <div class="about-box-text">Envolvimento genuíno com os objetivos do cliente.</div>
+            </div>
+            <div class="about-box">
+                <div class="about-box-icon"><i class="fas fa-database"></i></div>
+                <div class="about-box-title">Orientado a Dados</div>
+                <div class="about-box-text">Decisões baseadas em métricas e análises precisas.</div>
+            </div>
+            <div class="about-box">
+                <div class="about-box-icon"><i class="fas fa-rocket"></i></div>
+                <div class="about-box-title">Escalabilidade</div>
+                <div class="about-box-text">Soluções que crescem junto com o seu negócio.</div>
+            </div>
+            <div class="about-box full">
+                <div class="about-box-icon"><i class="fas fa-shield-alt"></i></div>
+                <div class="about-box-title">Comprometimento Total</div>
+                <div class="about-box-text">Do planejamento ao resultado final, estamos com você em cada etapa da jornada de crescimento da sua empresa.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section" id="process">
+    <div class="process-inner">
+        <div class="process-header" data-aos="fade-up">
+            <div class="section-label">Como Trabalhamos</div>
+            <h2 class="section-title">Processo <strong>claro</strong> e eficiente</h2>
+        </div>
+        <div class="process-steps">
+            <div class="process-step" data-aos="fade-up">
+                <div class="step-circle">01</div>
+                <div class="step-title">Diagnóstico</div>
+                <div class="step-desc">Entendemos a fundo seu negócio, mercado e objetivos para traçar o caminho certo.</div>
+            </div>
+            <div class="process-step" data-aos="fade-up" data-aos-delay="100">
+                <div class="step-circle">02</div>
+                <div class="step-title">Estratégia</div>
+                <div class="step-desc">Desenvolvemos um plano personalizado com metas claras e ações priorizadas.</div>
+            </div>
+            <div class="process-step" data-aos="fade-up" data-aos-delay="200">
+                <div class="step-circle">03</div>
+                <div class="step-title">Execução</div>
+                <div class="step-desc">Implementamos com agilidade, qualidade e total alinhamento com seu time.</div>
+            </div>
+            <div class="process-step" data-aos="fade-up" data-aos-delay="300">
+                <div class="step-circle">04</div>
+                <div class="step-title">Otimização</div>
+                <div class="step-desc">Monitoramos resultados continuamente e ajustamos para maximizar performance.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="testimonials">
+
+    <!-- REVIEWS -->
+    <div class="testimonials-inner">
+
+        <!-- Cabeçalho -->
+        <div class="t-header" data-aos="fade-up">
+            <div>
+                <div class="section-label">Clientes & Depoimentos</div>
+                <h2 class="section-title">Resultados reais de <strong>empresas reais</strong></h2>
+            </div>
+            <p class="t-header-desc">Mais de <strong>120 empresas angolanas</strong> já transformaram a sua presença digital com a BmLev. Aqui estão as histórias de quem viveu essa transformação — em palavras, fotos e vídeo.</p>
+        </div>
+
+        <!-- Rating global -->
+        <div class="t-rating" data-aos="fade-up">
+            <div class="tr-score">4.9</div>
+            <div class="tr-meta">
+                <div class="tr-stars">
+                    <span class="tr-star"><i class="fas fa-star"></i></span>
+                    <span class="tr-star"><i class="fas fa-star"></i></span>
+                    <span class="tr-star"><i class="fas fa-star"></i></span>
+                    <span class="tr-star"><i class="fas fa-star"></i></span>
+                    <span class="tr-star"><i class="fas fa-star-half-alt"></i></span>
+                </div>
+                <div class="tr-count">Baseado em 87 avaliações verificadas</div>
+            </div>
+            <div class="tr-divider"></div>
+            <div class="tr-bars">
+                <div class="tr-row"><span class="tr-lbl">5</span><div class="tr-track"><div class="tr-fill" style="width:82%"></div></div><span class="tr-pct">82%</span></div>
+                <div class="tr-row"><span class="tr-lbl">4</span><div class="tr-track"><div class="tr-fill" style="width:12%"></div></div><span class="tr-pct">12%</span></div>
+                <div class="tr-row"><span class="tr-lbl">3</span><div class="tr-track"><div class="tr-fill" style="width:4%"></div></div><span class="tr-pct">4%</span></div>
+                <div class="tr-row"><span class="tr-lbl">2</span><div class="tr-track"><div class="tr-fill" style="width:2%"></div></div><span class="tr-pct">2%</span></div>
+                <div class="tr-row"><span class="tr-lbl">1</span><div class="tr-track"><div class="tr-fill" style="width:0%"></div></div><span class="tr-pct">0%</span></div>
+            </div>
+        </div>
+
+        <!-- Grid de reviews -->
+        <div class="t-reviews" id="reviewsGrid">
+
+            <div class="t-card" data-aos="fade-up">
+                <div class="tc-top">
+                    <div class="tc-stars"><span class="tc-star"><i class="fas fa-star"></i></span><span class="tc-star"><i class="fas fa-star"></i></span><span class="tc-star"><i class="fas fa-star"></i></span><span class="tc-star"><i class="fas fa-star"></i></span><span class="tc-star"><i class="fas fa-star"></i></span></div>
+                    <div class="tc-quote">"</div>
+                </div>
+                <p class="tc-text">A BmLev transformou completamente a nossa presença digital. Em 6 meses triplicámos os leads qualificados e a nossa receita cresceu 180%. Equipa excepcional, comunicação impecável e resultados que falam por si.</p>
+                <div class="tc-author"><div class="tc-avatar">M</div><div><div class="tc-name">Marcelo Ferreira</div><div class="tc-role">CEO, TechSol Angola</div></div></div>
+                <div class="tc-footer"><span class="tc-tag">Marketing Digital</span><span class="tc-check"><i class="fas fa-circle-check"></i> Verificado</span><span class="tc-date">Jan 2026</span></div>
+            </div>
+
+            <div class="t-card" data-aos="fade-up" data-aos-delay="60">
+                <div class="tc-top">
+                    <div class="tc-stars"><span class="tc-star"><i class="fas fa-star"></i></span><span class="tc-star"><i class="fas fa-star"></i></span><span class="tc-star"><i class="fas fa-star"></i></span><span class="tc-star"><i class="fas fa-star"></i></span><span class="tc-star"><i class="fas fa-star"></i></span></div>
+                    <div class="tc-quote">"</div>
+                </div>
+                <p class="tc-text">A consultoria estratégica da BmLev foi essencial para reestruturar o nosso negócio. Processos mais eficientes, equipa mais focada e resultados acima do esperado em menos de 90 dias.</p>
+                <div class="tc-author"><div class="tc-avatar">A</div><div><div class="tc-name">Ana Lima</div><div class="tc-role">Directora Geral, Grupo Lumina</div></div></div>
+                <div class="tc-footer"><span class="tc-tag">Consultoria</span><span class="tc-check"><i class="fas fa-circle-check"></i> Verificado</span><span class="tc-date">Dez 2025</span></div>
+            </div>
+
+            <div class="t-card" data-aos="fade-up" data-aos-delay="120">
+                <div class="tc-top">
+                    <div class="tc-stars"><span class="tc-star"><i class="fas fa-star"></i></span><span class="tc-star"><i class="fas fa-star"></i></span><span class="tc-star"><i class="fas fa-star"></i></span><span class="tc-star"><i class="fas fa-star"></i></span><span class="tc-star"><i class="fas fa-star"></i></span></div>
+                    <div class="tc-quote">"</div>
+                </div>
+                <p class="tc-text">Investimos em tráfego pago com a BmLev e o retorno foi imediato. Em 3 meses o custo por aquisição caiu 40% e as vendas duplicaram. Nunca pensei que seria possível tão rápido.</p>
+                <div class="tc-author"><div class="tc-avatar">R</div><div><div class="tc-name">Ricardo Souza</div><div class="tc-role">Fundador, Comercial RS Lda</div></div></div>
+                <div class="tc-footer"><span class="tc-tag">Tráfego Pago</span><span class="tc-check"><i class="fas fa-circle-check"></i> Verificado</span><span class="tc-date">Nov 2025</span></div>
+            </div>
+
+            <div class="t-card" data-aos="fade-up">
+                <div class="tc-top">
+                    <div class="tc-stars"><span class="tc-star"><i class="fas fa-star"></i></span><span class="tc-star"><i class="fas fa-star"></i></span><span class="tc-star"><i class="fas fa-star"></i></span><span class="tc-star"><i class="fas fa-star"></i></span><span class="tc-star"><i class="fas fa-star"></i></span></div>
+                    <div class="tc-quote">"</div>
+                </div>
+                <p class="tc-text">A identidade visual que a BmLev criou para a nossa marca foi um divisor de águas. Os clientes percebem imediatamente a diferença de qualidade. Cada detalhe foi pensado com cuidado e profissionalismo.</p>
+                <div class="tc-author"><div class="tc-avatar">C</div><div><div class="tc-name">Catarina Neves</div><div class="tc-role">Fundadora, Bella Noiva Luanda</div></div></div>
+                <div class="tc-footer"><span class="tc-tag">Branding</span><span class="tc-check"><i class="fas fa-circle-check"></i> Verificado</span><span class="tc-date">Out 2025</span></div>
+            </div>
+
+            <div class="t-card" data-aos="fade-up" data-aos-delay="60">
+                <div class="tc-top">
+                    <div class="tc-stars"><span class="tc-star"><i class="fas fa-star"></i></span><span class="tc-star"><i class="fas fa-star"></i></span><span class="tc-star"><i class="fas fa-star"></i></span><span class="tc-star"><i class="fas fa-star"></i></span><span class="tc-star" style="color:var(--gray-200)"><i class="fas fa-star"></i></span></div>
+                    <div class="tc-quote">"</div>
+                </div>
+                <p class="tc-text">O site que a BmLev desenvolveu superou todas as expectativas. Design moderno, carregamento rápido e muito fácil de gerir. As vendas online cresceram 200% no primeiro mês após o lançamento.</p>
+                <div class="tc-author"><div class="tc-avatar">J</div><div><div class="tc-name">João Prata</div><div class="tc-role">Director Comercial, PrataFoods</div></div></div>
+                <div class="tc-footer"><span class="tc-tag">Desenvolvimento Web</span><span class="tc-check"><i class="fas fa-circle-check"></i> Verificado</span><span class="tc-date">Set 2025</span></div>
+            </div>
+
+            <div class="t-card" data-aos="fade-up" data-aos-delay="120">
+                <div class="tc-top">
+                    <div class="tc-stars"><span class="tc-star"><i class="fas fa-star"></i></span><span class="tc-star"><i class="fas fa-star"></i></span><span class="tc-star"><i class="fas fa-star"></i></span><span class="tc-star"><i class="fas fa-star"></i></span><span class="tc-star"><i class="fas fa-star"></i></span></div>
+                    <div class="tc-quote">"</div>
+                </div>
+                <p class="tc-text">Desde que a BmLev assumiu a gestão das nossas redes sociais, o engajamento aumentou 5x. Publicações consistentes, design de qualidade e uma estratégia que faz sentido para o mercado angolano.</p>
+                <div class="tc-author"><div class="tc-avatar">F</div><div><div class="tc-name">Filipa Mendonça</div><div class="tc-role">Gerente, Clínica Bem-Estar</div></div></div>
+                <div class="tc-footer"><span class="tc-tag">Redes Sociais</span><span class="tc-check"><i class="fas fa-circle-check"></i> Verificado</span><span class="tc-date">Ago 2025</span></div>
+            </div>
+
+        </div><!-- /t-reviews -->
+    </div><!-- /testimonials-inner -->
+
+    <!-- FORMULÁRIO DE AVALIAÇÃO -->
+    <div class="t-form-section" id="deixar-comentario">
+        <div class="t-form-inner">
+
+            <!-- Coluna esquerda -->
+            <div class="tf-info" data-aos="fade-right">
+                <div class="section-label">A sua Opinião</div>
+                <h2 class="tf-title">Partilhe a sua <strong>experiência</strong> com a BmLev</h2>
+                <p class="tf-desc">A sua avaliação ajuda outras empresas a tomar melhores decisões e incentiva a nossa equipa a continuar a melhorar. Demora menos de 2 minutos.</p>
+                <div class="tf-bullets">
+                    <div class="tf-bullet">
+                        <div class="tf-bullet-icon"><i class="fas fa-shield-alt"></i></div>
+                        <div class="tf-bullet-text"><strong>Comentários verificados</strong> — apenas clientes com projecto activo ou concluído podem publicar.</div>
+                    </div>
+                    <div class="tf-bullet">
+                        <div class="tf-bullet-icon"><i class="fas fa-image"></i></div>
+                        <div class="tf-bullet-text"><strong>Adicione uma foto</strong> — do seu negócio, do resultado obtido ou simplesmente a sua cara. Fica mais pessoal.</div>
+                    </div>
+                    <div class="tf-bullet">
+                        <div class="tf-bullet-icon"><i class="fas fa-clock"></i></div>
+                        <div class="tf-bullet-text"><strong>Publicação rápida</strong> — após revisão básica o seu comentário aparece na página em até 24 horas.</div>
+                    </div>
+                    <div class="tf-bullet">
+                        <div class="tf-bullet-icon"><i class="fab fa-whatsapp"></i></div>
+                        <div class="tf-bullet-text"><strong>Prefere o WhatsApp?</strong> Envie o seu depoimento para <a href="https://wa.me/244937341683?text=Ol%C3%A1%20BmLev!%20Gostaria%20de%20deixar%20o%20meu%20depoimento." target="_blank">+244 937 341 683</a>.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coluna direita -->
+            <div data-aos="fade-left" data-aos-delay="80">
+                <div class="tf-box" id="tfBox">
+                    <div class="tf-box-label">// Deixar avaliação</div>
+
+                    <div class="tf-stars-wrap">
+                        <label>A sua avaliação <span class="req">*</span></label>
+                        <div class="tf-stars-row">
+                            <div class="tf-stars">
+                                <input type="radio" id="s5" name="tfRating" value="5"><label for="s5">★</label>
+                                <input type="radio" id="s4" name="tfRating" value="4"><label for="s4">★</label>
+                                <input type="radio" id="s3" name="tfRating" value="3"><label for="s3">★</label>
+                                <input type="radio" id="s2" name="tfRating" value="2"><label for="s2">★</label>
+                                <input type="radio" id="s1" name="tfRating" value="1"><label for="s1">★</label>
+                            </div>
+                            <span class="tf-star-hint" id="tfStarHint">Clique para avaliar</span>
+                        </div>
+                    </div>
+
+                    <div class="tf-grid">
+                        <div class="tf-field">
+                            <label>Nome <span class="req">*</span></label>
+                            <input type="text" id="tfName" placeholder="O seu nome completo">
+                        </div>
+                        <div class="tf-field">
+                            <label>Empresa</label>
+                            <input type="text" id="tfCompany" placeholder="Nome da empresa">
+                        </div>
+                        <div class="tf-field">
+                            <label>Cargo / Função</label>
+                            <input type="text" id="tfRole" placeholder="Ex: CEO, Director Comercial">
+                        </div>
+                        <div class="tf-field">
+                            <label>Serviço utilizado <span class="req">*</span></label>
+                            <div class="tf-select-wrap">
+                                <select id="tfService">
+                                    <option value="">Seleccione</option>
+                                    <option>Marketing Digital</option>
+                                    <option>Consultoria Estratégica</option>
+                                    <option>Branding &amp; Identidade Visual</option>
+                                    <option>Desenvolvimento Web</option>
+                                    <option>Gestão de Tráfego Pago</option>
+                                    <option>Gestão de Redes Sociais</option>
+                                    <option>Automação &amp; TI</option>
+                                    <option>Pacote Completo</option>
+                                    <option>Outro</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="tf-field span2">
+                            <label>O seu depoimento <span class="req">*</span></label>
+                            <textarea id="tfText" placeholder="Conte a sua experiência com a BmLev — o que mudou no seu negócio, o que mais apreciou, o resultado que obteve..."></textarea>
+                        </div>
+                        <div class="tf-field span2">
+                            <label>Foto (opcional)</label>
+                            <div class="tf-upload" id="tfUpload">
+                                <input type="file" id="tfPhotoInput" accept="image/*" onchange="tfHandlePhoto(this)">
+                                <div id="tfUploadPlaceholder">
+                                    <div class="tf-upload-icon"><i class="fas fa-camera"></i></div>
+                                    <div class="tf-upload-text"><strong>Clique para adicionar foto</strong> ou arraste aqui</div>
+                                    <div class="tf-upload-limit">JPG, PNG ou WebP · Máximo 5 MB</div>
+                                </div>
+                            </div>
+                            <div class="tf-photo-preview" id="tfPhotoPreview">
+                                <img id="tfPreviewImg" src="" alt="" class="tf-preview-img">
+                                <div>
+                                    <div class="tf-preview-name" id="tfPreviewName">—</div>
+                                    <div class="tf-preview-size" id="tfPreviewSize">—</div>
+                                </div>
+                                <button class="tf-remove-photo" onclick="tfRemovePhoto()"><i class="fas fa-times"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="tf-submit" onclick="tfSubmit()">
+                        Publicar Avaliação <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div><!-- /tf-box -->
+
+                <div class="tf-success" id="tfSuccess">
+                    <div class="tf-success-icon"><i class="fas fa-check"></i></div>
+                    <div class="tf-success-title">Obrigado pelo seu depoimento!</div>
+                    <p class="tf-success-text">A sua avaliação foi recebida com sucesso e será publicada após revisão rápida — normalmente em menos de 24 horas. Agradecemos a confiança!</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+<!-- TEAM -->
+<section class="team-section" id="team">
+    <div class="team-inner">
+
+        <!-- Cabeçalho -->
+        <div class="team-header">
+            <div data-aos="fade-right">
+                <div class="section-label">Nossa Equipa</div>
+                <h2 class="section-title">As pessoas por <strong>trás dos resultados</strong></h2>
+            </div>
+            <div data-aos="fade-left">
+                <p class="team-desc">
+                    Uma equipa multidisciplinar de especialistas com uma missão comum: <strong>fazer o seu negócio crescer.</strong> Cada membro foi escolhido pela excelência técnica, pela mentalidade orientada a resultados e pelo compromisso genuíno com o sucesso dos nossos clientes.
+                </p>
+            </div>
+        </div>
+
+        <!-- Grid de membros — 4 colunas -->
+        <div class="team-grid" data-aos="fade-up">
+
+            <!-- Membro 1 -->
+            <div class="team-card">
+                <div class="team-card-photo">
+                    <div class="team-monogram">DV</div>
+                    <div class="team-card-photo-line"></div>
+                    <div class="team-role-icon"><i class="fas fa-chess-king"></i></div>
+                </div>
+                <div class="team-card-body">
+                    <div class="team-card-name">Domingos Van-dúnem</div>
+                    <div class="team-card-role">CEO & Fundador</div>
+                    <p class="team-card-bio">Visionário com mais de 12 anos em estratégia digital e consultoria empresarial. Fundou a BmLev com o propósito de democratizar o acesso a soluções de alto nível para empresas angolanas.</p>
+                    <div class="team-tags">
+                        <span class="team-tag">Estratégia</span>
+                        <span class="team-tag">Liderança</span>
+                        <span class="team-tag">Consultoria</span>
+                    </div>
+                    <div class="team-socials">
+                        <a href="#" class="team-social-btn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="team-social-btn"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="team-social-btn"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+            <!-- Membro 3 -->
+            <div class="team-card">
+                <div class="team-card-photo">
+                    <div class="team-monogram">TI</div>
+                    <div class="team-card-photo-line"></div>
+                    <div class="team-role-icon"><i class="fas fa-code"></i></div>
+                </div>
+                <div class="team-card-body">
+                    <div class="team-card-name">Telsio Isidoro</div>
+                    <div class="team-card-role">Lead Developer</div>
+                    <p class="team-card-bio">Engenheiro full-stack apaixonado por interfaces que convertem. Lidera o desenvolvimento de todos os projectos digitais da BmLev com foco em performance e escalabilidade.</p>
+                    <div class="team-tags">
+                        <span class="team-tag">React</span>
+                        <span class="team-tag">Node.js</span>
+                        <span class="team-tag">UI/UX</span>
+                    </div>
+                    <div class="team-socials">
+                        <a href="#" class="team-social-btn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="team-social-btn"><i class="fab fa-github"></i></a>
+                        <a href="#" class="team-social-btn"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /team-grid -->
+
+        <!-- CTA Recrutamento -->
+        <div class="team-cta" data-aos="fade-up">
+            <div class="team-cta-text">
+                <strong>Trabalha com excelência e quer fazer parte da BmLev?</strong><br>
+                Enviamos o seu perfil para a nossa base de talentos e entramos em contacto quando surgir a oportunidade certa.
+            </div>
+            <a href="#contact" class="btn-team-cta">
+                Enviar Candidatura <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </div>
+</section>
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+    <div class="contact-inner">
+        <div class="contact-info" data-aos="fade-right">
+            <div class="section-label">Contato</div>
+            <h2 class="section-title">Vamos construir <strong>algo grande</strong> juntos</h2>
+            <p class="contact-desc">
+                Pronto para levar seu negócio ao próximo nível? Entre em contato e agende uma conversa estratégica gratuita com nossa equipe.
+            </p>
+            <div class="contact-details">
+                <div class="contact-detail">
+                    <div class="contact-detail-icon"><i class="fas fa-envelope"></i></div>
+                    <div class="contact-detail-text"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="caa8a7a6afbcb9afb8bca3a9afb98aada7aba3a6e4a9a5a7">[email&#160;protected]</a></div>
+                </div>
+                <div class="contact-detail">
+                    <div class="contact-detail-icon"><i class="fab fa-whatsapp"></i></div>
+                    <div class="contact-detail-text">+244 937 341 683 | +244 933 609 090</div>
+                </div>
+                <div class="contact-detail">
+                    <div class="contact-detail-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="contact-detail-text">Luanda — Cidade de Luanda, Angola</div>
+                </div>
+            </div>
+        </div>
+        <div class="contact-form" data-aos="fade-left">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Nome</label>
+                    <input type="text" placeholder="Seu nome">
+                </div>
+                <div class="form-group">
+                    <label>Empresa</label>
+                    <input type="text" placeholder="Sua empresa">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" placeholder="seu@email.com">
+            </div>
+            <div class="form-group">
+                <label>Serviço de Interesse</label>
+                <select>
+                    <option value="">Selecione um serviço</option>
+                    <option>Marketing Digital</option>
+                    <option>Consultoria Empresarial</option>
+                    <option>Branding & Identidade</option>
+                    <option>Desenvolvimento Web</option>
+                    <option>Gestão de Tráfego</option>
+                    <option>Automação & TI</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Mensagem</label>
+                <textarea placeholder="Conte-nos sobre seu projeto ou desafio..."></textarea>
+            </div>
+            <button class="btn-submit">
+                Enviar Mensagem <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-top">
+            <div>
+                <div class="footer-brand-name">BmLev Services</div>
+                <p class="footer-tagline">Transformando empresas através de estratégia digital, consultoria e tecnologia de ponta.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div>
+                <div class="footer-col-title">Serviços</div>
+                <ul class="footer-links">
+                    <li><a href="#">Marketing Digital</a></li>
+                    <li><a href="#">Consultoria</a></li>
+                    <li><a href="#">Branding</a></li>
+                    <li><a href="#">Desenvolvimento Web</a></li>
+                    <li><a href="#">Tráfego Pago</a></li>
+                    <li><a href="#">Automação</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-col-title">Empresa</div>
+                <ul class="footer-links">
+                    <li><a href="#">Sobre Nós</a></li>
+                    <li><a href="#">Equipe</a></li>
+                    <li><a href="#">Cases</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Carreiras</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-col-title">Suporte</div>
+                <ul class="footer-links">
+                    <li><a href="#">Central de Ajuda</a></li>
+                    <li><a href="#">Contato</a></li>
+                    <li><a href="#">Área do Cliente</a></li>
+                    <li><a href="#">Orçamento</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-copy">© 2025 BmLev Services. Todos os direitos reservados.</div>
+            <div class="footer-legal">
+                <a href="#">Privacidade</a>
+                <a href="#">Termos de Uso</a>
+                <a href="#">Cookies</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/244937341683" class="whatsapp-float" target="_blank" title="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- SCRIPTS -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+    /* ── MODAL DE VÍDEO ─────────────────────────────── */
+    const VIDEOS_MAP = {
+        v1: { type:'placeholder', name:'Marcelo Ferreira', duration:'2:34' },
+        v2: { type:'placeholder', name:'Ana Lima',         duration:'1:48' },
+        v3: { type:'placeholder', name:'Catarina Neves',   duration:'3:12' }
+        /* Para activar: { type:'youtube', id:'VIDEO_ID' } ou { type:'vimeo', id:'VIDEO_ID' } ou { type:'file', src:'path/to/video.mp4' } */
+    };
+
+    function vmOpen(id) {
+        const modal = document.getElementById('videoModal');
+        const body  = document.getElementById('vmBody');
+        const v     = VIDEOS_MAP[id];
+        if (!v) return;
+        if (v.type === 'youtube') {
+            body.innerHTML = `<iframe src="https://www.youtube.com/embed/${v.id}?autoplay=1" allow="autoplay;fullscreen" allowfullscreen></iframe>`;
+        } else if (v.type === 'vimeo') {
+            body.innerHTML = `<iframe src="https://player.vimeo.com/video/${v.id}?autoplay=1" allow="autoplay;fullscreen" allowfullscreen></iframe>`;
+        } else if (v.type === 'file') {
+            body.innerHTML = `<video src="${v.src}" controls autoplay></video>`;
+        } else {
+            body.innerHTML = `<i class="fas fa-video"></i><p>Vídeo de <strong style="color:rgba(255,255,255,0.65)">${v.name}</strong> (${v.duration}).<br>Para activar, defina o tipo e ID no objecto VIDEOS_MAP no JavaScript.</p>`;
+        }
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function vmClose(e) {
+        if (e && e.target !== document.getElementById('videoModal') && !e.target.closest('.vm-close')) return;
+        document.getElementById('videoModal').classList.remove('open');
+        document.getElementById('vmBody').innerHTML = '<i class="fas fa-video"></i><p>Para activar vídeos reais, defina o tipo e ID/caminho no objecto <strong>VIDEOS_MAP</strong> no JavaScript.</p>';
+        document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') vmClose({}); });
+
+    /* ── FORMULÁRIO DE AVALIAÇÃO ────────────────────── */
+    const tfStarLabels = { 1:'Mau', 2:'Razoável', 3:'Bom', 4:'Muito bom', 5:'Excelente!' };
+    document.querySelectorAll('[name="tfRating"]').forEach(input => {
+        input.addEventListener('change', () => {
+            document.getElementById('tfStarHint').textContent = tfStarLabels[input.value] || '';
+        });
+    });
+
+    // Drag & drop upload
+    const tfUploadEl = document.getElementById('tfUpload');
+    if (tfUploadEl) {
+        ['dragenter','dragover'].forEach(ev => tfUploadEl.addEventListener(ev, e => { e.preventDefault(); tfUploadEl.classList.add('drag-over'); }));
+        ['dragleave','drop'].forEach(ev => tfUploadEl.addEventListener(ev, e => { e.preventDefault(); tfUploadEl.classList.remove('drag-over'); }));
+        tfUploadEl.addEventListener('drop', e => {
+            const file = e.dataTransfer.files[0];
+            if (file && file.type.startsWith('image/')) tfProcessPhoto(file);
+        });
+    }
+
+    function tfHandlePhoto(input) {
+        if (input.files && input.files[0]) tfProcessPhoto(input.files[0]);
+    }
+
+    function tfProcessPhoto(file) {
+        if (file.size > 5 * 1024 * 1024) { alert('A imagem deve ter no máximo 5 MB.'); return; }
+        const reader = new FileReader();
+        reader.onload = e => {
+            document.getElementById('tfUploadPlaceholder').style.display = 'none';
+            document.getElementById('tfPreviewImg').src = e.target.result;
+            document.getElementById('tfPreviewName').textContent = file.name;
+            document.getElementById('tfPreviewSize').textContent = (file.size / 1024).toFixed(0) + ' KB';
+            document.getElementById('tfPhotoPreview').classList.add('show');
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function tfRemovePhoto() {
+        document.getElementById('tfPhotoInput').value = '';
+        document.getElementById('tfPhotoPreview').classList.remove('show');
+        document.getElementById('tfUploadPlaceholder').style.display = '';
+        document.getElementById('tfPreviewImg').src = '';
+    }
+
+    function tfSubmit() {
+        const name    = document.getElementById('tfName').value.trim();
+        const service = document.getElementById('tfService').value;
+        const text    = document.getElementById('tfText').value.trim();
+        const rating  = document.querySelector('[name="tfRating"]:checked');
+
+        if (!name)                        { alert('Por favor, introduza o seu nome.'); return; }
+        if (!rating)                      { alert('Por favor, escolha uma avaliação em estrelas.'); return; }
+        if (!service)                     { alert('Por favor, seleccione o serviço utilizado.'); return; }
+        if (!text || text.length < 30)    { alert('O depoimento deve ter pelo menos 30 caracteres.'); return; }
+
+        // Injectar card na grelha
+        const photoEl   = document.getElementById('tfPhotoPreview');
+        const photoSrc  = document.getElementById('tfPreviewImg').src;
+        const hasPhoto  = photoEl.classList.contains('show') && photoSrc.startsWith('data:');
+        const company   = document.getElementById('tfCompany').value.trim();
+        const role      = document.getElementById('tfRole').value.trim();
+        const stars     = parseInt(rating.value);
+        const initials  = name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+        const starsHTML = Array.from({length:5}, (_,i) =>
+            `<span class="tc-star" style="${i < stars ? '' : 'color:var(--gray-200)'}"><i class="fas fa-star"></i></span>`
+        ).join('');
+        const avatarHTML = hasPhoto ? `<img src="${photoSrc}" alt="${name}">` : initials;
+
+        const card = document.createElement('div');
+        card.className = 't-card';
+        card.style.cssText = 'animation: fadeUp 0.5s ease both; border-bottom: 1px solid var(--gray-200);';
+        card.innerHTML = `
+            <div class="tc-top"><div class="tc-stars">${starsHTML}</div><div class="tc-quote">"</div></div>
+            <p class="tc-text">${text.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</p>
+            <div class="tc-author">
+                <div class="tc-avatar">${avatarHTML}</div>
+                <div><div class="tc-name">${name}${company ? ' — ' + company : ''}</div><div class="tc-role">${role || 'Cliente BmLev'}</div></div>
+            </div>
+            <div class="tc-footer">
+                <span class="tc-tag">${service}</span>
+                <span class="tc-check" style="color:#f59e0b"><i class="fas fa-clock"></i> Pendente revisão</span>
+                <span class="tc-date">Agora</span>
+            </div>`;
+
+        const grid = document.getElementById('reviewsGrid');
+        grid.insertBefore(card, grid.firstChild);
+
+        document.getElementById('tfBox').style.display = 'none';
+        document.getElementById('tfSuccess').classList.add('show');
+    }
+
+    // AOS
+    AOS.init({ once: true, offset: 80, duration: 700, easing: 'ease-out-cubic' });
+
+    // Navbar scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Mobile menu
+    function toggleMenu() {
+        document.getElementById('navLinks').classList.toggle('open');
+    }
+    document.querySelectorAll('#navLinks a').forEach(a => {
+        a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+    });
+
+    // Dropdown menu
+    const servicesMenu = document.getElementById('servicesMenu');
+    if (servicesMenu) {
+        const servicesToggle = servicesMenu.querySelector('a');
+        servicesToggle.addEventListener('click', (e) => {
+            e.preventDefault();
+            servicesMenu.classList.toggle('active');
+        });
+        // Allow dropdown items to navigate normally
+        const dropdownItems = servicesMenu.querySelectorAll('.dropdown-item');
+        dropdownItems.forEach(item => {
+            item.addEventListener('click', () => {
+                servicesMenu.classList.remove('active');
+            });
+        });
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!servicesMenu.contains(e.target)) {
+                servicesMenu.classList.remove('active');
+            }
+        });
+    }
+
+    // Counter animation
+    const counters = document.querySelectorAll('[data-count]');
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                const target = parseInt(el.getAttribute('data-count'));
+                const suffix = el.getAttribute('data-suffix') || '';
+                let count = 0;
+                const increment = target / 60;
+                const timer = setInterval(() => {
+                    count += increment;
+                    if (count >= target) {
+                        el.textContent = target + suffix;
+                        clearInterval(timer);
+                    } else {
+                        el.textContent = Math.floor(count) + suffix;
+                    }
+                }, 25);
+                observer.unobserve(el);
+            }
+        });
+    }, { threshold: 0.5 });
+    counters.forEach(c => observer.observe(c));
+
+    // Products filter
+    function filterProds(btn, cat) {
+        document.querySelectorAll('.pf-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.prod-card').forEach(card => {
+            const show = cat === 'todos' || card.getAttribute('data-cat') === cat;
+            card.style.display = show ? '' : 'none';
+        });
+    }
+
+    // Form submit
+    document.querySelector('.btn-submit').addEventListener('click', function(e) {
+        this.innerHTML = '<i class="fas fa-check"></i> Mensagem Enviada!';
+        this.style.background = '#333';
+        setTimeout(() => {
+            this.innerHTML = 'Enviar Mensagem <i class="fas fa-paper-plane"></i>';
+            this.style.background = '';
+        }, 3000);
+    });
+</script>
+</body>
+</html>

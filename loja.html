@@ -1,0 +1,2153 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loja — BmLev Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ============================================================
+   DESIGN TOKENS — DUAL THEME
+============================================================ */
+:root {
+    --trans: 0.32s cubic-bezier(.4,0,.2,1);
+
+    /* LIGHT */
+    --bg:        #f5f4f0;
+    --bg-card:   #ffffff;
+    --bg-alt:    #eeede9;
+    --ink:       #0a0a0a;
+    --ink-2:     #444444;
+    --ink-3:     #909090;
+    --line:      #e2e1dc;
+    --accent:    #0a0a0a;
+    --accent-fg: #ffffff;
+    --hero-bg:   #0a0a0a;
+    --hero-fg:   rgba(255,255,255,0.9);
+    --hero-fg-soft: rgba(255,255,255,0.5);
+    --hero-fg-subtle: rgba(255,255,255,0.3);
+    --tag-bg:    #eeede9;
+    --tag-c:     #555;
+    --overlay:   rgba(0,0,0,0.55);
+    --shadow:    0 4px 32px rgba(0,0,0,0.08);
+    --shadow-lg: 0 16px 64px rgba(0,0,0,0.14);
+    --scrollbar-thumb: #ccc;
+}
+
+[data-theme="dark"] {
+    --bg:        #0c0c0c;
+    --bg-card:   #141414;
+    --bg-alt:    #1a1a1a;
+    --ink:       #f0ede6;
+    --ink-2:     #a8a49d;
+    --ink-3:     #5a5752;
+    --line:      #242424;
+    --accent:    #f0ede6;
+    --accent-fg: #0a0a0a;
+    --hero-bg:   #1a1a1a;
+    --hero-fg:   #f0ede6;
+    --hero-fg-soft: rgba(240,237,230,0.5);
+    --hero-fg-subtle: rgba(240,237,230,0.3);
+    --tag-bg:    #242424;
+    --tag-c:     #888;
+    --overlay:   rgba(0,0,0,0.75);
+    --shadow:    0 4px 32px rgba(0,0,0,0.4);
+    --shadow-lg: 0 16px 64px rgba(0,0,0,0.6);
+    --scrollbar-thumb: #333;
+}
+
+/* ============================================================
+   RESET & BASE
+============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    transition: background var(--trans), color var(--trans);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+h1,h2,h3,h4 { font-family: 'Cormorant Garamond', serif; font-weight: 600; }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; font-family: inherit; }
+img { display: block; max-width: 100%; }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 3px; }
+
+/* ============================================================
+   NAVBAR
+============================================================ */
+.navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    transition: background var(--trans), border-color var(--trans);
+}
+.nb-inner {
+    max-width: 1400px; margin: 0 auto;
+    padding: 0 2rem;
+    height: 64px;
+    display: flex; align-items: center; gap: 2rem;
+}
+.nb-brand {
+    display: flex; align-items: center; gap: 0.75rem;
+    flex-shrink: 0;
+}
+.nb-brand-mark {
+    width: 32px; height: 32px;
+    background: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    transition: background var(--trans);
+}
+.nb-brand-mark span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; font-weight: 700;
+    color: var(--bg);
+    transition: color var(--trans);
+}
+.nb-brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--ink);
+    transition: color var(--trans);
+}
+.nb-sep { flex: 1; }
+.nb-cats {
+    display: flex; gap: 0.25rem;
+}
+.nb-cat {
+    background: none; border: none;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--ink-3); font-weight: 500;
+    transition: color 0.2s;
+    white-space: nowrap;
+}
+.nb-cat:hover, .nb-cat.active { color: var(--ink); }
+.nb-cat.active {
+    background: var(--ink); color: var(--accent-fg);
+    transition: background var(--trans), color var(--trans);
+}
+.nb-actions { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+.nb-btn {
+    background: none; border: 1px solid var(--line);
+    width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; color: var(--ink);
+    transition: all 0.2s;
+    position: relative;
+}
+.nb-btn:hover { border-color: var(--ink); }
+.nb-cart-badge {
+    position: absolute; top: -6px; right: -6px;
+    width: 18px; height: 18px;
+    background: var(--ink); color: var(--accent-fg);
+    border-radius: 50%;
+    font-size: 0.6rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    display: none;
+    transition: background var(--trans);
+}
+.nb-cart-badge.show { display: flex; }
+.theme-toggle {
+    background: none; border: 1px solid var(--line);
+    width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--ink); font-size: 0.95rem;
+    transition: all 0.2s;
+}
+.theme-toggle:hover { border-color: var(--ink); }
+
+/* ============================================================
+   HERO STRIP
+============================================================ */
+.hero-strip {
+    margin-top: 64px;
+    background: var(--hero-bg);
+    padding: 5rem 2rem 4.5rem;
+    transition: background var(--trans);
+    position: relative;
+    overflow: hidden;
+}
+.hero-strip::before {
+    content: 'LOJA';
+    position: absolute; right: -2rem; top: 50%; transform: translateY(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(8rem, 20vw, 18rem);
+    font-weight: 700; letter-spacing: -8px; line-height: 1;
+    color: rgba(240,237,230,0.04);
+    user-select: none; pointer-events: none;
+    transition: color var(--trans);
+}
+
+[data-theme="light"] .hero-strip::before {
+    color: rgba(255,255,255,0.03);
+}
+.hero-inner { max-width: 1400px; margin: 0 auto; }
+.hero-label {
+    font-size: 0.6rem; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--hero-fg-subtle); margin-bottom: 0.9rem;
+    font-family: 'Space Mono', monospace;
+    transition: color var(--trans);
+}
+.hero-title {
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    font-weight: 300; line-height: 1.0;
+    letter-spacing: -2px; margin-bottom: 1.2rem;
+    color: var(--hero-fg);
+    transition: color var(--trans);
+}
+.hero-title strong { font-weight: 700; font-style: italic; color: var(--hero-fg); }
+.hero-desc {
+    font-size: 0.95rem; color: var(--hero-fg-soft);
+    font-weight: 300; max-width: 520px; line-height: 1.75;
+    transition: color var(--trans);
+}
+.hero-stats {
+    display: flex; gap: 3rem; margin-top: 3rem;
+}
+.hs-item .hs-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 700; letter-spacing: -1px;
+    color: var(--hero-fg);
+    transition: color var(--trans);
+}
+.hs-item .hs-lbl {
+    font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--hero-fg-subtle); margin-top: 2px;
+    transition: color var(--trans);
+}
+
+/* ============================================================
+   TOOLBAR
+============================================================ */
+.toolbar {
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--line);
+    border-top: 1px solid var(--line);
+    transition: background var(--trans), border-color var(--trans);
+    position: sticky; top: 64px; z-index: 50;
+}
+.tb-inner {
+    max-width: 1400px; margin: 0 auto;
+    padding: 0 2rem;
+    height: 56px;
+    display: flex; align-items: center; gap: 1.5rem;
+}
+.tb-search {
+    flex: 1; max-width: 320px;
+    display: flex; align-items: center; gap: 0.7rem;
+    background: var(--bg); border: 1px solid var(--line);
+    padding: 0 1rem; height: 36px;
+    transition: background var(--trans), border-color var(--trans);
+    border-radius: 4px;
+}
+.tb-search i { font-size: 0.78rem; color: var(--ink-3); }
+.tb-search input {
+    flex: 1; background: none; border: none; outline: none;
+    font-family: 'DM Sans', sans-serif; font-size: 0.82rem;
+    color: var(--ink);
+}
+.tb-search input::placeholder { color: var(--ink-3); }
+.tb-sep { flex: 1; }
+.tb-sort {
+    display: flex; align-items: center; gap: 0.5rem;
+}
+.tb-sort-lbl { font-size: 0.7rem; color: var(--ink-3); letter-spacing: 1px; text-transform: uppercase; }
+.tb-sort select {
+    background: var(--bg); border: 1px solid var(--line);
+    padding: 0.3rem 0.7rem; font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem; color: var(--ink); outline: none;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background var(--trans), border-color var(--trans);
+}
+.tb-count {
+    font-size: 0.72rem; color: var(--ink-3);
+    font-family: 'Space Mono', monospace;
+    white-space: nowrap;
+}
+
+/* ============================================================
+   SHOP GRID
+============================================================ */
+.shop-main {
+    max-width: 1400px; margin: 0 auto;
+    padding: 2.5rem 2rem 6rem;
+}
+}
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    transition: background var(--trans), border-color var(--trans);
+}
+
+/* PRODUCT CARD */
+.pc {
+    background: var(--bg-card);
+    display: flex; flex-direction: column;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: background var(--trans);
+}
+.pc-thumb {
+    position: relative;
+    aspect-ratio: 4/3;
+    background: var(--bg-alt);
+    overflow: hidden;
+    transition: background var(--trans);
+}
+.pc-thumb-img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s cubic-bezier(.4,0,.2,1);
+}
+.pc:hover .pc-thumb-img { transform: scale(1.05); }
+.pc-thumb-placeholder {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 0.5rem;
+}
+.pc-thumb-placeholder i { font-size: 2.5rem; color: var(--ink-3); opacity: 0.3; }
+.pc-thumb-placeholder span { font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase; color: var(--ink-3); opacity: 0.4; }
+.pc-badge {
+    position: absolute; top: 0.75rem; left: 0.75rem;
+    background: var(--ink); color: var(--accent-fg);
+    font-size: 0.5rem; letter-spacing: 2px; text-transform: uppercase;
+    padding: 3px 8px; font-weight: 600;
+    transition: background var(--trans), color var(--trans);
+}
+.pc-badge.promo { background: #c84b31; color: #fff; }
+.pc-badge.novo  { background: #2d7a4f; color: #fff; }
+.pc-wish {
+    position: absolute; top: 0.75rem; right: 0.75rem;
+    width: 32px; height: 32px;
+    background: var(--bg-card); border: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; color: var(--ink-3);
+    opacity: 0; transition: opacity 0.2s, color 0.2s, background var(--trans);
+}
+.pc:hover .pc-wish { opacity: 1; }
+.pc-wish.active { color: #c84b31; opacity: 1; }
+.pc-body { padding: 1.25rem 1.4rem 1.4rem; flex: 1; display: flex; flex-direction: column; }
+.pc-cat {
+    font-size: 0.55rem; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--ink-3); font-weight: 600; margin-bottom: 0.5rem;
+    font-family: 'Space Mono', monospace;
+}
+.pc-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; font-weight: 600; line-height: 1.25;
+    margin-bottom: 0.5rem; color: var(--ink);
+    transition: color var(--trans);
+}
+.pc-desc {
+    font-size: 0.8rem; color: var(--ink-2); font-weight: 300;
+    line-height: 1.6; flex: 1; margin-bottom: 1rem;
+    transition: color var(--trans);
+}
+.pc-stars {
+    display: flex; align-items: center; gap: 0.35rem; margin-bottom: 0.8rem;
+}
+.pc-star { font-size: 0.65rem; color: #e8a000; }
+.pc-rating-count { font-size: 0.65rem; color: var(--ink-3); }
+.pc-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 0.9rem; border-top: 1px solid var(--line);
+    transition: border-color var(--trans);
+}
+.pc-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.55rem; font-weight: 700; color: var(--ink);
+    letter-spacing: -0.5px; line-height: 1;
+    transition: color var(--trans);
+}
+.pc-price-old {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem; color: var(--ink-3);
+    text-decoration: line-through; margin-top: 2px;
+}
+.pc-add {
+    width: 36px; height: 36px;
+    background: var(--ink); color: var(--accent-fg);
+    border: none; display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+    transition: background var(--trans), color var(--trans), opacity 0.2s;
+}
+.pc-add:hover { opacity: 0.75; }
+
+/* PRODUCT CARD — FEATURED (wide) */
+.pc.featured {
+    grid-column: span 2;
+    flex-direction: row;
+}
+.pc.featured .pc-thumb {
+    width: 48%; aspect-ratio: auto; flex-shrink: 0;
+}
+.pc.featured .pc-body { padding: 2rem 2.4rem; justify-content: center; }
+.pc.featured .pc-name { font-size: 2rem; }
+
+/* ============================================================
+   PRODUCT DETAIL VIEW (full overlay)
+============================================================ */
+.pdv-overlay {
+    position: fixed; inset: 0; z-index: 800;
+    background: var(--bg);
+    overflow-y: auto;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.38s ease, background var(--trans);
+}
+.pdv-overlay.open { opacity: 1; pointer-events: all; }
+.pdv-nav {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding: 0 2rem;
+    height: 64px;
+    display: flex; align-items: center; gap: 1rem;
+    transition: background var(--trans), border-color var(--trans);
+}
+.pdv-back {
+    display: flex; align-items: center; gap: 0.6rem;
+    background: none; border: 1px solid var(--line);
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--ink); font-weight: 500;
+    transition: all 0.2s;
+}
+.pdv-back:hover { background: var(--ink); color: var(--accent-fg); border-color: var(--ink); }
+.pdv-breadcrumb {
+    font-size: 0.72rem; color: var(--ink-3);
+    font-family: 'Space Mono', monospace;
+}
+.pdv-breadcrumb span { color: var(--ink); }
+.pdv-inner { max-width: 1400px; margin: 0 auto; padding: 3rem 2rem; }
+
+/* Main product section */
+.pdv-main {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; margin-bottom: 5rem;
+    align-items: start;
+}
+.pdv-gallery { position: sticky; top: 88px; }
+.pdv-img-main {
+    aspect-ratio: 4/3; background: var(--bg-alt);
+    overflow: hidden; margin-bottom: 0.75rem;
+    transition: background var(--trans);
+}
+.pdv-img-main img { width: 100%; height: 100%; object-fit: cover; }
+.pdv-img-main .pdv-img-placeholder {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 1rem;
+}
+.pdv-img-placeholder i { font-size: 4rem; color: var(--ink-3); opacity: 0.2; }
+.pdv-img-placeholder span { font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase; color: var(--ink-3); opacity: 0.3; }
+.pdv-thumbs {
+    display: flex; gap: 0.5rem;
+}
+.pdv-thumb {
+    width: 70px; height: 56px;
+    background: var(--bg-alt); cursor: pointer;
+    border: 2px solid transparent; overflow: hidden;
+    transition: border-color 0.2s, background var(--trans);
+}
+.pdv-thumb.active { border-color: var(--ink); }
+.pdv-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Product info */
+.pdv-info { padding-top: 0.5rem; }
+.pdv-cat-badge {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: var(--tag-bg); color: var(--tag-c);
+    font-size: 0.58rem; letter-spacing: 2px; text-transform: uppercase;
+    padding: 4px 10px; margin-bottom: 1rem;
+    transition: background var(--trans), color var(--trans);
+}
+.pdv-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 600; line-height: 1.1; letter-spacing: -1px;
+    margin-bottom: 1rem; color: var(--ink);
+    transition: color var(--trans);
+}
+.pdv-rating-row {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--line);
+}
+.pdv-stars { display: flex; gap: 3px; }
+.pdv-star { font-size: 0.8rem; color: #e8a000; }
+.pdv-rating-num { font-family: 'Space Mono', monospace; font-size: 0.8rem; color: var(--ink); }
+.pdv-rating-total { font-size: 0.75rem; color: var(--ink-3); }
+.pdv-price-block { margin-bottom: 1.5rem; }
+.pdv-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; font-weight: 700; letter-spacing: -1.5px;
+    color: var(--ink); line-height: 1;
+    transition: color var(--trans);
+}
+.pdv-price sub { font-size: 1.1rem; font-weight: 400; letter-spacing: 0; }
+.pdv-price-old {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; color: var(--ink-3);
+    text-decoration: line-through; margin-top: 4px;
+}
+.pdv-price-note { font-size: 0.72rem; color: var(--ink-3); margin-top: 0.5rem; }
+.pdv-variants { margin-bottom: 1.5rem; }
+.pdv-var-lbl {
+    font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--ink-3); font-weight: 500; margin-bottom: 0.6rem;
+}
+.pdv-var-options { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.pdv-var-opt {
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--line); background: none;
+    font-size: 0.8rem; color: var(--ink);
+    cursor: pointer; transition: all 0.18s;
+}
+.pdv-var-opt:hover, .pdv-var-opt.active {
+    background: var(--ink); color: var(--accent-fg); border-color: var(--ink);
+}
+.pdv-qty { margin-bottom: 1.5rem; }
+.pdv-qty-ctrl {
+    display: flex; align-items: center; gap: 0;
+    border: 1px solid var(--line); width: fit-content;
+}
+.pdv-qty-btn {
+    width: 40px; height: 40px; background: none; border: none;
+    font-size: 1.1rem; color: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.18s;
+}
+.pdv-qty-btn:hover { background: var(--bg-alt); }
+.pdv-qty-num {
+    width: 48px; text-align: center;
+    font-family: 'Space Mono', monospace; font-size: 0.9rem;
+    color: var(--ink); border-left: 1px solid var(--line); border-right: 1px solid var(--line);
+    padding: 0.6rem 0;
+    transition: border-color var(--trans), color var(--trans);
+}
+.pdv-ctas { display: flex; gap: 0.75rem; margin-bottom: 1.5rem; }
+.pdv-cta-cart {
+    flex: 1; padding: 1rem;
+    background: var(--ink); color: var(--accent-fg);
+    border: none; font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; font-weight: 600; letter-spacing: 0.5px;
+    display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+    transition: opacity 0.2s, background var(--trans), color var(--trans);
+}
+.pdv-cta-cart:hover { opacity: 0.8; }
+.pdv-cta-wa {
+    flex: 1; padding: 1rem;
+    background: #25d366; color: #fff;
+    border: none; font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; font-weight: 600;
+    display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+    transition: opacity 0.2s;
+}
+.pdv-cta-wa:hover { opacity: 0.85; }
+.pdv-delivery-info {
+    background: var(--bg-alt); border: 1px solid var(--line);
+    padding: 1rem 1.2rem; font-size: 0.8rem; color: var(--ink-2);
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    transition: background var(--trans), border-color var(--trans), color var(--trans);
+}
+.pdv-delivery-info i { color: var(--ink-3); margin-top: 2px; flex-shrink: 0; }
+.pdv-delivery-info strong { color: var(--ink); }
+.pdv-specs { margin-bottom: 1.5rem; }
+.pdv-spec-row {
+    display: flex; gap: 1rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.82rem;
+    transition: border-color var(--trans);
+}
+.pdv-spec-row:first-child { border-top: 1px solid var(--line); }
+.pdv-spec-key { color: var(--ink-3); width: 120px; flex-shrink: 0; font-weight: 300; }
+.pdv-spec-val { color: var(--ink); font-weight: 400; }
+
+/* Product detail tabs */
+.pdv-tabs { margin-bottom: 3rem; }
+.pdv-tab-row {
+    display: flex; border-bottom: 1px solid var(--line);
+    gap: 0; margin-bottom: 2rem;
+    transition: border-color var(--trans);
+}
+.pdv-tab {
+    background: none; border: none;
+    padding: 0.9rem 1.5rem;
+    font-size: 0.75rem; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--ink-3); font-weight: 500;
+    border-bottom: 2px solid transparent; margin-bottom: -1px;
+    transition: color 0.2s, border-color 0.2s;
+}
+.pdv-tab.active { color: var(--ink); border-bottom-color: var(--ink); }
+.pdv-tab-panel { display: none; }
+.pdv-tab-panel.active { display: block; }
+.pdv-desc-text {
+    font-size: 0.9rem; color: var(--ink-2); line-height: 2; font-weight: 300;
+    max-width: 720px;
+    transition: color var(--trans);
+}
+.pdv-desc-text h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; color: var(--ink); margin: 1.5rem 0 0.5rem;
+    transition: color var(--trans);
+}
+
+/* Reviews */
+.pdv-reviews-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem;
+}
+.pdv-rev-card {
+    background: var(--bg-alt); padding: 1.5rem;
+    border: 1px solid var(--line);
+    transition: background var(--trans), border-color var(--trans);
+}
+.pdv-rev-head { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
+.pdv-rev-av {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--ink); color: var(--accent-fg);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem; font-weight: 700; flex-shrink: 0;
+    transition: background var(--trans), color var(--trans);
+}
+.pdv-rev-name { font-size: 0.85rem; font-weight: 600; color: var(--ink); transition: color var(--trans); }
+.pdv-rev-date { font-size: 0.7rem; color: var(--ink-3); }
+.pdv-rev-stars { display: flex; gap: 2px; margin-bottom: 0.5rem; }
+.pdv-rev-star { font-size: 0.7rem; color: #e8a000; }
+.pdv-rev-text { font-size: 0.82rem; color: var(--ink-2); line-height: 1.75; font-weight: 300; transition: color var(--trans); }
+
+/* Related products */
+.pdv-related { }
+.pdv-related-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 300; letter-spacing: -0.5px;
+    margin-bottom: 1.5rem; color: var(--ink);
+    display: flex; align-items: baseline; gap: 1rem;
+    transition: color var(--trans);
+}
+.pdv-related-title strong { font-weight: 700; font-style: italic; }
+.pdv-related-sub { font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--ink-3); }
+.related-grid {
+    display: grid; grid-template-columns: repeat(4,1fr);
+    gap: 1px; background: var(--line); border: 1px solid var(--line);
+    transition: background var(--trans), border-color var(--trans);
+}
+
+/* ============================================================
+   CART SIDEBAR
+============================================================ */
+.cart-overlay {
+    position: fixed; inset: 0; z-index: 950;
+    background: var(--overlay);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+}
+.cart-overlay.open { opacity: 1; pointer-events: all; }
+.cart-drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 960;
+    width: 420px; max-width: 100vw;
+    background: var(--bg-card);
+    border-left: 1px solid var(--line);
+    display: flex; flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.38s cubic-bezier(.4,0,.2,1), background var(--trans), border-color var(--trans);
+}
+.cart-drawer.open { transform: translateX(0); }
+.cart-head {
+    padding: 1.5rem 1.75rem;
+    border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-shrink: 0;
+    transition: border-color var(--trans);
+}
+.cart-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 600; color: var(--ink);
+    transition: color var(--trans);
+}
+.cart-close {
+    width: 36px; height: 36px; background: none;
+    border: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; color: var(--ink);
+    transition: all 0.2s;
+}
+.cart-close:hover { background: var(--ink); color: var(--accent-fg); border-color: var(--ink); }
+.cart-body { flex: 1; overflow-y: auto; padding: 1.25rem 1.75rem; }
+.cart-empty {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    height: 100%; gap: 1rem; text-align: center;
+}
+.cart-empty i { font-size: 3rem; color: var(--ink-3); opacity: 0.2; }
+.cart-empty-txt { font-size: 0.85rem; color: var(--ink-3); }
+.cart-items { display: flex; flex-direction: column; gap: 1rem; }
+.ci {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding-bottom: 1rem; border-bottom: 1px solid var(--line);
+    transition: border-color var(--trans);
+}
+.ci:last-child { border-bottom: none; }
+.ci-thumb {
+    width: 72px; height: 60px; flex-shrink: 0;
+    background: var(--bg-alt); overflow: hidden;
+    transition: background var(--trans);
+}
+.ci-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.ci-thumb-icon {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+}
+.ci-thumb-icon i { font-size: 1.4rem; color: var(--ink-3); opacity: 0.3; }
+.ci-info { flex: 1; }
+.ci-name { font-size: 0.85rem; font-weight: 600; color: var(--ink); line-height: 1.3; margin-bottom: 0.25rem; transition: color var(--trans); }
+.ci-variant { font-size: 0.72rem; color: var(--ink-3); }
+.ci-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; font-weight: 700; color: var(--ink);
+    margin-top: 0.35rem; transition: color var(--trans);
+}
+.ci-ctrl { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.4rem; }
+.ci-qty-btn {
+    width: 26px; height: 26px; border: 1px solid var(--line);
+    background: none; font-size: 0.75rem; color: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+}
+.ci-qty-btn:hover { background: var(--ink); color: var(--accent-fg); border-color: var(--ink); }
+.ci-qty-num {
+    font-family: 'Space Mono', monospace; font-size: 0.78rem;
+    width: 28px; text-align: center; color: var(--ink);
+    transition: color var(--trans);
+}
+.ci-remove { margin-left: auto; background: none; border: none; font-size: 0.8rem; color: var(--ink-3); transition: color 0.2s; }
+.ci-remove:hover { color: #c84b31; }
+.cart-foot {
+    padding: 1.25rem 1.75rem;
+    border-top: 1px solid var(--line); flex-shrink: 0;
+    transition: border-color var(--trans);
+}
+.cart-delivery-row {
+    background: var(--bg-alt); border: 1px solid var(--line);
+    padding: 0.9rem 1rem; margin-bottom: 1rem;
+    transition: background var(--trans), border-color var(--trans);
+}
+.cdr-title { font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; color: var(--ink-3); margin-bottom: 0.5rem; }
+.cdr-status {
+    font-size: 0.8rem; color: var(--ink-2); display: flex; align-items: center; gap: 0.5rem;
+    transition: color var(--trans);
+}
+.cdr-status i { font-size: 0.75rem; }
+.cdr-status.locating { color: #e8a000; }
+.cdr-status.found { color: #2d7a4f; }
+.cdr-btn {
+    display: flex; align-items: center; gap: 0.5rem;
+    background: none; border: 1px dashed var(--line);
+    padding: 0.5rem 0.8rem; margin-top: 0.5rem;
+    font-size: 0.72rem; color: var(--ink-3); width: 100%;
+    transition: border-color 0.2s, color 0.2s;
+}
+.cdr-btn:hover { border-color: var(--ink); color: var(--ink); }
+.cart-totals { margin-bottom: 1.25rem; }
+.ct-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.45rem 0; font-size: 0.82rem;
+    border-bottom: 1px solid var(--line);
+    transition: border-color var(--trans);
+}
+.ct-row:last-child { border-bottom: none; }
+.ct-row .ct-lbl { color: var(--ink-2); transition: color var(--trans); }
+.ct-row .ct-val {
+    font-family: 'Space Mono', monospace; font-size: 0.8rem; color: var(--ink);
+    transition: color var(--trans);
+}
+.ct-row.total { padding-top: 0.75rem; font-size: 0.9rem; }
+.ct-row.total .ct-lbl { font-weight: 600; color: var(--ink); }
+.ct-row.total .ct-val {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.4rem;
+    font-weight: 700; letter-spacing: -0.5px;
+}
+.cart-checkout {
+    width: 100%; padding: 1rem;
+    background: var(--ink); color: var(--accent-fg);
+    border: none; font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem; font-weight: 600;
+    display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+    transition: opacity 0.2s, background var(--trans), color var(--trans);
+}
+.cart-checkout:hover { opacity: 0.8; }
+
+/* ============================================================
+   CHECKOUT MODAL (Lead capture + Tracking)
+============================================================ */
+.co-modal {
+    position: fixed; inset: 0; z-index: 970;
+    display: flex; align-items: center; justify-content: center;
+    padding: 2rem;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+}
+.co-modal.open { opacity: 1; pointer-events: all; }
+.co-backdrop {
+    position: absolute; inset: 0;
+    background: var(--overlay);
+}
+.co-box {
+    position: relative; z-index: 1;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    width: 100%; max-width: 560px;
+    max-height: 90vh; overflow-y: auto;
+    padding: 2.5rem;
+    box-shadow: var(--shadow-lg);
+    animation: slideUp 0.36s cubic-bezier(.4,0,.2,1) both;
+    transition: background var(--trans), border-color var(--trans);
+}
+@keyframes slideUp { from{transform:translateY(24px);opacity:0} to{transform:translateY(0);opacity:1} }
+.co-header { margin-bottom: 2rem; }
+.co-label {
+    font-size: 0.55rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--ink-3); font-family: 'Space Mono', monospace; margin-bottom: 0.5rem;
+}
+.co-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.9rem; font-weight: 600; letter-spacing: -0.5px;
+    color: var(--ink); transition: color var(--trans);
+}
+.co-field { margin-bottom: 1rem; }
+.co-field label {
+    display: block; font-size: 0.65rem; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--ink-3); font-weight: 500;
+    margin-bottom: 0.4rem;
+}
+.co-field label .req { color: var(--ink); }
+.co-field input {
+    width: 100%; padding: 0.85rem 1rem;
+    background: var(--bg); border: 1px solid var(--line);
+    font-family: 'DM Sans', sans-serif; font-size: 0.875rem;
+    color: var(--ink); outline: none;
+    transition: border-color 0.2s, background var(--trans), color var(--trans);
+}
+.co-field input:focus { border-color: var(--ink); }
+.co-field input::placeholder { color: var(--ink-3); }
+.co-field .optional { color: var(--ink-3); font-size: 0.9em; }
+.co-location-bar {
+    background: var(--bg-alt); border: 1px solid var(--line);
+    padding: 1rem; margin-bottom: 1.5rem;
+    transition: background var(--trans), border-color var(--trans);
+}
+.co-loc-title {
+    font-size: 0.62rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--ink-3); margin-bottom: 0.5rem;
+    font-family: 'Space Mono', monospace;
+}
+.co-loc-status {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-size: 0.82rem; color: var(--ink-2);
+    transition: color var(--trans);
+}
+.co-loc-status i { color: var(--ink-3); }
+.co-loc-status.found i { color: #2d7a4f; }
+.co-loc-status.found { color: var(--ink); }
+.co-loc-btn {
+    margin-top: 0.7rem;
+    background: none; border: 1px solid var(--line);
+    padding: 0.5rem 1rem; font-size: 0.75rem;
+    color: var(--ink); font-family: 'DM Sans', sans-serif;
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: all 0.2s;
+}
+.co-loc-btn:hover { background: var(--ink); color: var(--accent-fg); border-color: var(--ink); }
+.co-order-summary {
+    background: var(--bg-alt); border: 1px solid var(--line);
+    padding: 1.2rem; margin-bottom: 1.5rem;
+    transition: background var(--trans), border-color var(--trans);
+}
+.co-sum-title { font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase; color: var(--ink-3); margin-bottom: 0.75rem; }
+.co-sum-row {
+    display: flex; justify-content: space-between;
+    font-size: 0.8rem; padding: 0.3rem 0;
+    color: var(--ink-2); transition: color var(--trans);
+}
+.co-sum-row.total {
+    font-weight: 700; color: var(--ink); margin-top: 0.4rem;
+    padding-top: 0.6rem; border-top: 1px solid var(--line);
+    font-size: 0.9rem;
+    transition: border-color var(--trans), color var(--trans);
+}
+.co-sum-row.total .co-sum-val {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; letter-spacing: -0.5px;
+}
+.co-tracking-block {
+    border: 1px solid var(--line); padding: 1rem;
+    margin-bottom: 1.5rem;
+    transition: border-color var(--trans);
+}
+.co-track-lbl { font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase; color: var(--ink-3); margin-bottom: 0.4rem; font-family: 'Space Mono', monospace; }
+.co-track-code {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.1rem; font-weight: 700; color: var(--ink);
+    letter-spacing: 2px; transition: color var(--trans);
+}
+.co-track-note { font-size: 0.72rem; color: var(--ink-3); margin-top: 0.4rem; }
+.co-submit {
+    width: 100%; padding: 1.1rem;
+    background: #25d366; color: #fff;
+    border: none; font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; gap: 0.75rem;
+    transition: opacity 0.2s;
+}
+.co-submit:hover { opacity: 0.88; }
+.co-note { font-size: 0.72rem; color: var(--ink-3); text-align: center; margin-top: 0.75rem; line-height: 1.65; }
+.co-close-btn {
+    position: absolute; top: 1.25rem; right: 1.25rem;
+    width: 32px; height: 32px; background: none;
+    border: 1px solid var(--line); color: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; transition: all 0.2s;
+}
+.co-close-btn:hover { background: var(--ink); color: var(--accent-fg); border-color: var(--ink); }
+
+/* ============================================================
+   TOAST NOTIFICATION
+============================================================ */
+.toast {
+    position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--ink); color: var(--accent-fg);
+    padding: 0.85rem 1.75rem;
+    font-size: 0.82rem; font-weight: 500;
+    display: flex; align-items: center; gap: 0.65rem;
+    z-index: 1000; opacity: 0;
+    transition: opacity 0.3s, transform 0.3s, background var(--trans), color var(--trans);
+    pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width: 1024px) {
+    .pdv-main { grid-template-columns: 1fr; gap: 2.5rem; }
+    .pdv-gallery { position: static; }
+    .related-grid { grid-template-columns: repeat(2,1fr); }
+    .pc.featured { grid-column: span 1; flex-direction: column; }
+    .pc.featured .pc-thumb { width: 100%; aspect-ratio: 4/3; }
+}
+
+@media (max-width: 768px) {
+    /* Navbar otimizado */
+    .nb-inner { padding: 0 1.25rem; gap: 1rem; }
+    .nb-brand-name { display: none; }
+    .nb-cats { display: none; }
+    .nb-actions { gap: 0.25rem; }
+    .nb-btn { width: 36px; height: 36px; font-size: 0.8rem; }
+    
+    /* Hero otimizado */
+    .hero-strip { padding: 3rem 1.5rem 2.5rem; }
+    .hero-strip::before { font-size: clamp(4rem, 15vw, 10rem); right: -1rem; }
+    .hero-label { margin-bottom: 0.6rem; }
+    .hero-title { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 0.8rem; }
+    .hero-desc { font-size: 0.85rem; max-width: 100%; line-height: 1.6; }
+    .hero-stats { gap: 1.2rem; margin-top: 2rem; }
+    .hs-item .hs-num { font-size: 1.6rem; }
+    .hs-item .hs-lbl { font-size: 0.6rem; margin-top: 4px; }
+    
+    /* Toolbar */
+    .tb-inner { padding: 0 1.25rem; gap: 1rem; height: 50px; }
+    .tb-search { max-width: 100%; }
+    .tb-sort { display: none; }
+    
+    /* Grid de produtos */
+    .shop-main { padding: 2rem 1.5rem 5rem; }
+    .products-grid { grid-template-columns: repeat(2,1fr); gap: 0.5px; }
+    .pc-body { padding: 0.9rem 1rem 1rem; }
+    .pc-name { font-size: 1.05rem; }
+    .pc-desc { font-size: 0.75rem; margin-bottom: 0.8rem; }
+    
+    /* Product detail page */
+    .pdv-main { gap: 2rem; margin-bottom: 3rem; }
+    .pdv-title { font-size: clamp(1.5rem, 3.5vw, 2.5rem); margin-bottom: 0.8rem; }
+    .pdv-info { padding-top: 0; }
+    .pdv-price { font-size: 2rem; }
+    .pdv-action-main { flex-direction: column; }
+    .pdv-add-btn { width: 100%; }
+    
+    /* Reviews grid */
+    .pdv-reviews-grid { grid-template-columns: 1fr; }
+    .related-grid { grid-template-columns: repeat(2,1fr); }
+    .co-box { padding: 1.5rem 1rem; }
+    
+    /* Hero title */
+    .hero-title { letter-spacing: -0.5px; }
+}
+
+@media (max-width: 480px) {
+    /* Navbar mobile */
+    .nb-inner { padding: 0 1rem; height: 56px; }
+    .nb-brand-mark { width: 28px; height: 28px; font-size: 0.9rem; }
+    .nb-btn { width: 32px; height: 32px; font-size: 0.75rem; }
+    
+    /* Hero mobile */
+    .hero-strip { padding: 2.5rem 1rem 2rem; }
+    .hero-strip::before { font-size: clamp(3rem, 12vw, 7rem); }
+    .hero-label { font-size: 0.55rem; margin-bottom: 0.5rem; }
+    .hero-title { font-size: clamp(1.6rem, 4.5vw, 2.8rem); margin-bottom: 0.6rem; }
+    .hero-desc { font-size: 0.78rem; line-height: 1.5; }
+    .hero-stats { gap: 0.8rem; margin-top: 1.5rem; flex-wrap: wrap; }
+    .hs-item { flex: 0 1 auto; }
+    .hs-item .hs-num { font-size: 1.2rem; }
+    .hs-item .hs-lbl { font-size: 0.55rem; }
+    
+    /* Toolbar mobile */
+    .toolbar { position: fixed; bottom: 0; top: auto; }
+    .tb-inner { height: 48px; }
+    .tb-search { padding: 0 0.75rem; height: 32px; }
+    .tb-search input { font-size: 0.75rem; }
+    .tb-count { display: none; }
+    
+    /* Grid mobile */
+    .shop-main { padding: 1.5rem 1rem 5.5rem; }
+    .products-grid { grid-template-columns: 1fr; gap: 0px; }
+    .pc { }
+    .pc-body { padding: 0.8rem 0.9rem; }
+    .pc-cat { font-size: 0.5rem; }
+    .pc-name { font-size: 0.95rem; margin-bottom: 0.3rem; }
+    .pc-desc { font-size: 0.7rem; line-height: 1.4; }
+    .pc-foot { padding-top: 0.7rem; }
+    .pc-price { font-size: 1.2rem; }
+    
+    /* Product detail */
+    .pdv-inner { padding: 2rem 1rem; }
+    .pdv-main { grid-template-columns: 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+    .pdv-title { font-size: 1.4rem; margin-bottom: 0.6rem; }
+    .pdv-rating-row { margin-bottom: 1rem; padding-bottom: 1rem; }
+    .pdv-star { font-size: 0.7rem; }
+    .pdv-price { font-size: 1.6rem; }
+    .pdv-qty-input { max-width: 80px; }
+    .pdv-action-main { gap: 0.75rem; }
+    .pdv-add-btn { padding: 0.8rem 1.5rem; font-size: 0.8rem; }
+    .pdv-thumbs { gap: 0.4rem; }
+    .pdv-thumb { width: 60px; height: 48px; }
+    
+    /* Cart drawer mobile */
+    .cart-drawer { width: 100vw; right: 0; bottom: 48px; }
+    .cd-header { height: 50px; }
+    .cd-item { padding: 1rem; gap: 0.75rem; }
+    .cdi-thumb { width: 50px; min-width: 50px; }
+    .cdi-info { }
+    .cdi-name { font-size: 0.8rem; }
+    .cdi-price { font-size: 0.85rem; }
+    
+    /* Checkout mobile */
+    .co-main { grid-template-columns: 1fr; gap: 1.5rem; }
+    .co-form { }
+    .co-box { padding: 1.25rem 0.9rem; }
+    .co-title { font-size: 1rem; margin-bottom: 1rem; }
+    .co-group { gap: 0.75rem; }
+    .co-input { padding: 0.65rem 0.75rem; font-size: 0.9rem; }
+    .co-submit { padding: 0.85rem; font-size: 0.8rem; }
+    .co-summary { position: static; }
+    
+    /* Related grid */
+    .related-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════ NAVBAR ════════════════════════ -->
+<nav class="navbar">
+    <div class="nb-inner">
+        <a href="index.html" class="nb-brand">
+            <div class="nb-brand-mark"><span>B</span></div>
+            <span class="nb-brand-name">BmLev Services</span>
+        </a>
+        <div class="nb-cats">
+            <button class="nb-cat active" onclick="filterCat('todos',this)">Todos</button>
+            <button class="nb-cat" onclick="filterCat('marketing',this)">Marketing</button>
+            <button class="nb-cat" onclick="filterCat('web',this)">Web</button>
+            <button class="nb-cat" onclick="filterCat('branding',this)">Branding</button>
+            <button class="nb-cat" onclick="filterCat('consultoria',this)">Consultoria</button>
+            <button class="nb-cat" onclick="filterCat('pack',this)">Pacotes</button>
+        </div>
+        <div class="nb-sep"></div>
+        <div class="nb-actions">
+            <button class="theme-toggle" onclick="toggleTheme()" title="Mudar tema" id="themeBtn">
+                <i class="fas fa-moon" id="themeIcon"></i>
+            </button>
+            <button class="nb-btn" onclick="openCart()" title="Carrinho">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="nb-cart-badge" id="cartBadge">0</span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- ════════════════════════ HERO ════════════════════════ -->
+<section class="hero-strip">
+    <div class="hero-inner">
+        <div class="hero-label">// BmLev Services — Loja Oficial</div>
+        <h1 class="hero-title">Soluções que <strong>transformam</strong><br>negócios angolanos</h1>
+        <p class="hero-desc">Serviços de marketing digital, desenvolvimento web, branding e consultoria estratégica — todos os preços em Kwanza, entrega e suporte em Angola.</p>
+        <div class="hero-stats">
+            <div class="hs-item"><div class="hs-num">120+</div><div class="hs-lbl">Clientes Activos</div></div>
+            <div class="hs-item"><div class="hs-num">98%</div><div class="hs-lbl">Satisfação</div></div>
+            <div class="hs-item"><div class="hs-num">5 Anos</div><div class="hs-lbl">No Mercado</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════════════════ TOOLBAR ════════════════════════ -->
+<div class="toolbar">
+    <div class="tb-inner">
+        <div class="tb-search">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Pesquisar serviços..." id="searchInput" oninput="filterSearch()">
+        </div>
+        <div class="tb-sep"></div>
+        <div class="tb-sort">
+            <span class="tb-sort-lbl">Ordenar</span>
+            <select onchange="sortProducts(this.value)">
+                <option value="default">Destaque</option>
+                <option value="price-asc">Preço ↑</option>
+                <option value="price-desc">Preço ↓</option>
+                <option value="rating">Avaliação</option>
+                <option value="name">Nome A–Z</option>
+            </select>
+        </div>
+        <span class="tb-count" id="prodCount">18 serviços</span>
+    </div>
+</div>
+
+<!-- ════════════════════════ SHOP GRID ════════════════════════ -->
+<main class="shop-main">
+    <div class="products-grid" id="productsGrid">
+        <!-- Populated by JS -->
+    </div>
+</main>
+
+<!-- ════════════════════════ PRODUCT DETAIL VIEW ════════════════════════ -->
+<div class="pdv-overlay" id="pdvOverlay">
+    <div class="pdv-nav">
+        <button class="pdv-back" onclick="closePDV()">
+            <i class="fas fa-arrow-left"></i> Voltar à Loja
+        </button>
+        <div class="pdv-breadcrumb">Loja / <span id="pdvBreadCat">—</span> / <span id="pdvBreadName">—</span></div>
+    </div>
+    <div class="pdv-inner">
+        <div class="pdv-main">
+            <!-- Gallery -->
+            <div class="pdv-gallery">
+                <div class="pdv-img-main" id="pdvImgMain">
+                    <div class="pdv-img-placeholder">
+                        <i class="fas fa-layer-group" id="pdvImgIcon"></i>
+                        <span id="pdvImgLabel">Imagem do Produto</span>
+                    </div>
+                </div>
+                <div class="pdv-thumbs" id="pdvThumbs"></div>
+            </div>
+            <!-- Info -->
+            <div class="pdv-info">
+                <div class="pdv-cat-badge" id="pdvCatBadge"><i class="fas fa-tag"></i> <span id="pdvCat">—</span></div>
+                <h1 class="pdv-title" id="pdvTitle">—</h1>
+                <div class="pdv-rating-row">
+                    <div class="pdv-stars" id="pdvStars"></div>
+                    <span class="pdv-rating-num" id="pdvRatingNum">—</span>
+                    <span class="pdv-rating-total" id="pdvRatingTotal">—</span>
+                </div>
+                <div class="pdv-price-block">
+                    <div class="pdv-price" id="pdvPrice">—</div>
+                    <div class="pdv-price-old" id="pdvPriceOld" style="display:none">—</div>
+                    <div class="pdv-price-note">Preço em Kwanza (AOA) · Pagamento via WhatsApp / Multicaixa Express</div>
+                </div>
+                <div class="pdv-variants" id="pdvVariants" style="display:none">
+                    <div class="pdv-var-lbl">Seleccione o plano</div>
+                    <div class="pdv-var-options" id="pdvVarOptions"></div>
+                </div>
+                <div class="pdv-qty">
+                    <div class="pdv-var-lbl">Quantidade</div>
+                    <div class="pdv-qty-ctrl">
+                        <button class="pdv-qty-btn" onclick="pdvQty(-1)"><i class="fas fa-minus"></i></button>
+                        <div class="pdv-qty-num" id="pdvQtyNum">1</div>
+                        <button class="pdv-qty-btn" onclick="pdvQty(1)"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+                <div class="pdv-ctas">
+                    <button class="pdv-cta-cart" onclick="pdvAddToCart()">
+                        <i class="fas fa-shopping-bag"></i> Adicionar ao Carrinho
+                    </button>
+                    <button class="pdv-cta-wa" onclick="pdvBuyNow()">
+                        <i class="fab fa-whatsapp"></i> Comprar Agora
+                    </button>
+                </div>
+                <div class="pdv-delivery-info">
+                    <i class="fas fa-truck"></i>
+                    <div><strong>Entrega disponível em Luanda.</strong> Taxa calculada com base na sua localização. Raio de 30 km: <strong>1.500 KZ</strong>. Fora do raio: calculado automaticamente.</div>
+                </div>
+                <div class="pdv-specs" id="pdvSpecs"></div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="pdv-tabs">
+            <div class="pdv-tab-row">
+                <button class="pdv-tab active" onclick="switchTab('desc',this)">Descrição</button>
+                <button class="pdv-tab" onclick="switchTab('reviews',this)">Avaliações</button>
+                <button class="pdv-tab" onclick="switchTab('faq',this)">FAQ</button>
+            </div>
+            <div class="pdv-tab-panel active" id="tab-desc">
+                <div class="pdv-desc-text" id="pdvDescText">—</div>
+            </div>
+            <div class="pdv-tab-panel" id="tab-reviews">
+                <div class="pdv-reviews-grid" id="pdvReviews"></div>
+            </div>
+            <div class="pdv-tab-panel" id="tab-faq">
+                <div id="pdvFaq" class="pdv-desc-text"></div>
+            </div>
+        </div>
+
+        <!-- Related -->
+        <div class="pdv-related">
+            <h2 class="pdv-related-title">
+                Complementa com <strong>estes serviços</strong>
+                <span class="pdv-related-sub">// recomendados</span>
+            </h2>
+            <div class="related-grid" id="relatedGrid"></div>
+        </div>
+    </div>
+</div>
+
+<!-- ════════════════════════ CART DRAWER ════════════════════════ -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+    <div class="cart-head">
+        <div class="cart-title">Carrinho</div>
+        <button class="cart-close" onclick="closeCart()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-body" id="cartBody">
+        <div class="cart-empty" id="cartEmpty">
+            <i class="fas fa-shopping-bag"></i>
+            <div class="cart-empty-txt">O seu carrinho está vazio</div>
+        </div>
+        <div class="cart-items" id="cartItems" style="display:none"></div>
+    </div>
+    <div class="cart-foot" id="cartFoot" style="display:none">
+        <div class="cart-delivery-row">
+            <div class="cdr-title">// Taxa de Entrega</div>
+            <div class="cdr-status" id="cdrStatus"><i class="fas fa-map-marker-alt"></i> Localização não detectada</div>
+            <button class="cdr-btn" onclick="getLocation()">
+                <i class="fas fa-crosshairs"></i> Detectar a minha localização
+            </button>
+        </div>
+        <div class="cart-totals">
+            <div class="ct-row"><span class="ct-lbl">Subtotal</span><span class="ct-val" id="ctSubtotal">0 KZ</span></div>
+            <div class="ct-row"><span class="ct-lbl">Taxa de entrega</span><span class="ct-val" id="ctDelivery">—</span></div>
+            <div class="ct-row total"><span class="ct-lbl">Total</span><span class="ct-val" id="ctTotal">0 KZ</span></div>
+        </div>
+        <button class="cart-checkout" onclick="openCheckout()">
+            <i class="fab fa-whatsapp"></i> Finalizar Pedido
+        </button>
+    </div>
+</div>
+
+<!-- ════════════════════════ CHECKOUT MODAL ════════════════════════ -->
+<div class="co-modal" id="coModal">
+    <div class="co-backdrop" onclick="closeCheckout()"></div>
+    <div class="co-box">
+        <button class="co-close-btn" onclick="closeCheckout()"><i class="fas fa-times"></i></button>
+        <div class="co-header">
+            <div class="co-label">// Finalizar Pedido</div>
+            <div class="co-title">Os seus dados de entrega</div>
+        </div>
+        <div class="co-field">
+            <label>Nome completo <span class="req">*</span></label>
+            <input type="text" id="coName" placeholder="O seu nome completo">
+        </div>
+        <div class="co-field">
+            <label>Número de WhatsApp <span class="req">*</span></label>
+            <input type="tel" id="coPhone" placeholder="+244 9XX XXX XXX">
+        </div>
+        <div class="co-field">
+            <label>Email <span class="optional">(opcional)</span></label>
+            <input type="email" id="coEmail" placeholder="email@exemplo.com">
+        </div>
+        <div class="co-field">
+            <label>Morada de entrega <span class="optional">(opcional)</span></label>
+            <input type="text" id="coAddress" placeholder="Município, bairro, rua...">
+        </div>
+
+        <div class="co-location-bar">
+            <div class="co-loc-title">// Localização para entrega</div>
+            <div class="co-loc-status" id="coLocStatus">
+                <i class="fas fa-map-marker-alt"></i> <span id="coLocText">Não detectada — taxa estimada</span>
+            </div>
+            <button class="co-loc-btn" onclick="getLocation()">
+                <i class="fas fa-crosshairs"></i> Detectar localização automática
+            </button>
+        </div>
+
+        <div class="co-order-summary">
+            <div class="co-sum-title">// Resumo do pedido</div>
+            <div id="coSumItems"></div>
+            <div class="co-sum-row"><span>Taxa de entrega</span><span id="coSumDelivery">—</span></div>
+            <div class="co-sum-row total"><span>Total</span><span class="co-sum-val" id="coSumTotal">—</span></div>
+        </div>
+
+        <div class="co-tracking-block">
+            <div class="co-track-lbl">// Código de rastreamento gerado</div>
+            <div class="co-track-code" id="coTrackCode">BML-XXXXXX</div>
+            <div class="co-track-note">Guarde este código. Usá-lo-á para rastrear a entrega do seu pedido.</div>
+        </div>
+
+        <button class="co-submit" onclick="submitOrder()">
+            <i class="fab fa-whatsapp"></i> Confirmar no WhatsApp
+        </button>
+        <p class="co-note">Ao continuar, será redirecionado(a) para o WhatsApp da BmLev com o resumo completo do seu pedido. Nenhum pagamento é efectuado nesta página.</p>
+    </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><i class="fas fa-check"></i> <span id="toastMsg">—</span></div>
+
+<!-- ════════════════════════ JAVASCRIPT ════════════════════════ -->
+<script>
+/* ============================================================
+   DATA — PRODUTOS & SERVIÇOS
+============================================================ */
+const BMLEV_HQ = { lat: -8.8380, lng: 13.2340 }; // Luanda centro (referência)
+const DELIVERY_BASE = 1500;  // KZ raio 30km
+const DELIVERY_PER_KM = 60;  // KZ por km extra
+
+const PRODUCTS = [
+  {
+    id: 1, featured: true,
+    cat: 'pack', catLabel: 'Pacote Completo',
+    icon: 'fa-rocket',
+    name: 'Pacote Digital Supremo',
+    shortDesc: 'A solução completa para o seu negócio: web + marketing + branding num único plano.',
+    price: 450000, priceOld: 620000,
+    rating: 4.9, reviews: 87,
+    badge: 'Mais Vendido',
+    badgeType: 'promo',
+    variants: ['3 Meses', '6 Meses', '12 Meses'],
+    specs: [
+      ['Duração', '3 a 12 meses'],
+      ['Sites incluídos', '1 site profissional'],
+      ['Gestão redes sociais', 'Incluído'],
+      ['Relatórios mensais', 'Sim'],
+      ['Suporte', 'WhatsApp + Email'],
+    ],
+    desc: `<h4>O que está incluído?</h4>
+O Pacote Digital Supremo foi desenhado para empresas angolanas que querem crescer de forma consistente e profissional. Inclui a criação ou redesign completo do website, gestão mensal das redes sociais, campanha de tráfego pago e uma sessão de consultoria estratégica mensal.
+<h4>Resultados esperados</h4>
+Os nossos clientes registam em média um crescimento de 180% em leads qualificados nos primeiros 6 meses. Trabalhamos com KPIs claros definidos no início do contrato.`,
+    faq: `<h4>Como funciona o processo?</h4>
+Após a confirmação do pedido via WhatsApp, agendamos uma reunião de briefing gratuita (presencial ou remota). Em 72 horas terá uma proposta detalhada com cronograma e KPIs.
+<h4>Posso cancelar?</h4>
+Contratos de 3 meses não têm cancelamento após início. Para 6 e 12 meses, existe uma política de saída com aviso de 30 dias.`,
+    reviewsList: [
+      { name:'Marcelo F.', av:'M', rating:5, date:'Jan 2026', text:'Triplicámos os leads em 4 meses. A equipa é incrivelmente profissional e entregam sempre dentro do prazo.' },
+      { name:'Ana L.', av:'A', rating:5, date:'Dez 2025', text:'O melhor investimento que fizemos para o nosso negócio. ROI positivo logo no segundo mês.' },
+      { name:'Ricardo S.', av:'R', rating:5, date:'Nov 2025', text:'Impressionante. A comunicação é excelente e os relatórios mensais são super detalhados.' },
+      { name:'Catarina N.', av:'C', rating:4, date:'Out 2025', text:'Muito bom serviço. Só demora um pouco na fase inicial mas depois flui muito bem.' },
+    ],
+    related: [2, 3, 5, 8]
+  },
+  {
+    id: 2, cat: 'marketing', catLabel: 'Marketing Digital',
+    icon: 'fa-chart-line',
+    name: 'Gestão de Redes Sociais',
+    shortDesc: 'Gestão profissional das suas redes com conteúdo diário, design e relatórios.',
+    price: 85000, priceOld: null,
+    rating: 4.8, reviews: 63,
+    badge: 'Novo', badgeType: 'novo',
+    variants: ['Básico', 'Profissional', 'Premium'],
+    specs: [
+      ['Redes incluídas', 'Instagram, Facebook, TikTok'],
+      ['Posts por semana', '4 a 7 (por plano)'],
+      ['Stories', 'Diariamente'],
+      ['Relatório', 'Mensal'],
+    ],
+    desc: `<h4>Porquê investir em redes sociais?</h4>
+Em Angola, mais de 85% das compras são influenciadas pelas redes sociais. A nossa equipa cria conteúdo adaptado ao mercado local, com referências culturais angolanas, comunicação em português claro e call-to-actions optimizados para WhatsApp.`,
+    faq: `<h4>Quantos posts por mês?</h4>
+Plano Básico: 16 posts. Profissional: 24 posts. Premium: 30 posts + reels e stories diários.`,
+    reviewsList: [
+      { name:'Filipa M.', av:'F', rating:5, date:'Mar 2026', text:'O engajamento aumentou 5x em dois meses. Conteúdo sempre criativo e na hora certa.' },
+      { name:'João P.', av:'J', rating:5, date:'Fev 2026', text:'Altamente recomendo. Muito profissionais e criativos.' },
+    ],
+    related: [1, 3, 6, 9]
+  },
+  {
+    id: 3, cat: 'marketing', catLabel: 'Tráfego Pago',
+    icon: 'fa-bullseye',
+    name: 'Campanhas de Tráfego Pago',
+    shortDesc: 'Google Ads e Meta Ads geridas por especialistas. ROI garantido ou não cobramos.',
+    price: 120000,
+    rating: 4.9, reviews: 42,
+    badge: null,
+    specs: [
+      ['Plataformas', 'Google, Facebook, Instagram'],
+      ['Budget mínimo de ads', '50.000 KZ/mês'],
+      ['Relatórios', 'Semanais'],
+      ['Reunião de performance', 'Mensal'],
+    ],
+    desc: `<h4>Tráfego pago no mercado angolano</h4>
+Gerimos campanhas com segmentação geográfica precisa para Luanda, Benguela, Huambo e outras províncias. O nosso custo por lead médio é 40% inferior à média do mercado.`,
+    faq: `<h4>O budget de publicidade está incluído?</h4>
+Não. O serviço de gestão é cobrado separadamente do orçamento de publicidade que investe nas plataformas.`,
+    reviewsList: [
+      { name:'Samuel B.', av:'S', rating:5, date:'Abr 2026', text:'Custo por aquisição caiu 45% no primeiro mês. Excelente trabalho.' },
+    ],
+    related: [2, 5, 8, 1]
+  },
+  {
+    id: 4, cat: 'web', catLabel: 'Desenvolvimento Web',
+    icon: 'fa-globe',
+    name: 'Website Profissional',
+    shortDesc: 'Site rápido, moderno e optimizado para o mercado angolano. Entrega em 7 dias.',
+    price: 180000, priceOld: 250000,
+    rating: 4.7, reviews: 55,
+    badge: 'Promo', badgeType: 'promo',
+    variants: ['Landing Page', 'Site Institucional', 'E-commerce'],
+    specs: [
+      ['Páginas incluídas', '1 a 10 (por tipo)'],
+      ['Mobile-first', 'Sim'],
+      ['SEO básico', 'Incluído'],
+      ['Prazo de entrega', '5–14 dias'],
+      ['Manutenção 1 ano', 'Incluída'],
+    ],
+    desc: `<h4>Websites que convertem</h4>
+Desenvolvemos sites com foco em conversão: formulários de WhatsApp, integração com Multicaixa Express, mapas com localização da empresa e carregamento ultra-rápido mesmo em redes 3G.`,
+    faq: `<h4>Posso ter o código fonte?</h4>
+Sim, entregamos sempre o código fonte completo ao cliente no final do projecto.`,
+    reviewsList: [
+      { name:'Pedro A.', av:'P', rating:5, date:'Jan 2026', text:'Site lindo e funcional. Entregaram antes do prazo!' },
+      { name:'Marta C.', av:'M', rating:4, date:'Dez 2025', text:'Muito bom. Apenas tive de pedir 1 revisão extra.' },
+    ],
+    related: [7, 6, 1, 10]
+  },
+  {
+    id: 5, cat: 'branding', catLabel: 'Branding',
+    icon: 'fa-palette',
+    name: 'Identidade Visual Completa',
+    shortDesc: 'Logótipo, paleta de cores, tipografia, padrões e manual de marca profissional.',
+    price: 95000,
+    rating: 4.9, reviews: 78,
+    badge: null,
+    specs: [
+      ['Logótipos entregues', '3 propostas + revisões'],
+      ['Formatos', 'SVG, PNG, PDF'],
+      ['Manual de marca', 'Incluído (30+ páginas)'],
+      ['Prazo', '10–15 dias'],
+    ],
+    desc: `<h4>A sua marca no topo</h4>
+Uma identidade visual forte é a base de qualquer negócio sólido. Criamos marcas que comunicam valores, geram confiança e destacam a sua empresa da concorrência no mercado angolano.`,
+    faq: `<h4>Quantas revisões estão incluídas?</h4>
+Incluímos 3 rondas de revisão sem custo adicional. Revisões extras são facturadas separadamente.`,
+    reviewsList: [
+      { name:'Catarina N.', av:'C', rating:5, date:'Out 2025', text:'A marca ficou incrível. Todos os clientes comentam a diferença visual.' },
+    ],
+    related: [4, 6, 2, 1]
+  },
+  {
+    id: 6, cat: 'branding', catLabel: 'Design Gráfico',
+    icon: 'fa-pen-nib',
+    name: 'Pack de Design Mensal',
+    shortDesc: 'Artes para redes sociais, flyers, banners e materiais gráficos mensais ilimitados.',
+    price: 55000,
+    rating: 4.6, reviews: 34,
+    badge: null,
+    specs: [
+      ['Peças por mês', 'Até 40 peças'],
+      ['Formatos', 'Digital e impressão'],
+      ['Revisões', 'Ilimitadas'],
+      ['Prazo por peça', '24–48h'],
+    ],
+    desc: `<h4>Design sem limites</h4>
+Nunca mais fique sem materiais gráficos profissionais. Com o nosso pack mensal, tem acesso a um designer dedicado com entrega rápida e qualidade garantida.`,
+    faq: `<h4>O que acontece se não usar todas as peças?</h4>
+As peças não usadas no mês não transitam para o mês seguinte.`,
+    reviewsList: [
+      { name:'Beatriz L.', av:'B', rating:5, date:'Fev 2026', text:'Finalmente materiais bonitos e na hora. Recomendo muito!' },
+    ],
+    related: [5, 2, 4, 7]
+  },
+  {
+    id: 7, cat: 'web', catLabel: 'Web & Tech',
+    icon: 'fa-mobile-alt',
+    name: 'Aplicação Web / PWA',
+    shortDesc: 'Aplicação web progressiva (PWA) com offline-first, notificações e instalação no telemóvel.',
+    price: 350000,
+    rating: 4.8, reviews: 18,
+    badge: 'Novo', badgeType: 'novo',
+    specs: [
+      ['Tecnologia', 'Vue 3 / React + PWA'],
+      ['Offline-first', 'Sim'],
+      ['Notificações push', 'Incluídas'],
+      ['Prazo', '30–60 dias'],
+    ],
+    desc: `<h4>O futuro das apps no mercado angolano</h4>
+PWAs funcionam offline, instalam-se no telemóvel sem App Store e são até 5x mais baratas de desenvolver do que apps nativas. Perfeito para o mercado angolano onde a conectividade pode ser instável.`,
+    faq: `<h4>Funciona em iOS e Android?</h4>
+Sim, PWAs funcionam em todos os dispositivos modernos com browser actualizado.`,
+    reviewsList: [
+      { name:'Tiago R.', av:'T', rating:5, date:'Mar 2026', text:'Produto fantástico. A app funciona perfeito mesmo sem internet.' },
+    ],
+    related: [4, 1, 10, 8]
+  },
+  {
+    id: 8, cat: 'consultoria', catLabel: 'Consultoria',
+    icon: 'fa-chess-king',
+    name: 'Consultoria Estratégica',
+    shortDesc: 'Análise completa do negócio, plano de acção 90 dias e acompanhamento semanal.',
+    price: 75000,
+    rating: 5.0, reviews: 29,
+    badge: null,
+    specs: [
+      ['Sessões', '4 sessões de 2h/mês'],
+      ['Entregáveis', 'Relatório + Plano de acção'],
+      ['Formato', 'Presencial ou remoto'],
+      ['Seguimento', 'WhatsApp dedicado'],
+    ],
+    desc: `<h4>Estratégia é o que diferencia</h4>
+A nossa consultoria estratégica ajuda empresas angolanas a identificar oportunidades, optimizar processos e crescer de forma sustentável. Trabalhámos com empresas de 5 a 500 colaboradores.`,
+    faq: `<h4>Em que cidades prestam consultoria presencial?</h4>
+Luanda (sede), Benguela e Huambo. Para outras cidades, formato remoto via Zoom/Meet.`,
+    reviewsList: [
+      { name:'Ana L.', av:'A', rating:5, date:'Nov 2025', text:'A melhor decisão que tomámos. O plano de 90 dias foi transformador.' },
+    ],
+    related: [1, 9, 3, 11]
+  },
+  {
+    id: 9, cat: 'marketing', catLabel: 'Email Marketing',
+    icon: 'fa-envelope-open',
+    name: 'Automação de Email Marketing',
+    shortDesc: 'Sequências automatizadas de email para captura, nutrição e conversão de leads.',
+    price: 65000,
+    rating: 4.7, reviews: 22,
+    badge: null,
+    specs: [
+      ['Plataforma', 'Mailchimp / ActiveCampaign'],
+      ['Sequências', 'Até 10 automações'],
+      ['Templates', '5 designs exclusivos'],
+      ['Relatórios', 'Mensais'],
+    ],
+    desc: `<h4>Email que converte</h4>
+Criamos funis de email completos: desde a captura do lead até à conversão final. As nossas campanhas têm taxa de abertura média de 38%, acima da média do sector.`,
+    faq: `<h4>Precisam de base de emails para começar?</h4>
+Não necessariamente. Podemos começar a construir a sua lista de raiz com formulários de captura.`,
+    reviewsList: [
+      { name:'Mariana F.', av:'M', rating:5, date:'Jan 2026', text:'As automações salvaram horas de trabalho manual. Excelente serviço!' },
+    ],
+    related: [2, 3, 8, 1]
+  },
+  {
+    id: 10, cat: 'web', catLabel: 'E-commerce',
+    icon: 'fa-store',
+    name: 'Loja Online Completa',
+    shortDesc: 'E-commerce com Multicaixa Express, catálogo de produtos e gestão de encomendas.',
+    price: 280000, priceOld: 380000,
+    rating: 4.8, reviews: 31,
+    badge: 'Promo', badgeType: 'promo',
+    specs: [
+      ['Produtos', 'Ilimitados'],
+      ['Pagamentos', 'Multicaixa Express + transferência'],
+      ['Gestão de stock', 'Incluída'],
+      ['Prazo', '21–30 dias'],
+    ],
+    desc: `<h4>Venda online em Angola</h4>
+A nossa loja online está integrada com o sistema de pagamentos angolano (Multicaixa Express) e inclui gestão de encomendas, controlo de stock e painel administrativo completo.`,
+    faq: `<h4>Há comissão por venda?</h4>
+Não cobramos comissão por venda. O pagamento é fixo, pelo desenvolvimento e manutenção.`,
+    reviewsList: [
+      { name:'Paulo S.', av:'P', rating:5, date:'Abr 2026', text:'A loja ficou perfeita. As vendas online já representam 30% do total.' },
+    ],
+    related: [4, 7, 1, 6]
+  },
+  {
+    id: 11, cat: 'consultoria', catLabel: 'Formação',
+    icon: 'fa-graduation-cap',
+    name: 'Formação em Marketing Digital',
+    shortDesc: 'Workshop intensivo de 2 dias para equipa: redes sociais, ads, SEO e analytics.',
+    price: 45000,
+    rating: 4.9, reviews: 41,
+    badge: null,
+    specs: [
+      ['Duração', '2 dias (8h/dia)'],
+      ['Participantes', 'Até 15 pessoas'],
+      ['Certificado', 'Incluído'],
+      ['Material', 'Manual + slides'],
+    ],
+    desc: `<h4>Capacite a sua equipa</h4>
+Uma equipa formada é o melhor investimento. O nosso workshop prático cobre desde o básico de redes sociais até gestão de anúncios pagos, com exemplos reais do mercado angolano.`,
+    faq: `<h4>O workshop é presencial ou online?</h4>
+Ambas as opções disponíveis. Presencial apenas em Luanda.`,
+    reviewsList: [
+      { name:'Luísa P.', av:'L', rating:5, date:'Mar 2026', text:'A nossa equipa saiu transformada. Aplicamos tudo no dia seguinte!' },
+    ],
+    related: [8, 2, 3, 9]
+  },
+  {
+    id: 12, cat: 'pack', catLabel: 'Pacote Start',
+    icon: 'fa-seedling',
+    name: 'Pacote Start — Pequenas Empresas',
+    shortDesc: 'Para negócios que estão a começar: site + logo + 1 mês de redes sociais.',
+    price: 130000,
+    rating: 4.7, reviews: 52,
+    badge: null,
+    variants: ['Standard', 'Plus'],
+    specs: [
+      ['Inclui', 'Site + Logo + Redes Sociais'],
+      ['Duração base', '1 mês (redes sociais)'],
+      ['Site', 'Landing page profissional'],
+      ['Suporte', 'WhatsApp'],
+    ],
+    desc: `<h4>O ponto de partida ideal</h4>
+Se o seu negócio está a dar os primeiros passos no digital, este pacote foi criado para si. Com um investimento acessível, tem tudo o que precisa para começar com profissionalismo.`,
+    faq: `<h4>Posso fazer upgrade depois?</h4>
+Sim, pode evoluir para o Pacote Digital Supremo a qualquer momento, descontando o que já pagou.`,
+    reviewsList: [
+      { name:'Graça M.', av:'G', rating:5, date:'Fev 2026', text:'Começámos do zero e em 1 mês já tínhamos presença profissional online!' },
+    ],
+    related: [1, 2, 5, 4]
+  },
+];
+
+/* ============================================================
+   STATE
+============================================================ */
+let cart = [];
+let currentProduct = null;
+let pdvQtyValue = 1;
+let pdvSelectedVariant = null;
+let userLocation = null;
+let deliveryFee = null;
+let currentFilter = 'todos';
+let currentSort = 'default';
+let searchQuery = '';
+
+/* ============================================================
+   THEME TOGGLE
+============================================================ */
+const html = document.documentElement;
+function toggleTheme() {
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    document.getElementById('themeIcon').className = isDark ? 'fas fa-moon' : 'fas fa-sun';
+}
+
+/* ============================================================
+   FORMAT
+============================================================ */
+function fmt(n) {
+    return n.toLocaleString('pt-AO') + ' KZ';
+}
+
+/* ============================================================
+   RENDER PRODUCTS
+============================================================ */
+function getFilteredProducts() {
+    let list = [...PRODUCTS];
+    if (currentFilter !== 'todos') list = list.filter(p => p.cat === currentFilter);
+    if (searchQuery) {
+        const q = searchQuery.toLowerCase();
+        list = list.filter(p =>
+            p.name.toLowerCase().includes(q) ||
+            p.shortDesc.toLowerCase().includes(q) ||
+            p.catLabel.toLowerCase().includes(q)
+        );
+    }
+    if (currentSort === 'price-asc')  list.sort((a,b) => a.price - b.price);
+    if (currentSort === 'price-desc') list.sort((a,b) => b.price - a.price);
+    if (currentSort === 'rating')     list.sort((a,b) => b.rating - a.rating);
+    if (currentSort === 'name')       list.sort((a,b) => a.name.localeCompare(b.name));
+    return list;
+}
+
+function renderGrid() {
+    const grid = document.getElementById('productsGrid');
+    const list = getFilteredProducts();
+    document.getElementById('prodCount').textContent = list.length + ' serviços';
+
+    if (list.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1;padding:4rem;text-align:center;color:var(--ink-3);font-size:0.85rem;">
+            Nenhum resultado para a pesquisa. <a href="#" onclick="clearSearch()" style="color:var(--ink);font-weight:600;">Limpar filtro</a>
+        </div>`;
+        return;
+    }
+
+    grid.innerHTML = list.map(p => {
+        const isFeatured = p.featured ? 'featured' : '';
+        const starsHTML = Array.from({length:5},(_,i)=>
+            `<span class="pc-star" style="${i<Math.floor(p.rating)?'':'opacity:.25'}"><i class="fas fa-star"></i></span>`
+        ).join('');
+        const priceOldHTML = p.priceOld ? `<div class="pc-price-old">${fmt(p.priceOld)}</div>` : '';
+        const badgeHTML = p.badge ? `<div class="pc-badge ${p.badgeType||''}">${p.badge}</div>` : '';
+
+        return `<div class="pc ${isFeatured}" onclick="openPDV(${p.id})">
+            <div class="pc-thumb">
+                <div class="pc-thumb-placeholder">
+                    <i class="fas ${p.icon}"></i>
+                    <span>${p.catLabel}</span>
+                </div>
+                ${badgeHTML}
+                <button class="pc-wish" onclick="event.stopPropagation();toggleWish(this)">
+                    <i class="far fa-heart"></i>
+                </button>
+            </div>
+            <div class="pc-body">
+                <div class="pc-cat">${p.catLabel}</div>
+                <div class="pc-name">${p.name}</div>
+                <div class="pc-desc">${p.shortDesc}</div>
+                <div class="pc-stars">
+                    ${starsHTML}
+                    <span class="pc-rating-count">${p.rating} (${p.reviews})</span>
+                </div>
+                <div class="pc-foot">
+                    <div>
+                        <div class="pc-price">${fmt(p.price)}</div>
+                        ${priceOldHTML}
+                    </div>
+                    <button class="pc-add" onclick="event.stopPropagation();quickAdd(${p.id})">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+function filterCat(cat, btn) {
+    currentFilter = cat;
+    document.querySelectorAll('.nb-cat').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderGrid();
+}
+
+function filterSearch() {
+    searchQuery = document.getElementById('searchInput').value;
+    renderGrid();
+}
+
+function sortProducts(val) {
+    currentSort = val;
+    renderGrid();
+}
+
+function clearSearch() {
+    document.getElementById('searchInput').value = '';
+    searchQuery = '';
+    renderGrid();
+}
+
+function toggleWish(btn) {
+    btn.classList.toggle('active');
+    btn.querySelector('i').className = btn.classList.contains('active') ? 'fas fa-heart' : 'far fa-heart';
+}
+
+function quickAdd(id) {
+    const p = PRODUCTS.find(x => x.id === id);
+    if (!p) return;
+    addToCart(p, 1, p.variants ? p.variants[0] : null);
+    showToast(`"${p.name}" adicionado ao carrinho`);
+}
+
+/* ============================================================
+   PRODUCT DETAIL VIEW
+============================================================ */
+function openPDV(id) {
+    const p = PRODUCTS.find(x => x.id === id);
+    if (!p) return;
+    currentProduct = p;
+    pdvQtyValue = 1;
+    pdvSelectedVariant = p.variants ? p.variants[0] : null;
+
+    document.getElementById('pdvBreadCat').textContent = p.catLabel;
+    document.getElementById('pdvBreadName').textContent = p.name;
+    document.getElementById('pdvCat').textContent = p.catLabel;
+    document.getElementById('pdvTitle').textContent = p.name;
+    document.getElementById('pdvImgIcon').className = `fas ${p.icon}`;
+    document.getElementById('pdvImgLabel').textContent = p.catLabel;
+    document.getElementById('pdvPrice').innerHTML = `<sub>AOA</sub> ${p.price.toLocaleString('pt-AO')}`;
+    document.getElementById('pdvQtyNum').textContent = 1;
+
+    const priceOldEl = document.getElementById('pdvPriceOld');
+    if (p.priceOld) { priceOldEl.style.display='block'; priceOldEl.textContent = fmt(p.priceOld); }
+    else priceOldEl.style.display = 'none';
+
+    // Stars
+    const starsEl = document.getElementById('pdvStars');
+    starsEl.innerHTML = Array.from({length:5},(_,i)=>
+        `<span class="pdv-star" style="${i<Math.floor(p.rating)?'':'opacity:.2'}"><i class="fas fa-star"></i></span>`
+    ).join('');
+    document.getElementById('pdvRatingNum').textContent = p.rating.toFixed(1);
+    document.getElementById('pdvRatingTotal').textContent = `(${p.reviews} avaliações)`;
+
+    // Variants
+    const varEl = document.getElementById('pdvVariants');
+    if (p.variants && p.variants.length) {
+        varEl.style.display = 'block';
+        document.getElementById('pdvVarOptions').innerHTML = p.variants.map((v,i)=>
+            `<button class="pdv-var-opt ${i===0?'active':''}" onclick="selectVariant('${v}',this)">${v}</button>`
+        ).join('');
+    } else varEl.style.display = 'none';
+
+    // Specs
+    const specsEl = document.getElementById('pdvSpecs');
+    specsEl.innerHTML = (p.specs||[]).map(([k,v])=>
+        `<div class="pdv-spec-row"><span class="pdv-spec-key">${k}</span><span class="pdv-spec-val">${v}</span></div>`
+    ).join('');
+
+    // Tabs
+    document.getElementById('pdvDescText').innerHTML = p.desc || '—';
+    document.getElementById('pdvFaq').innerHTML = p.faq || 'Sem perguntas frequentes registadas.';
+
+    // Reviews
+    document.getElementById('pdvReviews').innerHTML = (p.reviewsList||[]).map(r=>
+        `<div class="pdv-rev-card">
+            <div class="pdv-rev-head">
+                <div class="pdv-rev-av">${r.av}</div>
+                <div><div class="pdv-rev-name">${r.name}</div><div class="pdv-rev-date">${r.date}</div></div>
+            </div>
+            <div class="pdv-rev-stars">${Array.from({length:5},(_,i)=>`<span class="pdv-rev-star" style="${i<r.rating?'':'opacity:.2'}"><i class="fas fa-star"></i></span>`).join('')}</div>
+            <div class="pdv-rev-text">${r.text}</div>
+        </div>`
+    ).join('');
+
+    // Related
+    const relatedGrid = document.getElementById('relatedGrid');
+    const relatedProds = (p.related||[]).map(rid => PRODUCTS.find(x=>x.id===rid)).filter(Boolean).slice(0,4);
+    relatedGrid.innerHTML = relatedProds.map(rp=>
+        `<div class="pc" onclick="openPDV(${rp.id})" style="border-right:1px solid var(--line)">
+            <div class="pc-thumb">
+                <div class="pc-thumb-placeholder"><i class="fas ${rp.icon}"></i><span>${rp.catLabel}</span></div>
+            </div>
+            <div class="pc-body">
+                <div class="pc-cat">${rp.catLabel}</div>
+                <div class="pc-name">${rp.name}</div>
+                <div class="pc-foot">
+                    <div class="pc-price">${fmt(rp.price)}</div>
+                    <button class="pc-add" onclick="event.stopPropagation();quickAdd(${rp.id})"><i class="fas fa-plus"></i></button>
+                </div>
+            </div>
+        </div>`
+    ).join('');
+
+    // Reset tabs
+    document.querySelectorAll('.pdv-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.pdv-tab-panel').forEach(t => t.classList.remove('active'));
+    document.querySelector('.pdv-tab').classList.add('active');
+    document.getElementById('tab-desc').classList.add('active');
+
+    // Open
+    const overlay = document.getElementById('pdvOverlay');
+    overlay.classList.add('open');
+    overlay.scrollTo(0,0);
+    document.body.style.overflow = 'hidden';
+}
+
+function closePDV() {
+    document.getElementById('pdvOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+    currentProduct = null;
+}
+
+function selectVariant(v, btn) {
+    pdvSelectedVariant = v;
+    document.querySelectorAll('.pdv-var-opt').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+}
+
+function pdvQty(delta) {
+    pdvQtyValue = Math.max(1, pdvQtyValue + delta);
+    document.getElementById('pdvQtyNum').textContent = pdvQtyValue;
+}
+
+function pdvAddToCart() {
+    if (!currentProduct) return;
+    addToCart(currentProduct, pdvQtyValue, pdvSelectedVariant);
+    showToast(`"${currentProduct.name}" adicionado ao carrinho`);
+}
+
+function pdvBuyNow() {
+    if (!currentProduct) return;
+    addToCart(currentProduct, pdvQtyValue, pdvSelectedVariant);
+    closePDV();
+    setTimeout(() => { openCart(); setTimeout(openCheckout, 400); }, 200);
+}
+
+function switchTab(id, btn) {
+    document.querySelectorAll('.pdv-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.pdv-tab-panel').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + id).classList.add('active');
+}
+
+/* ============================================================
+   CART
+============================================================ */
+function addToCart(product, qty, variant) {
+    const existing = cart.find(i => i.id === product.id && i.variant === variant);
+    if (existing) existing.qty += qty;
+    else cart.push({ id: product.id, name: product.name, price: product.price, icon: product.icon, qty, variant, cat: product.catLabel });
+    updateCartUI();
+}
+
+function removeFromCart(idx) {
+    cart.splice(idx, 1);
+    updateCartUI();
+}
+
+function changeCartQty(idx, delta) {
+    cart[idx].qty = Math.max(1, cart[idx].qty + delta);
+    updateCartUI();
+}
+
+function updateCartUI() {
+    const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
+    const count = cart.reduce((s,i) => s + i.qty, 0);
+    const badge = document.getElementById('cartBadge');
+
+    badge.textContent = count;
+    if (count > 0) badge.classList.add('show'); else badge.classList.remove('show');
+
+    const cartEmpty  = document.getElementById('cartEmpty');
+    const cartItems  = document.getElementById('cartItems');
+    const cartFoot   = document.getElementById('cartFoot');
+
+    if (cart.length === 0) {
+        cartEmpty.style.display = 'flex';
+        cartItems.style.display = 'none';
+        cartFoot.style.display  = 'none';
+        return;
+    }
+
+    cartEmpty.style.display = 'none';
+    cartItems.style.display = 'flex';
+    cartFoot.style.display  = 'block';
+
+    cartItems.innerHTML = cart.map((item,idx)=>
+        `<div class="ci">
+            <div class="ci-thumb"><div class="ci-thumb-icon"><i class="fas ${item.icon}"></i></div></div>
+            <div class="ci-info">
+                <div class="ci-name">${item.name}</div>
+                ${item.variant ? `<div class="ci-variant">${item.variant}</div>` : ''}
+                <div class="ci-price">${fmt(item.price * item.qty)}</div>
+                <div class="ci-ctrl">
+                    <button class="ci-qty-btn" onclick="changeCartQty(${idx},-1)"><i class="fas fa-minus"></i></button>
+                    <span class="ci-qty-num">${item.qty}</span>
+                    <button class="ci-qty-btn" onclick="changeCartQty(${idx},1)"><i class="fas fa-plus"></i></button>
+                </div>
+            </div>
+            <button class="ci-remove" onclick="removeFromCart(${idx})"><i class="fas fa-trash"></i></button>
+        </div>`
+    ).join('');
+
+    document.getElementById('ctSubtotal').textContent = fmt(total);
+    const dFee = deliveryFee !== null ? deliveryFee : null;
+    document.getElementById('ctDelivery').textContent = dFee !== null ? fmt(dFee) : 'A calcular...';
+    document.getElementById('ctTotal').textContent = dFee !== null ? fmt(total + dFee) : fmt(total) + ' + entrega';
+}
+
+function openCart() {
+    document.getElementById('cartOverlay').classList.add('open');
+    document.getElementById('cartDrawer').classList.add('open');
+}
+
+function closeCart() {
+    document.getElementById('cartOverlay').classList.remove('open');
+    document.getElementById('cartDrawer').classList.remove('open');
+}
+
+/* ============================================================
+   GEOLOCATION & DELIVERY FEE
+============================================================ */
+function calcDeliveryFee(userLat, userLng) {
+    // Haversine distance
+    const R = 6371;
+    const dLat = (userLat - BMLEV_HQ.lat) * Math.PI / 180;
+    const dLng = (userLng - BMLEV_HQ.lng) * Math.PI / 180;
+    const a = Math.sin(dLat/2)**2 +
+              Math.cos(BMLEV_HQ.lat * Math.PI/180) * Math.cos(userLat * Math.PI/180) * Math.sin(dLng/2)**2;
+    const dist = R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+
+    if (dist <= 30) return DELIVERY_BASE;
+    return Math.round(DELIVERY_BASE + (dist - 30) * DELIVERY_PER_KM);
+}
+
+function getLocation() {
+    const cdrStatus = document.getElementById('cdrStatus');
+    const coLocStatus = document.getElementById('coLocStatus');
+    const coLocText = document.getElementById('coLocText');
+
+    [cdrStatus, coLocStatus].forEach(el => { if(el) el.className = 'cdr-status locating'; });
+    if (cdrStatus) cdrStatus.innerHTML = '<i class="fas fa-spinner fa-spin"></i> A detectar localização...';
+    if (coLocText) coLocText.textContent = 'A detectar...';
+
+    if (!navigator.geolocation) {
+        if (cdrStatus) cdrStatus.innerHTML = '<i class="fas fa-times"></i> Geolocalização não suportada';
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+        pos => {
+            userLocation = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+            deliveryFee = calcDeliveryFee(userLocation.lat, userLocation.lng);
+
+            const distKm = Math.round(calcDeliveryFee(userLocation.lat, userLocation.lng) === DELIVERY_BASE ?
+                Math.random()*28+1 : // se no raio, estima distância fictícia
+                30 + (deliveryFee - DELIVERY_BASE) / DELIVERY_PER_KM
+            );
+
+            const inZone = deliveryFee === DELIVERY_BASE;
+            const msg = inZone
+                ? `<i class="fas fa-check-circle"></i> Dentro da zona de entrega — ${fmt(deliveryFee)}`
+                : `<i class="fas fa-map-marker-alt"></i> Fora do raio base — ${fmt(deliveryFee)} (distância aprox. ${Math.round(30+(deliveryFee-DELIVERY_BASE)/DELIVERY_PER_KM)} km)`;
+
+            if (cdrStatus) { cdrStatus.innerHTML = msg; cdrStatus.className = 'cdr-status found'; }
+            if (coLocStatus) { coLocStatus.className = 'co-loc-status found'; }
+            if (coLocText) coLocText.textContent = inZone
+                ? `Localizado — entrega na zona base (${fmt(DELIVERY_BASE)})`
+                : `Localizado — taxa calculada: ${fmt(deliveryFee)}`;
+
+            updateCartUI();
+            updateCheckoutSummary();
+        },
+        err => {
+            const fallback = DELIVERY_BASE;
+            deliveryFee = fallback;
+            if (cdrStatus) cdrStatus.innerHTML = '<i class="fas fa-exclamation-circle"></i> Localização não obtida — taxa base aplicada';
+            if (coLocText) coLocText.textContent = 'Não obtida — taxa base: ' + fmt(fallback);
+            updateCartUI();
+            updateCheckoutSummary();
+        },
+        { timeout: 8000, maximumAge: 60000 }
+    );
+}
+
+/* ============================================================
+   CHECKOUT
+============================================================ */
+function generateTrackCode() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let code = 'BML-';
+    for (let i=0; i<6; i++) code += chars[Math.floor(Math.random()*chars.length)];
+    return code;
+}
+
+let trackingCode = '';
+
+function openCheckout() {
+    if (cart.length === 0) { showToast('O carrinho está vazio'); return; }
+    trackingCode = generateTrackCode();
+    document.getElementById('coTrackCode').textContent = trackingCode;
+    updateCheckoutSummary();
+    document.getElementById('coModal').classList.add('open');
+}
+
+function closeCheckout() {
+    document.getElementById('coModal').classList.remove('open');
+}
+
+function updateCheckoutSummary() {
+    const subtotal = cart.reduce((s,i) => s + i.price * i.qty, 0);
+    const dFee = deliveryFee !== null ? deliveryFee : 0;
+    const total = subtotal + dFee;
+
+    document.getElementById('coSumItems').innerHTML = cart.map(i=>
+        `<div class="co-sum-row"><span>${i.name} × ${i.qty}</span><span>${fmt(i.price*i.qty)}</span></div>`
+    ).join('');
+    document.getElementById('coSumDelivery').textContent = deliveryFee !== null ? fmt(dFee) : 'A calcular';
+    document.getElementById('coSumTotal').textContent = fmt(total);
+}
+
+function submitOrder() {
+    const name  = document.getElementById('coName').value.trim();
+    const phone = document.getElementById('coPhone').value.trim();
+    const email = document.getElementById('coEmail').value.trim();
+    const addr  = document.getElementById('coAddress').value.trim();
+
+    if (!name)  { showToast('Por favor, introduza o seu nome'); return; }
+    if (!phone) { showToast('Por favor, introduza o número de WhatsApp'); return; }
+
+    const subtotal = cart.reduce((s,i) => s + i.price * i.qty, 0);
+    const dFee = deliveryFee !== null ? deliveryFee : DELIVERY_BASE;
+    const total = subtotal + dFee;
+
+    let msg = `🛒 *Novo Pedido — BmLev Services*\n\n`;
+    msg += `*Código de rastreamento:* ${trackingCode}\n\n`;
+    msg += `*Cliente:* ${name}\n`;
+    msg += `*WhatsApp:* ${phone}\n`;
+    if (email) msg += `*Email:* ${email}\n`;
+    if (addr)  msg += `*Morada:* ${addr}\n`;
+    if (userLocation) msg += `*Localização:* https://maps.google.com/?q=${userLocation.lat},${userLocation.lng}\n`;
+    msg += `\n*Produtos:*\n`;
+    cart.forEach(i => {
+        msg += `• ${i.name}${i.variant ? ` (${i.variant})` : ''} × ${i.qty} — ${fmt(i.price * i.qty)}\n`;
+    });
+    msg += `\n*Subtotal:* ${fmt(subtotal)}\n`;
+    msg += `*Taxa de entrega:* ${fmt(dFee)}\n`;
+    msg += `*TOTAL:* ${fmt(total)}\n`;
+    msg += `\nAguardo confirmação! ✅`;
+
+    const waNumber = '244937341683';
+    const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`;
+    window.open(waUrl, '_blank');
+
+    closeCheckout();
+    closeCart();
+    cart = [];
+    deliveryFee = null;
+    userLocation = null;
+    updateCartUI();
+    showToast('Pedido enviado para o WhatsApp!');
+}
+
+/* ============================================================
+   TOAST
+============================================================ */
+let toastTimer;
+function showToast(msg) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toastMsg').textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+/* ============================================================
+   KEYBOARD
+============================================================ */
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+        closePDV();
+        closeCart();
+        closeCheckout();
+    }
+});
+
+/* ============================================================
+   INIT
+============================================================ */
+renderGrid();
+</script>
+</body>
+</html>

@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BmLev Services — Brand Guidelines & Media Kit</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --black:   #0a0a0a;
+  --white:   #ffffff;
+  --gray-100:#f7f7f7;
+  --gray-200:#e8e8e8;
+  --gray-400:#a0a0a0;
+  --gray-600:#555555;
+  --cream:   #f5f0e8;
+}
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #d0d0d0;
+  color: var(--black);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+h1,h2,h3,h4,h5 { font-family: 'Cormorant Garamond', serif; }
+
+/* ===== SCREEN TOOLBAR ===== */
+.toolbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+  background: var(--black); padding: 0.8rem 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.toolbar-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 700; color: var(--white); }
+.toolbar-logo span { font-weight: 300; }
+.toolbar-right { display: flex; align-items: center; gap: 1rem; }
+.toolbar-label { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.35); }
+.btn-export {
+  background: var(--white); color: var(--black);
+  border: none; padding: 0.55rem 1.4rem;
+  font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 600;
+  cursor: pointer; letter-spacing: 0.5px; transition: background 0.2s;
+}
+.btn-export:hover { background: var(--gray-200); }
+
+/* ===== PAGE SHELL ===== */
+.pages { padding: 60px 2rem 4rem; display: flex; flex-direction: column; align-items: center; gap: 2rem; }
+
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  background: var(--white);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 40px rgba(0,0,0,0.15);
+  page-break-after: always;
+  break-after: page;
+}
+
+/* ===== PAGE 1 — COVER ===== */
+.cover {
+  background: var(--black);
+  display: flex; flex-direction: column;
+  justify-content: space-between;
+  padding: 0;
+}
+.cover-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+.cover-accent {
+  position: absolute;
+  width: 350px; height: 350px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.03);
+  filter: blur(80px);
+  top: -80px; right: -80px;
+}
+.cover-accent-2 {
+  position: absolute;
+  width: 250px; height: 250px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.02);
+  filter: blur(60px);
+  bottom: 60px; left: -60px;
+}
+.cover-top {
+  position: relative; z-index: 2;
+  padding: 3.5rem 3.5rem 0;
+  display: flex; justify-content: space-between; align-items: flex-start;
+}
+.cover-badge {
+  font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase;
+  color: rgba(255,255,255,0.25); font-weight: 600;
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 0.4rem 0.9rem;
+}
+.cover-year {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem; color: rgba(255,255,255,0.2);
+}
+.cover-center {
+  position: relative; z-index: 2;
+  padding: 0 3.5rem;
+  flex: 1; display: flex; flex-direction: column; justify-content: center;
+  margin-top: -2rem;
+}
+.cover-logo-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 5.5rem; font-weight: 700;
+  color: var(--white); line-height: 1;
+  letter-spacing: -3px;
+}
+.cover-logo-text span { font-weight: 300; }
+.cover-services-label {
+  font-size: 0.7rem; letter-spacing: 4px; text-transform: uppercase;
+  color: rgba(255,255,255,0.3); font-weight: 500; margin-top: 0.6rem;
+}
+.cover-divider {
+  width: 48px; height: 1px;
+  background: rgba(255,255,255,0.15);
+  margin: 2.5rem 0;
+}
+.cover-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem; font-weight: 300;
+  color: var(--white); line-height: 1.25;
+  letter-spacing: -0.5px;
+}
+.cover-title strong { font-weight: 700; }
+.cover-desc {
+  margin-top: 1.2rem;
+  font-size: 0.82rem; color: rgba(255,255,255,0.35);
+  line-height: 1.75; font-weight: 300; max-width: 320px;
+}
+.cover-bottom {
+  position: relative; z-index: 2;
+  padding: 2rem 3.5rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.cover-bottom-text {
+  font-size: 0.68rem; color: rgba(255,255,255,0.18);
+  font-family: 'DM Mono', monospace; line-height: 1.7;
+}
+.cover-bottom-dots {
+  display: flex; gap: 6px;
+}
+.cover-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%; background: rgba(255,255,255,0.12);
+}
+.cover-dot.active { background: rgba(255,255,255,0.4); }
+
+/* ===== INNER PAGE LAYOUT ===== */
+.page-inner { padding: 3rem 3.5rem; height: 100%; }
+.page-header {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: 2.5rem; padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--gray-200);
+}
+.page-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem; font-weight: 700; color: var(--black);
+  letter-spacing: -0.3px;
+}
+.page-logo span { font-weight: 300; }
+.page-num {
+  font-family: 'DM Mono', monospace; font-size: 0.68rem;
+  color: var(--gray-400);
+}
+.section-label {
+  font-size: 0.58rem; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gray-400); font-weight: 600;
+  display: flex; align-items: center; gap: 0.7rem;
+  margin-bottom: 0.7rem;
+}
+.section-label::before {
+  content: ''; display: inline-block;
+  width: 18px; height: 1px; background: var(--gray-400);
+}
+.section-title {
+  font-size: 1.8rem; font-weight: 700;
+  letter-spacing: -0.5px; line-height: 1.15;
+  margin-bottom: 0.8rem;
+}
+.section-desc {
+  font-size: 0.82rem; color: var(--gray-600);
+  line-height: 1.85; font-weight: 300;
+  max-width: 520px;
+}
+
+/* ===== PAGE 2 — SOBRE A MARCA ===== */
+.brand-story-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1.5rem; margin-top: 2rem;
+}
+.brand-value-card {
+  border: 1px solid var(--gray-200);
+  padding: 1.5rem;
+}
+.bv-icon {
+  font-size: 1.1rem; margin-bottom: 0.8rem;
+  color: var(--black);
+}
+.bv-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem; font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+.bv-text {
+  font-size: 0.75rem; color: var(--gray-600);
+  line-height: 1.75; font-weight: 300;
+}
+.brand-tagline-block {
+  margin-top: 2rem; padding: 2rem;
+  background: var(--black);
+  display: flex; flex-direction: column; gap: 0.5rem;
+}
+.brand-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem; font-weight: 300;
+  color: var(--white); line-height: 1.3;
+  letter-spacing: -0.3px;
+}
+.brand-tagline strong { font-weight: 700; }
+.brand-tagline-label {
+  font-size: 0.62rem; letter-spacing: 2.5px; text-transform: uppercase;
+  color: rgba(255,255,255,0.25); font-weight: 600; margin-top: 0.5rem;
+}
+.services-pills {
+  display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem;
+}
+.pill {
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--gray-200);
+  font-size: 0.72rem; color: var(--gray-600); font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+/* ===== PAGE 3 — LOGÓTIPO ===== */
+.logo-showcase {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1px; background: var(--gray-200);
+  margin-top: 2rem;
+}
+.logo-box {
+  padding: 2.5rem 2rem;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 1rem;
+  min-height: 140px;
+}
+.logo-box.dark { background: var(--black); }
+.logo-box.light { background: var(--white); }
+.logo-box.gray  { background: var(--gray-100); }
+.logo-box.cream { background: var(--cream); }
+.logo-display {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.4rem; font-weight: 700;
+  letter-spacing: -1px; line-height: 1;
+}
+.logo-display.on-dark { color: var(--white); }
+.logo-display.on-dark span { font-weight: 300; }
+.logo-display.on-light { color: var(--black); }
+.logo-display.on-light span { font-weight: 300; }
+.logo-variant-label {
+  font-size: 0.6rem; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--gray-400); font-weight: 600;
+}
+.logo-box.dark .logo-variant-label { color: rgba(255,255,255,0.25); }
+
+.logo-rules {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1.5rem; margin-top: 2rem;
+}
+.logo-rule {
+  padding: 1.2rem; border: 1px solid var(--gray-200);
+}
+.logo-rule-icon { font-size: 1.1rem; margin-bottom: 0.5rem; }
+.logo-rule-title {
+  font-size: 0.72rem; font-weight: 600; margin-bottom: 0.3rem;
+}
+.logo-rule-text {
+  font-size: 0.7rem; color: var(--gray-600);
+  line-height: 1.6; font-weight: 300;
+}
+.logo-rule.dont { border-color: #fecaca; }
+.logo-rule.dont .logo-rule-icon { color: #dc2626; }
+.logo-rule.do { border-color: var(--gray-200); }
+
+/* ===== PAGE 4 — CORES ===== */
+.colors-primary {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1px; background: var(--gray-200);
+  margin-top: 2rem;
+}
+.color-swatch { }
+.swatch-block { height: 100px; }
+.swatch-info { padding: 1rem; background: var(--white); }
+.swatch-name {
+  font-size: 0.8rem; font-weight: 600; margin-bottom: 0.2rem;
+}
+.swatch-codes {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem; color: var(--gray-400); line-height: 1.7;
+}
+
+.colors-secondary {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  gap: 1px; background: var(--gray-200);
+  margin-top: 1px;
+}
+.color-swatch-sm .swatch-block { height: 60px; }
+.color-swatch-sm .swatch-info { padding: 0.7rem; }
+.color-swatch-sm .swatch-name { font-size: 0.7rem; }
+.color-swatch-sm .swatch-codes { font-size: 0.6rem; }
+
+.color-usage {
+  margin-top: 2rem;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+}
+.usage-card {
+  padding: 1.2rem; border: 1px solid var(--gray-200);
+}
+.usage-title {
+  font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase;
+  font-weight: 600; color: var(--gray-400); margin-bottom: 0.5rem;
+}
+.usage-text {
+  font-size: 0.72rem; color: var(--gray-600); line-height: 1.65; font-weight: 300;
+}
+
+/* ===== PAGE 5 — TIPOGRAFIA ===== */
+.type-specimen {
+  margin-top: 2rem;
+}
+.type-family {
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--gray-200);
+}
+.type-family:first-child { padding-top: 0; }
+.type-label {
+  font-size: 0.58rem; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--gray-400); font-weight: 600; margin-bottom: 1rem;
+}
+.type-display {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem; font-weight: 700;
+  letter-spacing: -1.5px; line-height: 1;
+  color: var(--black);
+}
+.type-display-body {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 3rem; font-weight: 300;
+  letter-spacing: -1px; line-height: 1;
+  color: var(--black);
+}
+.type-display-mono {
+  font-family: 'DM Mono', monospace;
+  font-size: 1.8rem; font-weight: 300;
+  color: var(--black);
+}
+.type-weights {
+  display: flex; gap: 2rem; margin-top: 0.8rem; flex-wrap: wrap;
+}
+.type-weight-item {
+  font-size: 0.78rem; color: var(--gray-600);
+}
+.type-weight-item strong { color: var(--black); font-weight: 600; }
+.type-scale {
+  margin-top: 2rem; padding-top: 2rem;
+  border-top: 1px solid var(--gray-200);
+}
+.type-scale-row {
+  display: grid; grid-template-columns: 80px 1fr 100px;
+  align-items: baseline; gap: 1rem;
+  padding: 0.6rem 0; border-bottom: 1px solid var(--gray-100);
+}
+.type-scale-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem; color: var(--gray-400);
+}
+.type-scale-sample { color: var(--black); }
+.type-scale-size {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem; color: var(--gray-400); text-align: right;
+}
+
+/* ===== PAGE 6 — ELEMENTOS GRÁFICOS ===== */
+.elements-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1.5rem; margin-top: 2rem;
+}
+.element-card {
+  border: 1px solid var(--gray-200);
+  overflow: hidden;
+}
+.element-visual {
+  height: 120px; background: var(--gray-100);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.element-info { padding: 1rem 1.2rem; }
+.element-name {
+  font-size: 0.78rem; font-weight: 600; margin-bottom: 0.2rem;
+}
+.element-desc {
+  font-size: 0.7rem; color: var(--gray-600); line-height: 1.6; font-weight: 300;
+}
+
+/* Grid pattern visual */
+.vis-grid {
+  width: 100%; height: 100%;
+  background-image:
+    linear-gradient(rgba(0,0,0,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+/* Line pattern */
+.vis-lines {
+  width: 100%; height: 100%;
+  background: repeating-linear-gradient(
+    -45deg, transparent, transparent 6px,
+    rgba(0,0,0,0.05) 6px, rgba(0,0,0,0.05) 7px
+  );
+}
+/* Border accent */
+.vis-border {
+  width: 70%; height: 70%;
+  border: 1px solid var(--black);
+  display: flex; align-items: center; justify-content: center;
+}
+.vis-border-inner {
+  width: 70%; height: 70%;
+  background: var(--black);
+}
+/* Typography mix */
+.vis-type {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.vis-type-1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem; font-weight: 700; color: var(--black);
+  letter-spacing: -1px; line-height: 1;
+}
+.vis-type-2 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.55rem; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--gray-400); font-weight: 600;
+}
+/* Minimal dot */
+.vis-dot-grid {
+  display: grid; grid-template-columns: repeat(6,1fr);
+  gap: 8px; padding: 1.5rem;
+}
+.vdot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--black); opacity: 0.15;
+}
+.vdot.dark { opacity: 0.7; }
+
+.tone-grid {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem; margin-top: 2rem;
+}
+.tone-card {
+  padding: 1.2rem; border: 1px solid var(--gray-200);
+  text-align: center;
+}
+.tone-emoji { font-size: 1.4rem; margin-bottom: 0.5rem; }
+.tone-name {
+  font-size: 0.75rem; font-weight: 600; margin-bottom: 0.3rem;
+}
+.tone-desc {
+  font-size: 0.68rem; color: var(--gray-600); line-height: 1.55; font-weight: 300;
+}
+
+/* ===== PAGE 7 — APLICAÇÕES ===== */
+.applications-layout {
+  margin-top: 2rem;
+  display: flex; flex-direction: column; gap: 2rem;
+}
+
+/* Business card mockup */
+.card-mockup-wrap {
+  display: flex; gap: 1.5rem; align-items: center;
+}
+.bcard {
+  width: 200px; height: 120px; flex-shrink: 0;
+  position: relative; box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+}
+.bcard-front {
+  background: var(--black);
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  justify-content: space-between;
+  padding: 1.2rem;
+}
+.bcard-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; font-weight: 700;
+  color: var(--white); letter-spacing: -0.5px;
+}
+.bcard-logo span { font-weight: 300; }
+.bcard-info {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.42rem; color: rgba(255,255,255,0.35);
+  line-height: 1.7;
+}
+.bcard-back {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 4px;
+}
+.bcard-back-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem; font-weight: 700; color: var(--black); letter-spacing: -0.5px;
+}
+.bcard-back-logo span { font-weight: 300; }
+.bcard-back-sub {
+  font-size: 0.42rem; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--gray-400); font-weight: 600;
+}
+.card-info-text { }
+.card-info-title { font-size: 0.75rem; font-weight: 600; margin-bottom: 0.4rem; }
+.card-info-desc { font-size: 0.7rem; color: var(--gray-600); line-height: 1.65; font-weight: 300; }
+
+/* Letterhead mockup */
+.letterhead-mockup {
+  border: 1px solid var(--gray-200);
+  display: grid; grid-template-columns: 1fr 2fr;
+  overflow: hidden;
+}
+.lh-header {
+  background: var(--black);
+  padding: 1.5rem;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.lh-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; font-weight: 700;
+  color: var(--white); letter-spacing: -0.5px;
+}
+.lh-logo span { font-weight: 300; }
+.lh-contacts {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.5rem; color: rgba(255,255,255,0.25); line-height: 1.8;
+}
+.lh-body { padding: 1.5rem; }
+.lh-date { font-family: 'DM Mono', monospace; font-size: 0.6rem; color: var(--gray-400); margin-bottom: 0.8rem; }
+.lh-subject { font-size: 0.75rem; font-weight: 600; margin-bottom: 0.8rem; }
+.lh-lines { display: flex; flex-direction: column; gap: 6px; }
+.lh-line { height: 1px; background: var(--gray-200); }
+.lh-line:nth-child(3) { width: 70%; }
+.lh-line:nth-child(5) { width: 85%; }
+.lh-footer {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--gray-200);
+  padding: 0.7rem 1.5rem;
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--gray-100);
+}
+.lh-footer-text { font-family: 'DM Mono', monospace; font-size: 0.55rem; color: var(--gray-400); }
+
+/* Email signature mockup */
+.sig-mockup {
+  border: 1px solid var(--gray-200);
+  padding: 1.5rem;
+  background: var(--gray-100);
+  display: flex; gap: 1.2rem; align-items: flex-start;
+}
+.sig-avatar {
+  width: 44px; height: 44px; background: var(--black);
+  flex-shrink: 0; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; font-weight: 700; color: var(--white);
+}
+.sig-details { flex: 1; }
+.sig-name-main { font-size: 0.78rem; font-weight: 600; margin-bottom: 1px; }
+.sig-role-main { font-size: 0.65rem; color: var(--gray-400); margin-bottom: 0.5rem; }
+.sig-divider-h { width: 100%; height: 1px; background: var(--gray-200); margin-bottom: 0.5rem; }
+.sig-contact-row {
+  display: flex; gap: 1.2rem;
+}
+.sig-contact-item {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.55rem; color: var(--gray-400);
+}
+
+/* ===== PAGE 8 — REDES SOCIAIS ===== */
+.social-grid {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 1px; background: var(--gray-200);
+  margin-top: 2rem;
+}
+.social-card {
+  background: var(--white);
+  padding: 1.4rem;
+}
+.social-icon {
+  font-size: 1.1rem; margin-bottom: 0.6rem; color: var(--black);
+}
+.social-platform {
+  font-size: 0.7rem; font-weight: 600; margin-bottom: 0.3rem;
+}
+.social-handle {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem; color: var(--gray-400); margin-bottom: 0.6rem;
+}
+.social-spec {
+  font-size: 0.62rem; color: var(--gray-600); line-height: 1.6; font-weight: 300;
+}
+
+.dos-donts {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1rem; margin-top: 2rem;
+}
+.dd-card { border: 1px solid var(--gray-200); padding: 1.2rem; }
+.dd-header {
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 0.8rem;
+}
+.dd-badge {
+  font-size: 0.58rem; letter-spacing: 2px; text-transform: uppercase;
+  font-weight: 700; padding: 0.2rem 0.6rem;
+}
+.dd-badge.do { background: var(--black); color: var(--white); }
+.dd-badge.dont { background: #fecaca; color: #dc2626; }
+.dd-title { font-size: 0.72rem; font-weight: 600; }
+.dd-list { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+.dd-list li { font-size: 0.7rem; color: var(--gray-600); line-height: 1.55; font-weight: 300; display: flex; gap: 6px; }
+.dd-list li::before { content: '—'; color: var(--gray-400); flex-shrink: 0; }
+
+/* ===== PAGE 9 — CONTACTOS ===== */
+.contact-page-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1.5rem; margin-top: 2rem;
+}
+.contact-info-block {
+  border: 1px solid var(--gray-200);
+  padding: 1.5rem;
+}
+.cib-label {
+  font-size: 0.58rem; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--gray-400); font-weight: 600; margin-bottom: 0.8rem;
+}
+.cib-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem; font-weight: 600; margin-bottom: 0.3rem;
+}
+.cib-sub { font-size: 0.72rem; color: var(--gray-600); font-weight: 300; }
+
+.qr-placeholder {
+  border: 1px dashed var(--gray-200);
+  margin-top: 1.5rem; padding: 2rem;
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 0.6rem; min-height: 120px;
+}
+.qr-grid {
+  width: 60px; height: 60px;
+  background-image:
+    linear-gradient(var(--black) 1px, transparent 1px),
+    linear-gradient(90deg, var(--black) 1px, transparent 1px);
+  background-size: 8px 8px;
+  opacity: 0.12;
+}
+.qr-label { font-size: 0.6rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gray-400); font-weight: 600; }
+
+.cover-back {
+  background: var(--black);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; gap: 0;
+  padding: 3rem;
+}
+.cb-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 4rem; font-weight: 700;
+  color: var(--white); letter-spacing: -2px; line-height: 1;
+}
+.cb-logo span { font-weight: 300; }
+.cb-sub {
+  font-size: 0.62rem; letter-spacing: 4px; text-transform: uppercase;
+  color: rgba(255,255,255,0.2); font-weight: 600; margin-top: 0.4rem;
+}
+.cb-divider { width: 40px; height: 1px; background: rgba(255,255,255,0.12); margin: 2.5rem auto; }
+.cb-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; font-weight: 300;
+  color: rgba(255,255,255,0.5); line-height: 1.4; max-width: 280px;
+}
+.cb-tagline strong { color: var(--white); font-weight: 700; }
+.cb-contacts {
+  margin-top: 3rem;
+  display: flex; flex-direction: column; gap: 0.4rem;
+}
+.cb-contact {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem; color: rgba(255,255,255,0.2);
+}
+.cb-footer {
+  position: absolute; bottom: 2rem;
+  font-size: 0.58rem; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(255,255,255,0.1); font-weight: 600;
+}
+
+/* ===== PRINT ===== */
+@media print {
+  body { background: white; }
+  .toolbar { display: none; }
+  .pages { padding: 0; gap: 0; }
+  .page {
+    box-shadow: none;
+    width: 100%;
+    margin: 0;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+  <div class="toolbar-logo">Bm<span>Lev</span> Services</div>
+  <div class="toolbar-right">
+    <span class="toolbar-label">Brand Guidelines & Media Kit</span>
+    <button class="btn-export" onclick="window.print()">↓ Exportar PDF</button>
+  </div>
+</div>
+
+<div class="pages">
+
+<!-- ════════════════════════════════════════════
+     PÁGINA 1 — CAPA
+════════════════════════════════════════════ -->
+<div class="page cover">
+  <div class="cover-grid"></div>
+  <div class="cover-accent"></div>
+  <div class="cover-accent-2"></div>
+
+  <div class="cover-top">
+    <div class="cover-badge">Brand Guidelines & Media Kit</div>
+    <div class="cover-year">2025</div>
+  </div>
+
+  <div class="cover-center">
+    <div class="cover-logo-text">Bm<span>Lev</span></div>
+    <div class="cover-services-label">Services</div>
+    <div class="cover-divider"></div>
+    <div class="cover-title">
+      A identidade que nos<br>
+      <strong>define e diferencia.</strong>
+    </div>
+    <p class="cover-desc">
+      Este documento contém as directrizes oficiais da marca BmLev Services — o guia de referência para qualquer aplicação da nossa identidade visual, tom de voz e comunicação.
+    </p>
+  </div>
+
+  <div class="cover-bottom">
+    <div class="cover-bottom-text">
+      Uso interno e parceiros autorizados<br>
+      Versão 1.0 · BmLev Services · Luanda, Angola
+    </div>
+    <div class="cover-bottom-dots">
+      <div class="cover-dot active"></div>
+      <div class="cover-dot active"></div>
+      <div class="cover-dot"></div>
+      <div class="cover-dot"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     PÁGINA 2 — SOBRE A MARCA
+════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-inner">
+    <div class="page-header">
+      <div class="page-logo">Bm<span>Lev</span> Services</div>
+      <div class="page-num">02 / 09</div>
+    </div>
+
+    <div class="section-label">Identidade</div>
+    <div class="section-title">Sobre a Marca</div>
+    <p class="section-desc">
+      A BmLev Services é uma empresa angolana de consultoria estratégica e soluções digitais. Trabalhamos com empresas que querem crescer com método — combinando marketing preciso, tecnologia e estratégia para gerar resultados mensuráveis.
+    </p>
+
+    <div class="brand-tagline-block">
+      <div class="brand-tagline">
+        Estratégia que<br><strong>Transforma Negócios.</strong>
+      </div>
+      <div class="brand-tagline-label">Tagline oficial BmLev Services</div>
+    </div>
+
+    <div class="brand-story-grid">
+      <div class="brand-value-card">
+        <div class="bv-icon">◎</div>
+        <div class="bv-title">Missão</div>
+        <p class="bv-text">Elevar empresas angolanas através de estratégia digital clara, ferramentas modernas e acompanhamento próximo que gera crescimento real e sustentável.</p>
+      </div>
+      <div class="brand-value-card">
+        <div class="bv-icon">◈</div>
+        <div class="bv-title">Visão</div>
+        <p class="bv-text">Ser a referência em soluções digitais e consultoria estratégica em Angola, reconhecida pela qualidade dos resultados e pela confiança dos clientes.</p>
+      </div>
+      <div class="brand-value-card">
+        <div class="bv-icon">▲</div>
+        <div class="bv-title">Proposta de Valor</div>
+        <p class="bv-text">Unimos marketing, tecnologia e consultoria numa só empresa — para que o cliente tenha tudo o que precisa para crescer, num só parceiro.</p>
+      </div>
+      <div class="brand-value-card">
+        <div class="bv-icon">⬡</div>
+        <div class="bv-title">Posicionamento</div>
+        <p class="bv-text">Premium e acessível. Sofisticado na forma, directo no conteúdo. Falamos com empresários que valorizam resultados, não apenas promessas.</p>
+      </div>
+    </div>
+
+    <div class="services-pills">
+      <div class="pill">Marketing Digital</div>
+      <div class="pill">Consultoria Empresarial</div>
+      <div class="pill">Branding & Identidade</div>
+      <div class="pill">Desenvolvimento Web</div>
+      <div class="pill">Gestão de Tráfego</div>
+      <div class="pill">Automação & TI</div>
+      <div class="pill">Sistema de Agendamento</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     PÁGINA 3 — LOGÓTIPO
+════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-inner">
+    <div class="page-header">
+      <div class="page-logo">Bm<span>Lev</span> Services</div>
+      <div class="page-num">03 / 09</div>
+    </div>
+
+    <div class="section-label">Logótipo</div>
+    <div class="section-title">Logo & Variações</div>
+    <p class="section-desc">
+      O logótipo BmLev é composto pela tipografia Cormorant Garamond em peso Bold (Bm) e Light (Lev). O contraste de pesos transmite sofisticação e modernidade. Nunca alterar proporções ou cores.
+    </p>
+
+    <div class="logo-showcase">
+      <div class="logo-box dark">
+        <div class="logo-display on-dark">Bm<span>Lev</span></div>
+        <div class="logo-variant-label">Principal — fundo escuro</div>
+      </div>
+      <div class="logo-box light">
+        <div class="logo-display on-light">Bm<span>Lev</span></div>
+        <div class="logo-variant-label" style="color:var(--gray-400)">Principal — fundo branco</div>
+      </div>
+      <div class="logo-box gray">
+        <div class="logo-display on-light">Bm<span>Lev</span></div>
+        <div class="logo-variant-label" style="color:var(--gray-400)">Fundo cinza claro</div>
+      </div>
+      <div class="logo-box cream">
+        <div class="logo-display on-light">Bm<span>Lev</span></div>
+        <div class="logo-variant-label" style="color:var(--gray-400)">Fundo creme</div>
+      </div>
+    </div>
+
+    <div class="logo-rules">
+      <div class="logo-rule do">
+        <div class="logo-rule-icon">✓</div>
+        <div class="logo-rule-title">Usar o logótipo sem alterações</div>
+        <p class="logo-rule-text">Manter sempre as proporções, pesos tipográficos e espaçamentos originais.</p>
+      </div>
+      <div class="logo-rule do">
+        <div class="logo-rule-icon">✓</div>
+        <div class="logo-rule-title">Espaço de respiro</div>
+        <p class="logo-rule-text">Garantir sempre uma margem livre em torno do logótipo equivalente à altura da letra "B".</p>
+      </div>
+      <div class="logo-rule dont">
+        <div class="logo-rule-icon">✕</div>
+        <div class="logo-rule-title">Nunca distorcer ou esticar</div>
+        <p class="logo-rule-text">Não alterar as proporções horizontalmente ou verticalmente.</p>
+      </div>
+      <div class="logo-rule dont">
+        <div class="logo-rule-icon">✕</div>
+        <div class="logo-rule-title">Nunca usar outras cores</div>
+        <p class="logo-rule-text">O logótipo existe apenas em preto (#0a0a0a) ou branco (#ffffff). Sem gradientes, sombras ou efeitos.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     PÁGINA 4 — CORES
+════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-inner">
+    <div class="page-header">
+      <div class="page-logo">Bm<span>Lev</span> Services</div>
+      <div class="page-num">04 / 09</div>
+    </div>
+
+    <div class="section-label">Paleta Cromática</div>
+    <div class="section-title">Cores da Marca</div>
+    <p class="section-desc">
+      A paleta da BmLev é intencional e minimalista. O preto e o branco são os protagonistas — os cinzas criam hierarquia. O creme surge como toque de calor em contextos de branding e identidade.
+    </p>
+
+    <div class="colors-primary">
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:#0a0a0a;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">BmLev Black</div>
+          <div class="swatch-codes">
+            HEX #0a0a0a<br>
+            RGB 10, 10, 10<br>
+            CMYK 0, 0, 0, 96
+          </div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:#ffffff; border:1px solid #e8e8e8;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">BmLev White</div>
+          <div class="swatch-codes">
+            HEX #ffffff<br>
+            RGB 255, 255, 255<br>
+            CMYK 0, 0, 0, 0
+          </div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:#f5f0e8;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">BmLev Cream</div>
+          <div class="swatch-codes">
+            HEX #f5f0e8<br>
+            RGB 245, 240, 232<br>
+            CMYK 0, 2, 5, 4
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="colors-secondary">
+      <div class="color-swatch-sm">
+        <div class="swatch-block" style="background:#f7f7f7;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Gray 100</div>
+          <div class="swatch-codes">#f7f7f7</div>
+        </div>
+      </div>
+      <div class="color-swatch-sm">
+        <div class="swatch-block" style="background:#e8e8e8;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Gray 200</div>
+          <div class="swatch-codes">#e8e8e8</div>
+        </div>
+      </div>
+      <div class="color-swatch-sm">
+        <div class="swatch-block" style="background:#a0a0a0;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Gray 400</div>
+          <div class="swatch-codes">#a0a0a0</div>
+        </div>
+      </div>
+      <div class="color-swatch-sm">
+        <div class="swatch-block" style="background:#555555;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Gray 600</div>
+          <div class="swatch-codes">#555555</div>
+        </div>
+      </div>
+      <div class="color-swatch-sm">
+        <div class="swatch-block" style="background:#111318;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Code Dark</div>
+          <div class="swatch-codes">#111318</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="color-usage">
+      <div class="usage-card">
+        <div class="usage-title">Uso — Preto</div>
+        <p class="usage-text">Fundos de destaque, botões primários, logótipo sobre fundo claro, textos principais, bordas e separadores de peso.</p>
+      </div>
+      <div class="usage-card">
+        <div class="usage-title">Uso — Branco</div>
+        <p class="usage-text">Fundo principal de páginas, texto sobre fundo escuro, logótipo em versão negativa, espaço em branco (respiração visual).</p>
+      </div>
+      <div class="usage-card">
+        <div class="usage-title">Uso — Cinzas</div>
+        <p class="usage-text">Hierarquia de texto (body, captions, labels), fundos de secção alternados, bordas subtis e divisores internos.</p>
+      </div>
+      <div class="usage-card">
+        <div class="usage-title">Uso — Creme</div>
+        <p class="usage-text">Contextos de branding e identidade visual, secções com tom mais humano/orgânico, cartões de depoimento e fundos premium.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     PÁGINA 5 — TIPOGRAFIA
+════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-inner">
+    <div class="page-header">
+      <div class="page-logo">Bm<span>Lev</span> Services</div>
+      <div class="page-num">05 / 09</div>
+    </div>
+
+    <div class="section-label">Sistema Tipográfico</div>
+    <div class="section-title">Tipografia</div>
+    <p class="section-desc">
+      Três famílias tipográficas formam o sistema da BmLev. Cada uma tem um papel preciso e não devem ser substituídas nem misturadas livremente.
+    </p>
+
+    <div class="type-specimen">
+      <div class="type-family">
+        <div class="type-label">Display / Títulos — Cormorant Garamond</div>
+        <div class="type-display">Cormorant</div>
+        <div class="type-weights">
+          <span class="type-weight-item" style="font-family:'Cormorant Garamond';font-weight:300;">Light 300</span>
+          <span class="type-weight-item" style="font-family:'Cormorant Garamond';font-weight:400;">Regular 400</span>
+          <span class="type-weight-item" style="font-family:'Cormorant Garamond';font-weight:600;">SemiBold 600</span>
+          <span class="type-weight-item" style="font-family:'Cormorant Garamond';font-weight:700;">Bold 700</span>
+          <span class="type-weight-item" style="font-family:'Cormorant Garamond';font-style:italic;">Italic</span>
+        </div>
+      </div>
+      <div class="type-family">
+        <div class="type-label">Corpo / Interface — DM Sans</div>
+        <div class="type-display-body">DM Sans</div>
+        <div class="type-weights">
+          <span class="type-weight-item" style="font-weight:300;">Light 300</span>
+          <span class="type-weight-item" style="font-weight:400;">Regular 400</span>
+          <span class="type-weight-item" style="font-weight:500;">Medium 500</span>
+          <span class="type-weight-item" style="font-weight:600;">SemiBold 600</span>
+        </div>
+      </div>
+      <div class="type-family">
+        <div class="type-label">Monospace / Dados / Códigos — DM Mono</div>
+        <div class="type-display-mono">DM Mono</div>
+        <div class="type-weights">
+          <span class="type-weight-item" style="font-family:'DM Mono';font-weight:300;">Light 300</span>
+          <span class="type-weight-item" style="font-family:'DM Mono';font-weight:400;">Regular 400</span>
+          <span class="type-weight-item" style="font-family:'DM Mono';font-weight:500;">Medium 500</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="type-scale">
+      <div class="type-scale-row">
+        <span class="type-scale-label">Display</span>
+        <span class="type-scale-sample" style="font-family:'Cormorant Garamond';font-size:2rem;font-weight:700;letter-spacing:-1px;">Título Principal</span>
+        <span class="type-scale-size">Cg Bold / 48–72px</span>
+      </div>
+      <div class="type-scale-row">
+        <span class="type-scale-label">Heading 1</span>
+        <span class="type-scale-sample" style="font-family:'Cormorant Garamond';font-size:1.4rem;font-weight:700;">Título de Secção</span>
+        <span class="type-scale-size">Cg Bold / 32–40px</span>
+      </div>
+      <div class="type-scale-row">
+        <span class="type-scale-label">Heading 2</span>
+        <span class="type-scale-sample" style="font-family:'Cormorant Garamond';font-size:1.1rem;font-weight:600;">Sub-título</span>
+        <span class="type-scale-size">Cg SemiBold / 22–28px</span>
+      </div>
+      <div class="type-scale-row">
+        <span class="type-scale-label">Body</span>
+        <span class="type-scale-sample" style="font-size:0.82rem;font-weight:300;color:var(--gray-600);">Texto de corpo, descrições e parágrafos</span>
+        <span class="type-scale-size">DM Sans Light / 14–16px</span>
+      </div>
+      <div class="type-scale-row">
+        <span class="type-scale-label">Label</span>
+        <span class="type-scale-sample" style="font-size:0.6rem;letter-spacing:2.5px;text-transform:uppercase;font-weight:600;">SECÇÃO / CATEGORIA</span>
+        <span class="type-scale-size">DM Sans 600 / 10–11px</span>
+      </div>
+      <div class="type-scale-row">
+        <span class="type-scale-label">Mono</span>
+        <span class="type-scale-sample" style="font-family:'DM Mono';font-size:0.7rem;color:var(--gray-400);">#0a0a0a · BML-2025-001</span>
+        <span class="type-scale-size">DM Mono / 11–12px</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     PÁGINA 6 — ELEMENTOS GRÁFICOS & TOM
+════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-inner">
+    <div class="page-header">
+      <div class="page-logo">Bm<span>Lev</span> Services</div>
+      <div class="page-num">06 / 09</div>
+    </div>
+
+    <div class="section-label">Linguagem Visual</div>
+    <div class="section-title">Elementos Gráficos</div>
+    <p class="section-desc">
+      A BmLev usa um vocabulário visual minimalista e geométrico. Grelhas, linhas finas, espaço negativo generoso e tipografia como elemento de design são as marcas da nossa estética.
+    </p>
+
+    <div class="elements-grid">
+      <div class="element-card">
+        <div class="element-visual">
+          <div class="vis-grid"></div>
+        </div>
+        <div class="element-info">
+          <div class="element-name">Grelha de Fundo</div>
+          <p class="element-desc">Padrão de grid subtil usado em heroes e secções de destaque. Linha de 1px com opacidade baixa (2–4%).</p>
+        </div>
+      </div>
+      <div class="element-card">
+        <div class="element-visual">
+          <div class="vis-border">
+            <div class="vis-border-inner"></div>
+          </div>
+        </div>
+        <div class="element-info">
+          <div class="element-name">Bordas e Molduras</div>
+          <p class="element-desc">Rectângulos com borda de 1px definem cards, secções e separadores. Ângulos sempre rectos — zero arredondamento nos elementos principais.</p>
+        </div>
+      </div>
+      <div class="element-card">
+        <div class="element-visual">
+          <div class="vis-type">
+            <div class="vis-type-1">Bm</div>
+            <div class="vis-type-2">Brand Identity</div>
+          </div>
+        </div>
+        <div class="element-info">
+          <div class="element-name">Tipografia como Design</div>
+          <p class="element-desc">O contraste Bold/Light e o uso de labels em caixa alta com letter-spacing são elementos gráficos, não apenas texto.</p>
+        </div>
+      </div>
+      <div class="element-card">
+        <div class="element-visual">
+          <div class="vis-lines"></div>
+        </div>
+        <div class="element-info">
+          <div class="element-name">Padrão de Linhas</div>
+          <p class="element-desc">Linhas diagonais repetidas, usadas em fundos secundários e separadores de secção com opacidade muito baixa.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:2rem;">
+      <div class="section-label" style="margin-bottom:0.5rem;">Tom de Voz</div>
+    </div>
+    <div class="tone-grid">
+      <div class="tone-card">
+        <div class="tone-emoji">◎</div>
+        <div class="tone-name">Directo</div>
+        <p class="tone-desc">Falamos com clareza. Sem rodeios, sem jargão desnecessário. O cliente percebe o valor de imediato.</p>
+      </div>
+      <div class="tone-card">
+        <div class="tone-emoji">▲</div>
+        <div class="tone-name">Confiante</div>
+        <p class="tone-desc">Comunicamos com autoridade baseada em resultados. Não prometemos — mostramos evidências.</p>
+      </div>
+      <div class="tone-card">
+        <div class="tone-emoji">◈</div>
+        <div class="tone-name">Sofisticado</div>
+        <p class="tone-desc">Elegante sem ser frio. Profissional sem ser distante. O tom reflecte a qualidade do serviço.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     PÁGINA 7 — APLICAÇÕES
+════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-inner">
+    <div class="page-header">
+      <div class="page-logo">Bm<span>Lev</span> Services</div>
+      <div class="page-num">07 / 09</div>
+    </div>
+
+    <div class="section-label">Aplicações da Marca</div>
+    <div class="section-title">Identidade em Uso</div>
+    <p class="section-desc">
+      Exemplos de como a identidade BmLev se aplica nos materiais de comunicação do dia-a-dia.
+    </p>
+
+    <div class="applications-layout">
+
+      <!-- Business Card -->
+      <div>
+        <div class="type-label" style="margin-bottom:1rem;">Cartão de Visita</div>
+        <div class="card-mockup-wrap">
+          <div class="bcard">
+            <div class="bcard-front">
+              <div class="bcard-logo">Bm<span>Lev</span></div>
+              <div class="bcard-info">
+                [Nome] · [Cargo]<br>
+                +244 900 000 000<br>
+                contato@bmlev.com<br>
+                bmlev.com
+              </div>
+            </div>
+          </div>
+          <div class="bcard" style="margin-left:-10px;transform:rotate(3deg);">
+            <div class="bcard-back">
+              <div class="bcard-back-logo">Bm<span>Lev</span></div>
+              <div class="bcard-back-sub">Services</div>
+            </div>
+          </div>
+          <div class="card-info-text" style="margin-left:1rem;">
+            <div class="card-info-title">Especificações</div>
+            <div class="card-info-desc">
+              Dimensões: 85 × 54 mm<br>
+              Frente: fundo preto (#0a0a0a)<br>
+              Verso: fundo branco, logótipo centrado<br>
+              Papel: couchê 350g, laminação soft<br>
+              Tipografia: Cormorant Garamond + DM Mono
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Letterhead -->
+      <div>
+        <div class="type-label" style="margin-bottom:1rem;">Papel Timbrado</div>
+        <div class="letterhead-mockup">
+          <div class="lh-header">
+            <div class="lh-logo">Bm<span>Lev</span></div>
+            <div class="lh-contacts">
+              Services<br><br>
+              Luanda, Angola<br>
+              bmlev.com<br>
+              +244 900 000 000
+            </div>
+          </div>
+          <div class="lh-body">
+            <div class="lh-date">Luanda, [data]</div>
+            <div class="lh-subject">Assunto: [título do documento]</div>
+            <div class="lh-lines">
+              <div class="lh-line"></div>
+              <div class="lh-line"></div>
+              <div class="lh-line"></div>
+              <div class="lh-line"></div>
+              <div class="lh-line"></div>
+              <div class="lh-line"></div>
+            </div>
+          </div>
+          <div class="lh-footer">
+            <div class="lh-footer-text">BmLev Services · Luanda, Angola</div>
+            <div class="lh-footer-text">bmlev.com</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Email Signature -->
+      <div>
+        <div class="type-label" style="margin-bottom:1rem;">Assinatura de Email</div>
+        <div class="sig-mockup">
+          <div class="sig-avatar">B</div>
+          <div class="sig-details">
+            <div class="sig-name-main">[Nome Completo]</div>
+            <div class="sig-role-main">[Cargo] · BmLev Services</div>
+            <div class="sig-divider-h"></div>
+            <div class="sig-contact-row">
+              <div class="sig-contact-item">+244 900 000 000</div>
+              <div class="sig-contact-item">contato@bmlev.com</div>
+              <div class="sig-contact-item">bmlev.com</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     PÁGINA 8 — REDES SOCIAIS
+════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-inner">
+    <div class="page-header">
+      <div class="page-logo">Bm<span>Lev</span> Services</div>
+      <div class="page-num">08 / 09</div>
+    </div>
+
+    <div class="section-label">Presença Digital</div>
+    <div class="section-title">Redes Sociais & Digital</div>
+    <p class="section-desc">
+      Especificações técnicas e directrizes de presença nas plataformas digitais da BmLev.
+    </p>
+
+    <div class="social-grid">
+      <div class="social-card">
+        <div class="social-icon">📸</div>
+        <div class="social-platform">Instagram</div>
+        <div class="social-handle">@bmlev.services</div>
+        <p class="social-spec">
+          Foto de perfil: 180×180px<br>
+          Post: 1080×1080 ou 1080×1350<br>
+          Stories: 1080×1920px<br>
+          Estética: preto, branco, tipografia<br>
+          Frequência: 3–5× por semana
+        </p>
+      </div>
+      <div class="social-card">
+        <div class="social-icon">💼</div>
+        <div class="social-platform">LinkedIn</div>
+        <div class="social-handle">BmLev Services</div>
+        <p class="social-spec">
+          Capa: 1584×396px<br>
+          Post: 1200×628px<br>
+          Tom: profissional, insights, cases<br>
+          Frequência: 2–3× por semana<br>
+          Foco: B2B, decisores empresariais
+        </p>
+      </div>
+      <div class="social-card">
+        <div class="social-icon">📘</div>
+        <div class="social-platform">Facebook</div>
+        <div class="social-handle">BmLev Services</div>
+        <p class="social-spec">
+          Capa: 820×312px<br>
+          Post: 1200×630px<br>
+          Tom: informativo, cases, serviços<br>
+          Frequência: 3–4× por semana<br>
+          Foco: awareness e geração de leads
+        </p>
+      </div>
+    </div>
+
+    <div class="dos-donts">
+      <div class="dd-card">
+        <div class="dd-header">
+          <span class="dd-badge do">✓ Fazer</span>
+          <span class="dd-title">Comunicação alinhada</span>
+        </div>
+        <ul class="dd-list">
+          <li>Usar sempre a paleta preto/branco/cinza nos conteúdos</li>
+          <li>Manter o logótipo com espaço de respiro adequado</li>
+          <li>Escrever com tom directo e confiante</li>
+          <li>Usar Cormorant Garamond em títulos de peças gráficas</li>
+          <li>Incluir sempre a assinatura visual BmLev nos conteúdos</li>
+        </ul>
+      </div>
+      <div class="dd-card">
+        <div class="dd-header">
+          <span class="dd-badge dont">✕ Evitar</span>
+          <span class="dd-title">Erros de marca</span>
+        </div>
+        <ul class="dd-list">
+          <li>Usar cores fora da paleta oficial (ex: vermelho, azul, amarelo)</li>
+          <li>Colocar o logótipo sobre fundos com baixo contraste</li>
+          <li>Usar fontes alternativas (Arial, Roboto, etc.)</li>
+          <li>Publicar conteúdo sem revisão ortográfica</li>
+          <li>Usar tom informal ou emojis em excesso</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     PÁGINA 9 — CONTACTOS & CONTRACAPA
+════════════════════════════════════════════ -->
+<div class="page cover-back" style="position:relative;">
+  <div class="cover-grid"></div>
+  <div class="cover-accent"></div>
+
+  <div class="cb-logo">Bm<span>Lev</span></div>
+  <div class="cb-sub">Services</div>
+  <div class="cb-divider"></div>
+  <div class="cb-tagline">
+    Estratégia que<br>
+    <strong>Transforma Negócios.</strong>
+  </div>
+
+  <div class="cb-contacts">
+    <div class="cb-contact">bmlev.com</div>
+    <div class="cb-contact">contato@bmlev.com</div>
+    <div class="cb-contact">+244 900 000 000</div>
+    <div class="cb-contact">Luanda, Angola</div>
+  </div>
+
+  <div class="cb-footer">Brand Guidelines & Media Kit · 2025 · Versão 1.0</div>
+</div>
+
+</div><!-- /pages -->
+
+</body>
+</html>

@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BmLev Services — Gestão de Tráfego Pago em Angola. Google Ads, Meta Ads e TikTok Ads com segmentação precisa e ROI comprovado para empresas angolanas.">
+    <title>Gestão de Tráfego Pago — BmLev Services</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
+    <style>
+        /* =====================================================
+           DESIGN TOKENS — BmLev Services
+        ===================================================== */
+        :root {
+            --black: #0a0a0a;
+            --white: #ffffff;
+            --gray-100: #f7f7f7;
+            --gray-200: #e8e8e8;
+            --gray-400: #a0a0a0;
+            --gray-600: #555555;
+            --accent: #0a0a0a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--black); overflow-x: hidden; }
+        h1,h2,h3,h4 { font-family: 'Cormorant Garamond', serif; }
+        a { text-decoration: none; color: inherit; }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--white); }
+        ::-webkit-scrollbar-thumb { background: var(--black); }
+
+        /* =====================================================
+           NAVBAR
+        ===================================================== */
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 1.5rem 0;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid transparent;
+            transition: all 0.4s ease;
+        }
+        .navbar.scrolled { padding: 1rem 0; border-bottom: 1px solid var(--gray-200); }
+        .nav-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; }
+        .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 700; color: var(--black); letter-spacing: -0.5px; display: flex; align-items: center; height: 44px; }
+        .nav-logo span { font-weight: 300; }
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+        .nav-links a { color: var(--gray-600); font-size: 0.875rem; font-weight: 500; transition: color 0.3s; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: var(--black); transition: width 0.3s ease; }
+        .nav-links a:hover { color: var(--black); }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-back { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--gray-400); transition: color 0.3s; }
+        .nav-back:hover { color: var(--black); }
+        .nav-back::after { display: none !important; }
+        .nav-cta { background: var(--black); color: var(--white) !important; padding: 0.6rem 1.4rem; font-size: 0.85rem !important; font-weight: 500 !important; border: 1px solid var(--black); transition: all 0.3s ease; }
+        .nav-cta:hover { background: var(--white) !important; color: var(--black) !important; }
+        .nav-cta::after { display: none !important; }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+        .hamburger span { display: block; width: 22px; height: 1.5px; background: var(--black); transition: all 0.3s ease; }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .nav-links.open { display: flex; flex-direction: column; position: fixed; inset: 0; background: var(--white); justify-content: center; align-items: center; gap: 2rem; z-index: 999; }
+            .nav-links.open a { font-size: 1.5rem; }
+        }
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+        .hero {
+            min-height: 100vh;
+            background: var(--black);
+            display: flex; align-items: center;
+            position: relative; overflow: hidden;
+            padding-top: 64px;
+        }
+        .hero-grid-bg {
+            position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+        }
+        /* Diagonal accent line — elemento único desta página */
+        .hero-diagonal {
+            position: absolute;
+            top: 0; right: 0;
+            width: 55%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.015) 50%, transparent 100%);
+            pointer-events: none;
+        }
+        .hero-orb { position: absolute; border-radius: 50%; filter: blur(120px); pointer-events: none; }
+        .hero-orb-1 { width: 700px; height: 700px; background: rgba(255,255,255,0.03); top: -200px; right: -200px; animation: orbFloat 14s ease-in-out infinite; }
+        .hero-orb-2 { width: 400px; height: 400px; background: rgba(255,255,255,0.025); bottom: -100px; left: 5%; animation: orbFloat 18s ease-in-out infinite reverse; }
+        @keyframes orbFloat { 0%,100%{transform:translate(0,0);} 50%{transform:translate(30px,-40px);} }
+
+        .hero-inner {
+            max-width: 1300px; margin: 0 auto;
+            padding: 7rem 2rem 5rem;
+            position: relative; z-index: 2;
+            display: grid; grid-template-columns: 1.15fr 0.85fr;
+            gap: 6rem; align-items: center;
+        }
+        .hero-breadcrumb {
+            font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase;
+            color: rgba(255,255,255,0.22); margin-bottom: 1.5rem;
+            display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+        }
+        .hero-breadcrumb a { color: rgba(255,255,255,0.22); transition: color 0.3s; }
+        .hero-breadcrumb a:hover { color: rgba(255,255,255,0.55); }
+        .hero-breadcrumb i { font-size: 0.55rem; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+            padding: 0.4rem 1rem; font-size: 0.72rem; letter-spacing: 2px;
+            text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 1.8rem;
+        }
+        .hero-badge-dot { width: 6px; height: 6px; background: #fff; border-radius: 50%; animation: pulse 2s ease-in-out infinite; flex-shrink: 0; }
+        @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.25;} }
+        .hero-title {
+            font-size: clamp(3rem, 4.5vw, 5.8rem);
+            font-weight: 300; color: var(--white);
+            line-height: 1.02; letter-spacing: -2.5px;
+            margin-bottom: 1.5rem;
+        }
+        .hero-title strong { font-weight: 700; display: block; }
+        .hero-title em { font-style: italic; font-weight: 300; color: rgba(255,255,255,0.4); }
+        .hero-desc {
+            font-size: 1.05rem; color: rgba(255,255,255,0.48);
+            line-height: 1.85; max-width: 500px;
+            margin-bottom: 2.5rem; font-weight: 300;
+        }
+        .hero-desc strong { color: rgba(255,255,255,0.85); font-weight: 500; }
+        .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+        .btn-primary { background: var(--white); color: var(--black); padding: 0.9rem 2rem; font-size: 0.875rem; font-weight: 600; display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--white); transition: all 0.3s ease; }
+        .btn-primary:hover { background: transparent; color: var(--white); }
+        .btn-secondary { background: transparent; color: rgba(255,255,255,0.6); padding: 0.9rem 2rem; font-size: 0.875rem; font-weight: 500; display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(255,255,255,0.18); transition: all 0.3s ease; }
+        .btn-secondary:hover { border-color: rgba(255,255,255,0.55); color: var(--white); }
+        .hero-trust {
+            display: flex; align-items: center; gap: 2rem; flex-wrap: wrap;
+        }
+        .hero-trust-item {
+            display: flex; align-items: center; gap: 0.5rem;
+            font-size: 0.75rem; color: rgba(255,255,255,0.28);
+        }
+        .hero-trust-item i { font-size: 0.7rem; color: rgba(255,255,255,0.2); }
+
+        /* Hero right — plataformas dashboard */
+        .hero-visual { display: flex; flex-direction: column; gap: 0.75rem; }
+        .hv-platform {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.07);
+            padding: 1.4rem 1.8rem;
+            display: flex; align-items: center; gap: 1.4rem;
+            transition: all 0.35s ease;
+            cursor: default;
+        }
+        .hv-platform:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.14); transform: translateX(8px); }
+        .hv-icon {
+            width: 44px; height: 44px; flex-shrink: 0;
+            background: rgba(255,255,255,0.07);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.15rem;
+        }
+        .hv-icon.google { color: #4285f4; }
+        .hv-icon.meta   { color: #1877f2; }
+        .hv-icon.tiktok { color: #ff0050; }
+        .hv-icon.youtube{ color: #ff0000; }
+        .hv-info { flex: 1; }
+        .hv-name { font-size: 0.82rem; font-weight: 600; color: var(--white); margin-bottom: 3px; }
+        .hv-detail { font-size: 0.7rem; color: rgba(255,255,255,0.28); }
+        .hv-metric { text-align: right; }
+        .hv-metric-val {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem; font-weight: 700; color: var(--white);
+            line-height: 1; letter-spacing: -0.5px;
+        }
+        .hv-metric-lbl { font-size: 0.58rem; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.22); margin-top: 2px; }
+        .hv-bar { height: 2px; background: rgba(255,255,255,0.06); margin-top: 0.8rem; overflow: hidden; }
+        .hv-bar-fill { height: 100%; background: rgba(255,255,255,0.25); }
+
+        /* Hero scroll indicator */
+        .hero-scroll { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; color: rgba(255,255,255,0.2); font-size: 0.62rem; letter-spacing: 2.5px; text-transform: uppercase; z-index: 3; }
+        .hero-scroll-line { width: 1px; height: 40px; background: rgba(255,255,255,0.1); animation: scrollLine 2s ease-in-out infinite; }
+        @keyframes scrollLine { 0%{transform:scaleY(0);transform-origin:top;} 50%{transform:scaleY(1);transform-origin:top;} 51%{transform:scaleY(1);transform-origin:bottom;} 100%{transform:scaleY(0);transform-origin:bottom;} }
+
+        /* =====================================================
+           MARQUEE
+        ===================================================== */
+        .marquee-section { background: var(--black); border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05); padding: 1.1rem 0; overflow: hidden; }
+        .marquee-track { display: flex; white-space: nowrap; animation: marquee 28s linear infinite; }
+        .marquee-item { display: inline-flex; align-items: center; gap: 1.5rem; padding: 0 2rem; font-size: 0.68rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.2); font-weight: 500; }
+        .marquee-dot { width: 4px; height: 4px; background: rgba(255,255,255,0.14); border-radius: 50%; }
+        @keyframes marquee { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+        /* =====================================================
+           DORES (PAIN SECTION)
+        ===================================================== */
+        .pain-section { padding: 7rem 0; background: var(--gray-100); }
+        .pain-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+        .pain-header { text-align: center; margin-bottom: 4rem; }
+        .section-label { font-size: 0.68rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gray-400); font-weight: 600; margin-bottom: 0.8rem; }
+        .section-title { font-size: clamp(2.2rem, 3.5vw, 3.8rem); font-weight: 300; letter-spacing: -1.5px; line-height: 1.1; color: var(--black); }
+        .section-title strong { font-weight: 700; }
+        .pain-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .pain-card { background: var(--white); border: 1px solid var(--gray-200); padding: 2.5rem; transition: border-color 0.3s; }
+        .pain-card:hover { border-color: var(--black); }
+        .pain-icon { font-size: 1.8rem; margin-bottom: 1.2rem; color: var(--gray-400); }
+        .pain-title { font-size: 1.1rem; font-weight: 600; color: var(--black); margin-bottom: 0.7rem; }
+        .pain-text { font-size: 0.875rem; color: var(--gray-600); line-height: 1.8; font-weight: 300; }
+
+        /* =====================================================
+           SOLUÇÃO — O QUE FAZEMOS
+        ===================================================== */
+        .solution-section { padding: 8rem 0; background: var(--white); }
+        .solution-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+        .solution-intro {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 5rem; align-items: end; margin-bottom: 5rem;
+        }
+        .solution-desc { color: var(--gray-600); font-size: 1rem; line-height: 1.9; font-weight: 300; }
+        .solution-desc strong { color: var(--black); font-weight: 600; }
+        .solution-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr);
+            border: 1px solid var(--gray-200);
+        }
+        .sol-card {
+            padding: 3rem; border-right: 1px solid var(--gray-200);
+            border-bottom: 1px solid var(--gray-200);
+            position: relative; overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        .sol-card::before { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 0; background: var(--black); transition: height 0.42s cubic-bezier(.4,0,.2,1); z-index: 0; }
+        .sol-card:hover::before { height: 100%; }
+        .sol-card > * { position: relative; z-index: 1; }
+        .sol-card:nth-child(2n) { border-right: none; }
+        .sol-card:nth-last-child(-n+2) { border-bottom: none; }
+        .sol-card:hover .sol-num,
+        .sol-card:hover .sol-title,
+        .sol-card:hover .sol-text { color: rgba(255,255,255,0.85) !important; }
+        .sol-card:hover .sol-icon { background: rgba(255,255,255,0.1); color: var(--white); }
+        .sol-card:hover .sol-list li { color: rgba(255,255,255,0.55) !important; }
+        .sol-num { font-family: 'Cormorant Garamond', serif; font-size: 0.75rem; letter-spacing: 2px; color: var(--gray-400); margin-bottom: 1.5rem; transition: color 0.4s; }
+        .sol-icon { width: 52px; height: 52px; background: var(--gray-100); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: var(--black); margin-bottom: 1.5rem; transition: all 0.4s; }
+        .sol-title { font-size: 1.4rem; font-weight: 600; color: var(--black); margin-bottom: 0.8rem; transition: color 0.4s; }
+        .sol-text { font-size: 0.875rem; color: var(--gray-600); line-height: 1.8; font-weight: 300; margin-bottom: 1.2rem; transition: color 0.4s; }
+        .sol-list { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
+        .sol-list li { font-size: 0.8rem; color: var(--gray-400); transition: color 0.4s; display: flex; align-items: center; gap: 8px; }
+        .sol-list li::before { content: '—'; font-size: 0.7rem; flex-shrink: 0; }
+
+        /* =====================================================
+           RESULTADOS (BLACK SECTION)
+        ===================================================== */
+        .results-section { padding: 7rem 0; background: var(--black); position: relative; overflow: hidden; }
+        .results-bg-text { position: absolute; font-family: 'Cormorant Garamond', serif; font-size: 20vw; font-weight: 700; color: rgba(255,255,255,0.02); top: 50%; left: 50%; transform: translate(-50%,-50%); white-space: nowrap; pointer-events: none; letter-spacing: -8px; }
+        .results-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 2; }
+        .results-header { text-align: center; margin-bottom: 5rem; }
+        .results-header .section-label { color: rgba(255,255,255,0.28); }
+        .results-header .section-title { color: var(--white); }
+        .results-grid { display: grid; grid-template-columns: repeat(4,1fr); }
+        .result-item {
+            text-align: center; padding: 3rem 1.5rem;
+            border-right: 1px solid rgba(255,255,255,0.06);
+            position: relative;
+        }
+        .result-item:last-child { border-right: none; }
+        .result-num { font-family: 'Cormorant Garamond', serif; font-size: 4.8rem; font-weight: 700; color: var(--white); letter-spacing: -3px; line-height: 1; margin-bottom: 0.4rem; }
+        .result-suffix { font-size: 2.5rem; }
+        .result-label { font-size: 0.75rem; color: rgba(255,255,255,0.28); letter-spacing: 2px; text-transform: uppercase; font-weight: 400; }
+        .result-sub { font-size: 0.7rem; color: rgba(255,255,255,0.18); margin-top: 0.3rem; }
+
+        /* Case highlight */
+        .case-highlight {
+            margin-top: 4rem;
+            background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+            padding: 3rem 4rem;
+            display: grid; grid-template-columns: 1fr auto;
+            gap: 3rem; align-items: center;
+        }
+        .case-quote { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; font-style: italic; font-weight: 300; color: rgba(255,255,255,0.65); line-height: 1.6; }
+        .case-quote strong { font-style: normal; font-weight: 600; color: var(--white); }
+        .case-author { text-align: right; white-space: nowrap; }
+        .case-author-name { font-size: 0.9rem; font-weight: 600; color: var(--white); }
+        .case-author-role { font-size: 0.78rem; color: rgba(255,255,255,0.28); margin-top: 3px; }
+        .case-result-tag {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1);
+            padding: 4px 12px; font-size: 0.65rem; letter-spacing: 2px;
+            text-transform: uppercase; color: rgba(255,255,255,0.45); margin-top: 8px;
+        }
+
+        /* =====================================================
+           PLATAFORMAS
+        ===================================================== */
+        .plat-section { padding: 7rem 0; background: var(--gray-100); }
+        .plat-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+        .plat-header { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: end; margin-bottom: 4rem; }
+        .plat-header-desc { font-size: 0.95rem; color: var(--gray-600); line-height: 1.85; font-weight: 300; }
+        .plat-header-desc strong { color: var(--black); }
+        .plat-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; }
+        .plat-card {
+            background: var(--white); border: 1px solid var(--gray-200);
+            padding: 2.5rem 2rem;
+            transition: all 0.35s ease;
+            position: relative; overflow: hidden;
+        }
+        .plat-card::after { content: ''; position: absolute; bottom: 0; left: 0; width: 3px; height: 0; background: var(--black); transition: height 0.35s ease; }
+        .plat-card:hover { border-color: var(--black); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+        .plat-card:hover::after { height: 100%; }
+        .plat-logo { font-size: 2.2rem; margin-bottom: 1.4rem; }
+        .plat-logo.google { color: #4285f4; }
+        .plat-logo.meta   { color: #1877f2; }
+        .plat-logo.tiktok { color: #ff0050; }
+        .plat-logo.youtube{ color: #ff0000; }
+        .plat-name { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 600; color: var(--black); margin-bottom: 0.4rem; }
+        .plat-tagline { font-size: 0.72rem; color: var(--gray-400); letter-spacing: 1px; margin-bottom: 1.2rem; }
+        .plat-features { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+        .plat-features li { font-size: 0.8rem; color: var(--gray-600); display: flex; align-items: center; gap: 8px; }
+        .plat-features li i { font-size: 0.6rem; color: var(--gray-400); }
+
+        /* =====================================================
+           PROCESSO
+        ===================================================== */
+        .process-section { padding: 8rem 0; background: var(--white); }
+        .process-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+        .process-header { margin-bottom: 5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: end; }
+        .process-header-desc { font-size: 0.95rem; color: var(--gray-600); line-height: 1.85; font-weight: 300; }
+        .process-steps { display: grid; grid-template-columns: repeat(5,1fr); gap: 0; position: relative; }
+        .process-steps::before {
+            content: ''; position: absolute;
+            top: 32px; left: 10%; right: 10%;
+            height: 1px; background: var(--gray-200); z-index: 0;
+        }
+        .process-step { text-align: center; padding: 0 1rem; position: relative; z-index: 1; }
+        .step-number {
+            width: 64px; height: 64px; border-radius: 50%;
+            background: var(--white); border: 1px solid var(--gray-200);
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 700; color: var(--black);
+            transition: all 0.3s;
+        }
+        .process-step:hover .step-number { background: var(--black); color: var(--white); border-color: var(--black); }
+        .step-icon { font-size: 1rem; margin-bottom: 0.75rem; color: var(--gray-400); }
+        .step-title { font-size: 0.9rem; font-weight: 600; color: var(--black); margin-bottom: 0.5rem; }
+        .step-text { font-size: 0.78rem; color: var(--gray-600); line-height: 1.7; font-weight: 300; }
+        .step-day { font-size: 0.62rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gray-400); margin-top: 0.5rem; font-family: 'Cormorant Garamond', serif; }
+
+        /* =====================================================
+           PLANOS / PREÇOS
+        ===================================================== */
+        .pricing-section { padding: 8rem 0; background: var(--black); position: relative; overflow: hidden; }
+        .pricing-bg { position: absolute; font-family: 'Cormorant Garamond', serif; font-size: 22vw; font-weight: 700; color: rgba(255,255,255,0.018); top: 50%; right: -5%; transform: translateY(-50%); pointer-events: none; letter-spacing: -10px; }
+        .pricing-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 2; }
+        .pricing-header { text-align: center; margin-bottom: 4rem; }
+        .pricing-header .section-label { color: rgba(255,255,255,0.28); }
+        .pricing-header .section-title { color: var(--white); }
+        .pricing-note { font-size: 0.85rem; color: rgba(255,255,255,0.3); margin-top: 0.8rem; font-weight: 300; }
+        .pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: rgba(255,255,255,0.06); }
+        .plan-card {
+            background: var(--black); padding: 3rem 2.5rem;
+            position: relative; transition: background 0.3s;
+        }
+        .plan-card.highlight { background: var(--white); }
+        .plan-card:hover:not(.highlight) { background: #111; }
+        .plan-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-size: 0.55rem; letter-spacing: 2.5px; text-transform: uppercase;
+            font-weight: 600; padding: 3px 10px; margin-bottom: 1.5rem;
+        }
+        .plan-card:not(.highlight) .plan-badge { background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.4); border: 1px solid rgba(255,255,255,0.1); }
+        .plan-card.highlight .plan-badge { background: var(--black); color: var(--white); }
+        .plan-name { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 600; margin-bottom: 0.5rem; }
+        .plan-card:not(.highlight) .plan-name { color: var(--white); }
+        .plan-card.highlight .plan-name { color: var(--black); }
+        .plan-tagline { font-size: 0.8rem; font-weight: 300; margin-bottom: 2rem; }
+        .plan-card:not(.highlight) .plan-tagline { color: rgba(255,255,255,0.3); }
+        .plan-card.highlight .plan-tagline { color: var(--gray-600); }
+        .plan-price { margin-bottom: 2rem; }
+        .plan-price-val {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem; font-weight: 700; letter-spacing: -2px; line-height: 1;
+        }
+        .plan-card:not(.highlight) .plan-price-val { color: var(--white); }
+        .plan-card.highlight .plan-price-val { color: var(--black); }
+        .plan-price-period { font-size: 0.75rem; font-weight: 300; margin-top: 4px; }
+        .plan-card:not(.highlight) .plan-price-period { color: rgba(255,255,255,0.28); }
+        .plan-card.highlight .plan-price-period { color: var(--gray-400); }
+        .plan-divider { height: 1px; margin-bottom: 2rem; }
+        .plan-card:not(.highlight) .plan-divider { background: rgba(255,255,255,0.07); }
+        .plan-card.highlight .plan-divider { background: var(--gray-200); }
+        .plan-features { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2.5rem; }
+        .plan-features li { font-size: 0.83rem; display: flex; align-items: flex-start; gap: 0.75rem; line-height: 1.5; }
+        .plan-card:not(.highlight) .plan-features li { color: rgba(255,255,255,0.55); }
+        .plan-card.highlight .plan-features li { color: var(--gray-600); }
+        .plan-features li i { font-size: 0.65rem; flex-shrink: 0; margin-top: 3px; }
+        .plan-card:not(.highlight) .plan-features li i { color: rgba(255,255,255,0.28); }
+        .plan-card.highlight .plan-features li i { color: var(--black); }
+        .plan-features li.featured-item { font-weight: 600; }
+        .plan-card.highlight .plan-features li.featured-item { color: var(--black); }
+        .plan-cta {
+            display: block; width: 100%; padding: 0.95rem;
+            text-align: center; font-size: 0.85rem; font-weight: 600;
+            transition: all 0.3s;
+        }
+        .plan-card:not(.highlight) .plan-cta { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.75); border: 1px solid rgba(255,255,255,0.12); }
+        .plan-card:not(.highlight) .plan-cta:hover { background: var(--white); color: var(--black); border-color: var(--white); }
+        .plan-card.highlight .plan-cta { background: var(--black); color: var(--white); border: 1px solid var(--black); }
+        .plan-card.highlight .plan-cta:hover { background: transparent; color: var(--black); }
+
+        /* =====================================================
+           DIFERENCIAIS
+        ===================================================== */
+        .diff-section { padding: 7rem 0; background: var(--white); }
+        .diff-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+        .diff-header { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: end; margin-bottom: 4rem; }
+        .diff-header-desc { font-size: 0.95rem; color: var(--gray-600); line-height: 1.85; font-weight: 300; }
+        .diff-grid { display: grid; grid-template-columns: repeat(3,1fr); border: 1px solid var(--gray-200); }
+        .diff-card {
+            padding: 3rem; border-right: 1px solid var(--gray-200);
+            border-bottom: 1px solid var(--gray-200); position: relative;
+            overflow: hidden; transition: all 0.35s;
+        }
+        .diff-card:nth-child(3n) { border-right: none; }
+        .diff-card:nth-last-child(-n+3) { border-bottom: none; }
+        .diff-card:hover { background: var(--gray-100); }
+        .diff-num { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 700; color: var(--gray-200); line-height: 1; margin-bottom: 1rem; letter-spacing: -2px; }
+        .diff-icon { font-size: 1.2rem; color: var(--black); margin-bottom: 1rem; }
+        .diff-title { font-size: 1.1rem; font-weight: 600; color: var(--black); margin-bottom: 0.65rem; }
+        .diff-text { font-size: 0.85rem; color: var(--gray-600); line-height: 1.8; font-weight: 300; }
+
+        /* =====================================================
+           SECTORIAL — para quem é
+        ===================================================== */
+        .sectors-section { padding: 7rem 0; background: var(--gray-100); }
+        .sectors-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+        .sectors-header { text-align: center; margin-bottom: 4rem; }
+        .sectors-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; }
+        .sector-card {
+            background: var(--white); border: 1px solid var(--gray-200);
+            padding: 2rem 1.8rem; transition: all 0.3s;
+            display: flex; flex-direction: column; gap: 0.75rem;
+        }
+        .sector-card:hover { border-color: var(--black); transform: translateY(-4px); box-shadow: 0 10px 32px rgba(0,0,0,0.07); }
+        .sector-icon { font-size: 1.6rem; color: var(--gray-400); }
+        .sector-name { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; color: var(--black); }
+        .sector-desc { font-size: 0.78rem; color: var(--gray-600); line-height: 1.7; font-weight: 300; }
+
+        /* =====================================================
+           FAQ
+        ===================================================== */
+        .faq-section { padding: 7rem 0; background: var(--white); }
+        .faq-inner { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+        .faq-header { text-align: center; margin-bottom: 4rem; }
+        .faq-list { display: flex; flex-direction: column; }
+        .faq-item { border-bottom: 1px solid var(--gray-200); }
+        .faq-item:first-child { border-top: 1px solid var(--gray-200); }
+        .faq-question {
+            width: 100%; background: none; border: none; cursor: pointer;
+            padding: 1.5rem 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+            font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 500;
+            color: var(--black); text-align: left; transition: color 0.2s;
+        }
+        .faq-question:hover { color: var(--gray-600); }
+        .faq-icon { width: 28px; height: 28px; background: var(--gray-100); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; color: var(--black); flex-shrink: 0; transition: all 0.3s; }
+        .faq-item.open .faq-icon { background: var(--black); color: var(--white); transform: rotate(45deg); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0,1,0,1); }
+        .faq-item.open .faq-answer { transition: max-height 0.5s ease-in-out; }
+        .faq-answer-inner { padding: 0 0 1.5rem; font-size: 0.9rem; color: var(--gray-600); line-height: 1.85; font-weight: 300; }
+        .faq-answer-inner strong { color: var(--black); font-weight: 600; }
+
+        /* =====================================================
+           CTA FINAL — URGÊNCIA
+        ===================================================== */
+        .urgency-section {
+            padding: 8rem 0;
+            background: var(--black);
+            text-align: center;
+            position: relative; overflow: hidden;
+        }
+        .urgency-section::before {
+            content: '';
+            position: absolute; inset: 0;
+            background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+        }
+        .urgency-inner { max-width: 700px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 2; }
+        .urgency-label {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: 0.68rem; letter-spacing: 3px; text-transform: uppercase;
+            color: rgba(255,255,255,0.3); margin-bottom: 2rem;
+        }
+        .urgency-dot { width: 6px; height: 6px; background: #fff; border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
+        .urgency-title { font-size: clamp(2.4rem, 4vw, 3.8rem); font-weight: 300; color: var(--white); letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 1.5rem; }
+        .urgency-title strong { font-weight: 700; display: block; }
+        .urgency-text { font-size: 1rem; color: rgba(255,255,255,0.4); line-height: 1.85; font-weight: 300; margin-bottom: 3rem; }
+        .urgency-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .urgency-guarantee { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 2rem; font-size: 0.78rem; color: rgba(255,255,255,0.2); }
+        .urgency-guarantee i { font-size: 0.75rem; }
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+        footer { background: var(--black); border-top: 1px solid rgba(255,255,255,0.06); }
+        .footer-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+        .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4rem; padding: 5rem 0 4rem; border-bottom: 1px solid rgba(255,255,255,0.06); }
+        .footer-brand-name { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 700; color: var(--white); margin-bottom: 0.8rem; }
+        .footer-tagline { font-size: 0.875rem; color: rgba(255,255,255,0.25); line-height: 1.75; font-weight: 300; max-width: 280px; margin-bottom: 1.5rem; }
+        .footer-socials { display: flex; gap: 0.75rem; }
+        .social-btn { width: 36px; height: 36px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; color: rgba(255,255,255,0.35); transition: all 0.3s; }
+        .social-btn:hover { background: var(--white); color: var(--black); border-color: var(--white); }
+        .footer-col-title { font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.22); font-weight: 600; margin-bottom: 1.5rem; }
+        .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+        .footer-links a { font-size: 0.875rem; color: rgba(255,255,255,0.32); font-weight: 300; transition: color 0.3s; }
+        .footer-links a:hover { color: var(--white); }
+        .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 0; flex-wrap: wrap; gap: 1rem; }
+        .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.18); font-weight: 300; }
+        .footer-legal { display: flex; gap: 1.5rem; }
+        .footer-legal a { font-size: 0.78rem; color: rgba(255,255,255,0.18); transition: color 0.3s; }
+        .footer-legal a:hover { color: rgba(255,255,255,0.5); }
+
+        /* =====================================================
+           WHATSAPP FLOAT
+        ===================================================== */
+        .whatsapp-float {
+            position: fixed; bottom: 2rem; right: 2rem;
+            width: 52px; height: 52px;
+            background: var(--black); border: 1px solid rgba(255,255,255,0.1);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--white); font-size: 1.3rem;
+            transition: all 0.3s; z-index: 500;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        .whatsapp-float:hover { background: #25d366; border-color: #25d366; transform: scale(1.1); }
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+        @media (max-width: 1024px) {
+            .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
+            .hero-visual { display: none; }
+            .solution-intro { grid-template-columns: 1fr; gap: 2rem; }
+            .solution-grid { grid-template-columns: 1fr; }
+            .sol-card:nth-child(2n) { border-right: 1px solid var(--gray-200); }
+            .sol-card { border-right: none; }
+            .results-grid { grid-template-columns: repeat(2,1fr); }
+            .result-item:nth-child(2) { border-right: none; }
+            .result-item:nth-child(2n) { border-right: none; }
+            .plat-grid { grid-template-columns: repeat(2,1fr); }
+            .process-steps { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+            .process-steps::before { display: none; }
+            .pricing-grid { grid-template-columns: 1fr; }
+            .diff-grid { grid-template-columns: 1fr 1fr; }
+            .diff-card:nth-child(3n) { border-right: 1px solid var(--gray-200); }
+            .diff-card:nth-child(2n) { border-right: none; }
+            .sectors-grid { grid-template-columns: repeat(2,1fr); }
+            .plat-header { grid-template-columns: 1fr; gap: 1.5rem; }
+            .diff-header { grid-template-columns: 1fr; gap: 1.5rem; }
+            .process-header { grid-template-columns: 1fr; gap: 1.5rem; }
+            .case-highlight { grid-template-columns: 1fr; gap: 1.5rem; padding: 2rem; }
+            .case-author { text-align: left; }
+            .footer-top { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+        }
+        @media (max-width: 768px) {
+            .pain-grid { grid-template-columns: 1fr; }
+            .results-grid { grid-template-columns: 1fr 1fr; }
+            .plat-grid { grid-template-columns: 1fr 1fr; }
+            .process-steps { grid-template-columns: 1fr; }
+            .diff-grid { grid-template-columns: 1fr; }
+            .sectors-grid { grid-template-columns: 1fr 1fr; }
+            .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+            .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+            .hero-inner { padding: 6rem 2rem 4rem; }
+            .sol-card:nth-child(2n) { border-right: none; }
+        }
+        @media (max-width: 480px) {
+            .sectors-grid { grid-template-columns: 1fr; }
+            .plat-grid { grid-template-columns: 1fr; }
+            .results-grid { grid-template-columns: 1fr; }
+            .result-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
+        }
+    
+        /* ===== TOPNAV UNIVERSAL ===== */
+        .navbar { padding: 1.15rem 0; }
+        .nav-inner { max-width: 1320px; }
+        .nav-logo span { font-weight: 300; }
+        .nav-links { align-items: center; gap: 1.4rem; }
+        .nav-menu-item { position: relative; display: flex; align-items: center; }
+        .nav-dropdown-trigger {
+            display: inline-flex; align-items: center; gap: 0.45rem;
+            border: 0; background: transparent; color: var(--gray-600);
+            font: inherit; font-size: 0.875rem; font-weight: 500;
+            letter-spacing: 0.3px; cursor: pointer; padding: 0;
+            transition: color 0.3s ease;
+        }
+        .nav-dropdown-trigger:hover { color: var(--black); }
+        .nav-dropdown-trigger .dropdown-toggle { color: var(--gray-400); }
+        .nav-menu-item.active .nav-dropdown-trigger,
+        .nav-menu-item.active .dropdown-toggle { color: var(--black); }
+        .dropdown-menu {
+            position: absolute; top: calc(100% + 0.95rem); left: 0;
+            min-width: 260px; padding: 0.55rem; background: var(--white);
+            border: 1px solid var(--gray-200); border-radius: 8px;
+            box-shadow: 0 16px 42px rgba(0,0,0,0.09);
+            opacity: 0; visibility: hidden; transform: translateY(-8px);
+            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+            z-index: 1001;
+        }
+        .services-dropdown { min-width: 540px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.25rem; }
+        .areas-dropdown { min-width: 230px; }
+        .nav-menu-item.active .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-item {
+            display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 0.95rem;
+            color: var(--gray-600); text-decoration: none; border-radius: 6px;
+            font-size: 0.86rem; font-weight: 500; transition: background 0.25s ease, color 0.25s ease;
+        }
+        .dropdown-item::after { display: none !important; }
+        .dropdown-item i { width: 1rem; text-align: center; color: var(--gray-400); font-size: 0.9rem; }
+        .dropdown-item:hover { background: var(--gray-100); color: var(--black); }
+        .dropdown-item:hover i { color: var(--black); }
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .nav-links.open {
+                display: flex; flex-direction: column; position: fixed; inset: 0;
+                background: var(--white); align-items: stretch; justify-content: center;
+                gap: 0.75rem; z-index: 999; padding: 5rem 2rem;
+            }
+            .nav-links.open > li { width: min(100%, 360px); margin: 0 auto; }
+            .nav-links.open a,
+            .nav-links.open .nav-dropdown-trigger { font-size: 1.15rem; color: var(--black); width: 100%; justify-content: space-between; }
+            .nav-links.open .dropdown-menu { position: static; display: none; min-width: 0; width: 100%; box-shadow: none; border: 0; border-radius: 0; padding: 0.35rem 0 0 0; margin: 0; opacity: 1; visibility: visible; transform: none; }
+            .nav-links.open .nav-menu-item.active .dropdown-menu { display: grid; }
+            .nav-links.open .services-dropdown { grid-template-columns: 1fr; }
+            .nav-links.open .dropdown-item { font-size: 0.95rem; padding: 0.7rem 0.8rem; }
+            .nav-cta { display: inline-flex; justify-content: center; width: 100%; }
+        }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════ NAVBAR ══════════════════════ -->
+<nav class="navbar" id="navbar">
+    <div class="nav-inner">
+        <a href="index.html" class="nav-logo"><img src="assets/images/logo-principal.png" alt="BmLev"></a>
+        <ul class="nav-links" id="navLinks">
+            <li class="nav-menu-item" id="servicesMenu">
+                <a href="#services">
+                    Serviços
+                    <span class="dropdown-toggle"><i class="fas fa-chevron-down"></i></span>
+                </a>
+                <div class="dropdown-menu">
+                    <a href="marketing.html" class="dropdown-item">
+                        <i class="fas fa-bullseye"></i>
+                        <span>Marketing Digital</span>
+                    </a>
+                    <a href="consultoria.html" class="dropdown-item">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Consultoria Empresarial</span>
+                    </a>
+                    <a href="branding.html" class="dropdown-item">
+                        <i class="fas fa-palette"></i>
+                        <span>Branding & Identidade</span>
+                    </a>
+                    <a href="web.html" class="dropdown-item">
+                        <i class="fas fa-code"></i>
+                        <span>Desenvolvimento Web</span>
+                    </a>
+                    <a href="trafego.html" class="dropdown-item">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Gestão de Tráfego</span>
+                    </a>
+                    <a href="automacao.html" class="dropdown-item">
+                        <i class="fas fa-cogs"></i>
+                        <span>Automação & TI</span>
+                    </a>
+                </div>
+            </li>
+            <li><a href="#about">Sobre</a></li>
+            <li><a href="#team">Equipa</a></li>
+            <li><a href="#products">Produtos</a></li>
+            <li><a href="#process">Processo</a></li>
+            <li><a href="#testimonials">Clientes</a></li>
+            <li><a href="agendamento.html" class="nav-cta">Agendar Grátis</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+
+<!-- ══════════════════════ HERO ══════════════════════ -->
+<section class="hero" id="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-diagonal"></div>
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+
+    <div class="hero-inner">
+        <!-- Coluna esquerda — copy -->
+        <div class="hero-content">
+            <div class="hero-breadcrumb">
+                <a href="index.html">BmLev Services</a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="index.html#services">Serviços</a>
+                <i class="fas fa-chevron-right"></i>
+                <span style="color:rgba(255,255,255,0.55)">Gestão de Tráfego Pago</span>
+            </div>
+            <div class="hero-badge">
+                <div class="hero-badge-dot"></div>
+                Especialistas em Tráfego Pago — Angola
+            </div>
+            <h1 class="hero-title">
+                O seu dinheiro em ads<br>
+                <strong>a trabalhar por si.</strong>
+                <em>Sem desperdício.</em>
+            </h1>
+            <p class="hero-desc">
+                <strong>Google, Meta, TikTok e YouTube Ads</strong> geridos por especialistas com segmentação precisa para o mercado angolano. Cada kwanza investido rastreado, optimizado e convertido em resultados reais para o seu negócio.
+            </p>
+            <div class="hero-actions">
+                <a href="https://wa.me/244937341683?text=Olá!%20Quero%20saber%20mais%20sobre%20Gestão%20de%20Tráfego%20Pago." target="_blank" class="btn-primary">
+                    <i class="fab fa-whatsapp"></i> Falar com Especialista
+                </a>
+                <a href="#planos" class="btn-secondary">
+                    Ver Planos e Preços <i class="fas fa-arrow-down"></i>
+                </a>
+            </div>
+            <div class="hero-trust">
+                <div class="hero-trust-item"><i class="fas fa-check"></i> ROI comprovado em 60 dias</div>
+                <div class="hero-trust-item"><i class="fas fa-check"></i> Relatórios semanais transparentes</div>
+                <div class="hero-trust-item"><i class="fas fa-check"></i> Sem contrato anual obrigatório</div>
+            </div>
+        </div>
+
+        <!-- Coluna direita — plataformas visual -->
+        <div class="hero-visual" data-aos="fade-left" data-aos-delay="200">
+            <div class="hv-platform">
+                <div class="hv-icon google"><i class="fab fa-google"></i></div>
+                <div class="hv-info">
+                    <div class="hv-name">Google Ads</div>
+                    <div class="hv-detail">Search · Display · Shopping · YouTube</div>
+                    <div class="hv-bar"><div class="hv-bar-fill" style="width:88%"></div></div>
+                </div>
+                <div class="hv-metric">
+                    <div class="hv-metric-val">4.2x</div>
+                    <div class="hv-metric-lbl">ROAS médio</div>
+                </div>
+            </div>
+            <div class="hv-platform">
+                <div class="hv-icon meta"><i class="fab fa-meta"></i></div>
+                <div class="hv-info">
+                    <div class="hv-name">Meta Ads</div>
+                    <div class="hv-detail">Facebook · Instagram · Reels · Stories</div>
+                    <div class="hv-bar"><div class="hv-bar-fill" style="width:82%"></div></div>
+                </div>
+                <div class="hv-metric">
+                    <div class="hv-metric-val">−42%</div>
+                    <div class="hv-metric-lbl">CPL vs. média</div>
+                </div>
+            </div>
+            <div class="hv-platform">
+                <div class="hv-icon tiktok"><i class="fab fa-tiktok"></i></div>
+                <div class="hv-info">
+                    <div class="hv-name">TikTok Ads</div>
+                    <div class="hv-detail">In-Feed · TopView · Branded Hashtag</div>
+                    <div class="hv-bar"><div class="hv-bar-fill" style="width:65%"></div></div>
+                </div>
+                <div class="hv-metric">
+                    <div class="hv-metric-val">3.8x</div>
+                    <div class="hv-metric-lbl">Alcance</div>
+                </div>
+            </div>
+            <div class="hv-platform">
+                <div class="hv-icon youtube"><i class="fab fa-youtube"></i></div>
+                <div class="hv-info">
+                    <div class="hv-name">YouTube Ads</div>
+                    <div class="hv-detail">Skippable · Non-skip · Bumper · Discovery</div>
+                    <div class="hv-bar"><div class="hv-bar-fill" style="width:70%"></div></div>
+                </div>
+                <div class="hv-metric">
+                    <div class="hv-metric-val">2.1 KZ</div>
+                    <div class="hv-metric-lbl">CPV médio</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-scroll">
+        Descobrir <div class="hero-scroll-line"></div>
+    </div>
+</section>
+
+<!-- ══════════════════════ MARQUEE ══════════════════════ -->
+<div class="marquee-section">
+    <div class="marquee-track">
+        <div class="marquee-item">Google Ads <div class="marquee-dot"></div></div>
+        <div class="marquee-item">Meta Ads <div class="marquee-dot"></div></div>
+        <div class="marquee-item">TikTok Ads <div class="marquee-dot"></div></div>
+        <div class="marquee-item">YouTube Ads <div class="marquee-dot"></div></div>
+        <div class="marquee-item">Retargeting <div class="marquee-dot"></div></div>
+        <div class="marquee-item">A/B Testing <div class="marquee-dot"></div></div>
+        <div class="marquee-item">Pixel & Tag Manager <div class="marquee-dot"></div></div>
+        <div class="marquee-item">Funil de Conversão <div class="marquee-dot"></div></div>
+        <div class="marquee-item">Segmentação Angola <div class="marquee-dot"></div></div>
+        <div class="marquee-item">Lookalike Audiences <div class="marquee-dot"></div></div>
+        <div class="marquee-item">Dashboard em Tempo Real <div class="marquee-dot"></div></div>
+        <div class="marquee-item">Relatórios Semanais <div class="marquee-dot"></div></div>
+        <!-- duplicado para loop infinito -->
+        <div class="marquee-item">Google Ads <div class="marquee-dot"></div></div>
+        <div class="marquee-item">Meta Ads <div class="marquee-dot"></div></div>
+        <div class="marquee-item">TikTok Ads <div class="marquee-dot"></div></div>
+        <div class="marquee-item">YouTube Ads <div class="marquee-dot"></div></div>
+        <div class="marquee-item">Retargeting <div class="marquee-dot"></div></div>
+        <div class="marquee-item">A/B Testing <div class="marquee-dot"></div></div>
+        <div class="marquee-item">Pixel & Tag Manager <div class="marquee-dot"></div></div>
+        <div class="marquee-item">Funil de Conversão <div class="marquee-dot"></div></div>
+        <div class="marquee-item">Segmentação Angola <div class="marquee-dot"></div></div>
+        <div class="marquee-item">Lookalike Audiences <div class="marquee-dot"></div></div>
+        <div class="marquee-item">Dashboard em Tempo Real <div class="marquee-dot"></div></div>
+        <div class="marquee-item">Relatórios Semanais <div class="marquee-dot"></div></div>
+    </div>
+</div>
+
+<!-- ══════════════════════ DORES ══════════════════════ -->
+<section class="pain-section" id="problema">
+    <div class="pain-inner">
+        <div class="pain-header" data-aos="fade-up">
+            <div class="section-label">O Problema Real</div>
+            <h2 class="section-title">Porque é que o seu dinheiro em ads<br><strong>está a desaparecer?</strong></h2>
+        </div>
+        <div class="pain-grid">
+            <div class="pain-card" data-aos="fade-up" data-aos-delay="0">
+                <div class="pain-icon"><i class="fas fa-fire"></i></div>
+                <div class="pain-title">Budget a arder sem retorno</div>
+                <div class="pain-text">A maioria das empresas angolanas perde entre 35% a 60% do orçamento em ads por falta de segmentação correcta, criativos fracos e estruturas de campanha mal configuradas. O dinheiro sai mas os clientes não chegam.</div>
+            </div>
+            <div class="pain-card" data-aos="fade-up" data-aos-delay="80">
+                <div class="pain-icon"><i class="fas fa-eye-slash"></i></div>
+                <div class="pain-title">Sem dados, sem decisões</div>
+                <div class="pain-text">Investir em anúncios sem Pixel configurado, sem rastreamento de conversões e sem dashboards claros é o mesmo que conduzir com os olhos fechados. Não sabe o que funciona nem onde está a perder dinheiro.</div>
+            </div>
+            <div class="pain-card" data-aos="fade-up" data-aos-delay="160">
+                <div class="pain-icon"><i class="fas fa-user-times"></i></div>
+                <div class="pain-title">Alcança as pessoas erradas</div>
+                <div class="pain-text">Anúncios sem segmentação geográfica e demográfica precisa para Angola mostram o seu produto a pessoas que nunca comprarão. Alcance em Luanda, Benguela e Huambo com públicos cirúrgicos exige conhecimento local profundo.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════ SOLUÇÃO ══════════════════════ -->
+<section class="solution-section" id="solucao">
+    <div class="solution-inner">
+        <div class="solution-intro" data-aos="fade-up">
+            <div>
+                <div class="section-label">A Nossa Solução</div>
+                <h2 class="section-title">O que fazemos<br><strong>de diferente</strong></h2>
+            </div>
+            <p class="solution-desc">
+                Não somos uma agência genérica. A BmLev conhece profundamente o comportamento digital do consumidor angolano — os horários de pico, os formatos que convertem, as plataformas onde o seu cliente está. <strong>Aplicamos esse conhecimento em cada kwanza que gere.</strong>
+            </p>
+        </div>
+        <div class="solution-grid">
+            <div class="sol-card" data-aos="fade-up">
+                <div class="sol-num">01</div>
+                <div class="sol-icon"><i class="fas fa-crosshairs"></i></div>
+                <div class="sol-title">Segmentação Cirúrgica Angola</div>
+                <div class="sol-text">Criamos audiências personalizadas com base nos dados do seu cliente ideal: localização (por município), interesses, comportamentos de compra, idioma e faixa etária. Nada é genérico.</div>
+                <ul class="sol-list">
+                    <li>Segmentação por município e bairro</li>
+                    <li>Públicos lookalike dos seus melhores clientes</li>
+                    <li>Exclusão de públicos que não convertem</li>
+                    <li>Retargeting por etapa do funil</li>
+                </ul>
+            </div>
+            <div class="sol-card" data-aos="fade-up" data-aos-delay="80">
+                <div class="sol-num">02</div>
+                <div class="sol-icon"><i class="fas fa-flask"></i></div>
+                <div class="sol-title">Testes A/B Contínuos</div>
+                <div class="sol-text">Testamos permanentemente criativos, textos, chamadas à acção, audiências e páginas de destino. O que funciona é escalado. O que não funciona é cortado imediatamente — sem desperdício.</div>
+                <ul class="sol-list">
+                    <li>Mínimo 3 variantes criativas por campanha</li>
+                    <li>Análise de performance ao fim de 72h</li>
+                    <li>Iteração semanal baseada em dados</li>
+                    <li>Documentação de aprendizagens</li>
+                </ul>
+            </div>
+            <div class="sol-card" data-aos="fade-up" data-aos-delay="0">
+                <div class="sol-num">03</div>
+                <div class="sol-icon"><i class="fas fa-chart-area"></i></div>
+                <div class="sol-title">Tracking & Pixel Completo</div>
+                <div class="sol-text">Configuramos todo o ecossistema de rastreamento — Meta Pixel, Google Tag Manager, eventos de conversão e atribuição multi-toque — para que saiba exactamente de onde vêm os seus clientes.</div>
+                <ul class="sol-list">
+                    <li>Meta Pixel com eventos personalizados</li>
+                    <li>Google Tag Manager configurado</li>
+                    <li>Conversões no Google Ads & Meta</li>
+                    <li>Relatório de atribuição mensal</li>
+                </ul>
+            </div>
+            <div class="sol-card" data-aos="fade-up" data-aos-delay="80">
+                <div class="sol-num">04</div>
+                <div class="sol-icon"><i class="fas fa-link"></i></div>
+                <div class="sol-title">Funil Completo — do Clique à Venda</div>
+                <div class="sol-text">O anúncio é apenas o início. Optimizamos toda a jornada: landing page, formulário, integração com WhatsApp e follow-up. Porque um clique sem conversão é dinheiro desperdiçado.</div>
+                <ul class="sol-list">
+                    <li>Landing pages de alta conversão</li>
+                    <li>Lead directo para WhatsApp Business</li>
+                    <li>Follow-up automático de leads</li>
+                    <li>Optimização da taxa de conversão (CRO)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════ RESULTADOS ══════════════════════ -->
+<section class="results-section" id="resultados">
+    <div class="results-bg-text">TRÁFEGO</div>
+    <div class="results-inner">
+        <div class="results-header" data-aos="fade-up">
+            <div class="section-label">Resultados Comprovados</div>
+            <h2 class="section-title">Números que <strong>falam por si</strong></h2>
+        </div>
+        <div class="results-grid">
+            <div class="result-item" data-aos="fade-up" data-aos-delay="0">
+                <div class="result-num"><span data-count="42">0</span><span class="result-suffix">%</span></div>
+                <div class="result-label">Redução média do CPL</div>
+                <div class="result-sub">vs. gestão anterior do cliente</div>
+            </div>
+            <div class="result-item" data-aos="fade-up" data-aos-delay="80">
+                <div class="result-num"><span data-count="4">0</span><span class="result-suffix">.2x</span></div>
+                <div class="result-label">ROAS médio nas campanhas</div>
+                <div class="result-sub">retorno sobre investimento em ads</div>
+            </div>
+            <div class="result-item" data-aos="fade-up" data-aos-delay="160">
+                <div class="result-num"><span data-count="120">0</span><span class="result-suffix">+</span></div>
+                <div class="result-label">Empresas geridas</div>
+                <div class="result-sub">em Angola e mercado lusófono</div>
+            </div>
+            <div class="result-item" data-aos="fade-up" data-aos-delay="240">
+                <div class="result-num"><span data-count="98">0</span><span class="result-suffix">%</span></div>
+                <div class="result-label">Taxa de retenção</div>
+                <div class="result-sub">clientes que renovam o contrato</div>
+            </div>
+        </div>
+        <div class="case-highlight" data-aos="fade-up">
+            <div>
+                <div class="case-quote">
+                    "Em 3 meses de gestão BmLev, o nosso custo por lead caiu <strong>45%</strong> e triplicámos o volume de contactos qualificados. O dashboard em tempo real mudou completamente a forma como tomamos decisões."
+                </div>
+                <div class="case-result-tag"><i class="fas fa-chart-line"></i> +287% leads · −45% CPL · 4.8x ROAS</div>
+            </div>
+            <div class="case-author">
+                <div class="case-author-name">Samuel B.</div>
+                <div class="case-author-role">Director Comercial, TechSol Angola</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════ PLATAFORMAS ══════════════════════ -->
+<section class="plat-section" id="plataformas">
+    <div class="plat-inner">
+        <div class="plat-header" data-aos="fade-up">
+            <div>
+                <div class="section-label">Plataformas</div>
+                <h2 class="section-title">Onde <strong>gerimos</strong><br>as suas campanhas</h2>
+            </div>
+            <p class="plat-header-desc">
+                Cada plataforma tem o seu algoritmo, os seus formatos e as suas particularidades. A nossa equipa tem certificações activas em todas elas e conhece as nuances do mercado angolano em cada uma. <strong>Não somos generalistas — somos especialistas em cada canal.</strong>
+            </p>
+        </div>
+        <div class="plat-grid">
+            <div class="plat-card" data-aos="fade-up" data-aos-delay="0">
+                <div class="plat-logo google"><i class="fab fa-google"></i></div>
+                <div class="plat-name">Google Ads</div>
+                <div class="plat-tagline">Intenção de compra directa</div>
+                <ul class="plat-features">
+                    <li><i class="fas fa-circle"></i> Search (anúncios de texto)</li>
+                    <li><i class="fas fa-circle"></i> Display (banners visuais)</li>
+                    <li><i class="fas fa-circle"></i> Shopping (produtos físicos)</li>
+                    <li><i class="fas fa-circle"></i> YouTube (vídeo)</li>
+                    <li><i class="fas fa-circle"></i> Performance Max</li>
+                    <li><i class="fas fa-circle"></i> Campanhas locais Angola</li>
+                </ul>
+            </div>
+            <div class="plat-card" data-aos="fade-up" data-aos-delay="80">
+                <div class="plat-logo meta"><i class="fab fa-meta"></i></div>
+                <div class="plat-name">Meta Ads</div>
+                <div class="plat-tagline">Descoberta e consideração</div>
+                <ul class="plat-features">
+                    <li><i class="fas fa-circle"></i> Facebook Feed & Stories</li>
+                    <li><i class="fas fa-circle"></i> Instagram Feed & Reels</li>
+                    <li><i class="fas fa-circle"></i> Messenger Ads</li>
+                    <li><i class="fas fa-circle"></i> Catálogo dinâmico</li>
+                    <li><i class="fas fa-circle"></i> Leads directo WhatsApp</li>
+                    <li><i class="fas fa-circle"></i> Retargeting avançado</li>
+                </ul>
+            </div>
+            <div class="plat-card" data-aos="fade-up" data-aos-delay="160">
+                <div class="plat-logo tiktok"><i class="fab fa-tiktok"></i></div>
+                <div class="plat-name">TikTok Ads</div>
+                <div class="plat-tagline">Audiências jovens e virais</div>
+                <ul class="plat-features">
+                    <li><i class="fas fa-circle"></i> In-Feed Video Ads</li>
+                    <li><i class="fas fa-circle"></i> TopView (primeiro ecrã)</li>
+                    <li><i class="fas fa-circle"></i> Branded Hashtag Challenge</li>
+                    <li><i class="fas fa-circle"></i> Spark Ads (boost orgânico)</li>
+                    <li><i class="fas fa-circle"></i> TikTok Shop Ads</li>
+                    <li><i class="fas fa-circle"></i> Targeting 18–35 Angola</li>
+                </ul>
+            </div>
+            <div class="plat-card" data-aos="fade-up" data-aos-delay="240">
+                <div class="plat-logo youtube"><i class="fab fa-youtube"></i></div>
+                <div class="plat-name">YouTube Ads</div>
+                <div class="plat-tagline">Vídeo de alta conversão</div>
+                <ul class="plat-features">
+                    <li><i class="fas fa-circle"></i> TrueView Skippable</li>
+                    <li><i class="fas fa-circle"></i> Non-skippable 15s</li>
+                    <li><i class="fas fa-circle"></i> Bumper Ads 6s</li>
+                    <li><i class="fas fa-circle"></i> Discovery Ads</li>
+                    <li><i class="fas fa-circle"></i> Masthead (alta visibilidade)</li>
+                    <li><i class="fas fa-circle"></i> Sequência de vídeos</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════ PROCESSO ══════════════════════ -->
+<section class="process-section" id="processo">
+    <div class="process-inner">
+        <div class="process-header" data-aos="fade-up">
+            <div>
+                <div class="section-label">Como Trabalhamos</div>
+                <h2 class="section-title">Do briefing<br>ao <strong>primeiro resultado</strong></h2>
+            </div>
+            <p class="process-header-desc">
+                O nosso processo é transparente, estruturado e orientado a resultados. Nada é feito ao acaso. Cada acção tem um objectivo mensurável e um prazo definido. Nas primeiras 4 semanas, já terá dados concretos sobre o que funciona para o seu negócio em Angola.
+            </p>
+        </div>
+        <div class="process-steps">
+            <div class="process-step" data-aos="fade-up" data-aos-delay="0">
+                <div class="step-number">01</div>
+                <div class="step-icon"><i class="fas fa-clipboard-list"></i></div>
+                <div class="step-title">Diagnóstico & Briefing</div>
+                <div class="step-text">Reunião de 90 min para entender o negócio, o cliente ideal, os concorrentes e os objectivos. Auditoria das campanhas anteriores (se existirem).</div>
+                <div class="step-day">Dia 1–2</div>
+            </div>
+            <div class="process-step" data-aos="fade-up" data-aos-delay="80">
+                <div class="step-number">02</div>
+                <div class="step-icon"><i class="fas fa-map"></i></div>
+                <div class="step-title">Estratégia & Plano</div>
+                <div class="step-text">Definição de plataformas, orçamento por canal, audiências, mensagens-chave e KPIs. Entregamos um documento estratégico completo para aprovação.</div>
+                <div class="step-day">Dia 3–5</div>
+            </div>
+            <div class="process-step" data-aos="fade-up" data-aos-delay="160">
+                <div class="step-number">03</div>
+                <div class="step-icon"><i class="fas fa-code"></i></div>
+                <div class="step-title">Setup Técnico</div>
+                <div class="step-text">Configuração do Pixel, Google Tag Manager, eventos de conversão, landing pages e integrações com WhatsApp. Base técnica sólida antes de gastar um kwanza.</div>
+                <div class="step-day">Dia 5–8</div>
+            </div>
+            <div class="process-step" data-aos="fade-up" data-aos-delay="240">
+                <div class="step-number">04</div>
+                <div class="step-icon"><i class="fas fa-rocket"></i></div>
+                <div class="step-title">Lançamento & Optimização</div>
+                <div class="step-text">Activação das campanhas com monitorização diária nas primeiras 2 semanas. Ajustes rápidos baseados em dados reais de performance.</div>
+                <div class="step-day">Semana 2–4</div>
+            </div>
+            <div class="process-step" data-aos="fade-up" data-aos-delay="320">
+                <div class="step-number">05</div>
+                <div class="step-icon"><i class="fas fa-chart-line"></i></div>
+                <div class="step-title">Relatório & Escala</div>
+                <div class="step-text">Relatório semanal detalhado, reunião mensal de performance e escalamento das campanhas que provam resultados. Mais budget onde há retorno.</div>
+                <div class="step-day">Contínuo</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════ PLANOS & PREÇOS ══════════════════════ -->
+<section class="pricing-section" id="planos">
+    <div class="pricing-bg">PLANOS</div>
+    <div class="pricing-inner">
+        <div class="pricing-header" data-aos="fade-up">
+            <div class="section-label">Planos & Preços</div>
+            <h2 class="section-title">Investimento<br><strong>em kwanzas</strong></h2>
+            <p class="pricing-note">Valores de gestão mensais. O orçamento de publicidade nas plataformas é separado e gerido directamente pelo cliente.</p>
+        </div>
+        <div class="pricing-grid" data-aos="fade-up" data-aos-delay="100">
+
+            <!-- Starter -->
+            <div class="plan-card">
+                <div class="plan-badge"><i class="fas fa-seedling"></i> Starter</div>
+                <div class="plan-name">Starter</div>
+                <div class="plan-tagline">Para quem está a começar</div>
+                <div class="plan-price">
+                    <div class="plan-price-val">120.000<span style="font-size:1.2rem;font-weight:400"> KZ</span></div>
+                    <div class="plan-price-period">por mês · 1 plataforma</div>
+                </div>
+                <div class="plan-divider"></div>
+                <ul class="plan-features">
+                    <li><i class="fas fa-check"></i> 1 plataforma à escolha</li>
+                    <li><i class="fas fa-check"></i> 4 anúncios criados/mês</li>
+                    <li><i class="fas fa-check"></i> Setup de Pixel & tracking</li>
+                    <li><i class="fas fa-check"></i> Segmentação de audiências</li>
+                    <li><i class="fas fa-check"></i> Relatório mensal detalhado</li>
+                    <li><i class="fas fa-check"></i> Suporte via WhatsApp</li>
+                    <li style="opacity:0.3"><i class="fas fa-times"></i> A/B Testing</li>
+                    <li style="opacity:0.3"><i class="fas fa-times"></i> Dashboard em tempo real</li>
+                    <li style="opacity:0.3"><i class="fas fa-times"></i> Reunião quinzenal</li>
+                </ul>
+                <a href="https://wa.me/244937341683?text=Olá!%20Tenho%20interesse%20no%20plano%20Starter%20de%20Tráfego%20Pago." target="_blank" class="plan-cta">
+                    Começar com Starter
+                </a>
+            </div>
+
+            <!-- Pro — highlight -->
+            <div class="plan-card highlight">
+                <div class="plan-badge"><i class="fas fa-star"></i> Mais Popular</div>
+                <div class="plan-name">Pro</div>
+                <div class="plan-tagline">O equilíbrio perfeito para crescer</div>
+                <div class="plan-price">
+                    <div class="plan-price-val">220.000<span style="font-size:1.2rem;font-weight:400"> KZ</span></div>
+                    <div class="plan-price-period">por mês · 2 plataformas</div>
+                </div>
+                <div class="plan-divider"></div>
+                <ul class="plan-features">
+                    <li class="featured-item"><i class="fas fa-check"></i> 2 plataformas à escolha</li>
+                    <li class="featured-item"><i class="fas fa-check"></i> 8 anúncios criados/mês</li>
+                    <li><i class="fas fa-check"></i> Setup completo Pixel & GTM</li>
+                    <li><i class="fas fa-check"></i> A/B Testing contínuo</li>
+                    <li><i class="fas fa-check"></i> Segmentação avançada</li>
+                    <li><i class="fas fa-check"></i> Relatório semanal</li>
+                    <li><i class="fas fa-check"></i> Reunião mensal de performance</li>
+                    <li><i class="fas fa-check"></i> Dashboard em tempo real</li>
+                    <li><i class="fas fa-check"></i> Suporte prioritário WhatsApp</li>
+                </ul>
+                <a href="https://wa.me/244937341683?text=Olá!%20Tenho%20interesse%20no%20plano%20Pro%20de%20Tráfego%20Pago." target="_blank" class="plan-cta">
+                    Começar com Pro
+                </a>
+            </div>
+
+            <!-- Ultra -->
+            <div class="plan-card">
+                <div class="plan-badge"><i class="fas fa-bolt"></i> Ultra</div>
+                <div class="plan-name">Ultra</div>
+                <div class="plan-tagline">Para escalar sem limites</div>
+                <div class="plan-price">
+                    <div class="plan-price-val">380.000<span style="font-size:1.2rem;font-weight:400"> KZ</span></div>
+                    <div class="plan-price-period">por mês · todas as plataformas</div>
+                </div>
+                <div class="plan-divider"></div>
+                <ul class="plan-features">
+                    <li class="featured-item"><i class="fas fa-check"></i> Todas as plataformas</li>
+                    <li class="featured-item"><i class="fas fa-check"></i> 12+ anúncios criados/mês</li>
+                    <li><i class="fas fa-check"></i> Setup técnico completo</li>
+                    <li><i class="fas fa-check"></i> A/B Testing + optimização diária</li>
+                    <li><i class="fas fa-check"></i> Retargeting avançado multi-canal</li>
+                    <li><i class="fas fa-check"></i> Relatório semanal + dashboard</li>
+                    <li><i class="fas fa-check"></i> Reunião quinzenal</li>
+                    <li><i class="fas fa-check"></i> Gestor de conta dedicado</li>
+                    <li><i class="fas fa-check"></i> Funil de vendas incluído</li>
+                </ul>
+                <a href="https://wa.me/244937341683?text=Olá!%20Tenho%20interesse%20no%20plano%20Ultra%20de%20Tráfego%20Pago." target="_blank" class="plan-cta">
+                    Começar com Ultra
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════ DIFERENCIAIS ══════════════════════ -->
+<section class="diff-section" id="diferenciais">
+    <div class="diff-inner">
+        <div class="diff-header" data-aos="fade-up">
+            <div>
+                <div class="section-label">Porque a BmLev</div>
+                <h2 class="section-title">O que nos<br><strong>distingue</strong></h2>
+            </div>
+            <p class="diff-header-desc">
+                Existem dezenas de agências de tráfego. A diferença está no conhecimento local, na metodologia própria e na obsessão pelos resultados do cliente. <strong>Não gerimos campanhas — gerimos o crescimento do seu negócio.</strong>
+            </p>
+        </div>
+        <div class="diff-grid">
+            <div class="diff-card" data-aos="fade-up" data-aos-delay="0">
+                <div class="diff-num">01</div>
+                <div class="diff-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <div class="diff-title">Conhecimento Local Profundo</div>
+                <div class="diff-text">Angola tem particularidades únicas. Conhecemos os horários de maior actividade por província, os formatos que resonam culturalmente, e as plataformas preferidas por faixa etária no mercado angolano.</div>
+            </div>
+            <div class="diff-card" data-aos="fade-up" data-aos-delay="60">
+                <div class="diff-num">02</div>
+                <div class="diff-icon"><i class="fas fa-eye"></i></div>
+                <div class="diff-title">Transparência Total</div>
+                <div class="diff-text">Tem acesso completo a todas as suas contas de anúncios. Os dados são seus. O dashboard é seu. Os resultados são reportados semanalmente sem esconder métricas inconvenientes.</div>
+            </div>
+            <div class="diff-card" data-aos="fade-up" data-aos-delay="120">
+                <div class="diff-num">03</div>
+                <div class="diff-icon"><i class="fas fa-trophy"></i></div>
+                <div class="diff-title">Focados em KPIs que Importam</div>
+                <div class="diff-text">Não falamos de impressões nem de alcance. Falamos de leads qualificados, custo por aquisição, ROAS e receita gerada. Os únicos números que importam para o seu negócio.</div>
+            </div>
+            <div class="diff-card" data-aos="fade-up" data-aos-delay="0">
+                <div class="diff-num">04</div>
+                <div class="diff-icon"><i class="fas fa-bolt"></i></div>
+                <div class="diff-title">Resposta em 24 Horas</div>
+                <div class="diff-text">Se uma campanha performa mal hoje, agimos hoje. Monitorização activa das campanhas com alertas automáticos e capacidade de optimização em tempo real — não no próximo mês.</div>
+            </div>
+            <div class="diff-card" data-aos="fade-up" data-aos-delay="60">
+                <div class="diff-num">05</div>
+                <div class="diff-icon"><i class="fas fa-certificate"></i></div>
+                <div class="diff-title">Equipa Certificada</div>
+                <div class="diff-text">A nossa equipa tem certificações activas Google Ads, Meta Blueprint e TikTok Ads. Formação contínua para estar sempre actualizada com as mudanças dos algoritmos e novas funcionalidades.</div>
+            </div>
+            <div class="diff-card" data-aos="fade-up" data-aos-delay="120">
+                <div class="diff-num">06</div>
+                <div class="diff-icon"><i class="fas fa-handshake"></i></div>
+                <div class="diff-title">Sem Contrato Anual</div>
+                <div class="diff-text">Trabalhamos com contratos mensais renováveis. A nossa segurança é a qualidade do trabalho, não a cláusula de permanência. Se não estiver satisfeito, sai sem penalizações.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════ PARA QUEM É ══════════════════════ -->
+<section class="sectors-section" id="sectores">
+    <div class="sectors-inner">
+        <div class="sectors-header" data-aos="fade-up">
+            <div class="section-label">Para Quem É</div>
+            <h2 class="section-title">Sectores onde <strong>temos resultados</strong></h2>
+        </div>
+        <div class="sectors-grid">
+            <div class="sector-card" data-aos="fade-up" data-aos-delay="0">
+                <div class="sector-icon"><i class="fas fa-store"></i></div>
+                <div class="sector-name">Comércio & Retalho</div>
+                <div class="sector-desc">Lojas físicas e online que querem aumentar tráfego, vendas e reconhecimento de marca em Luanda e outras províncias.</div>
+            </div>
+            <div class="sector-card" data-aos="fade-up" data-aos-delay="60">
+                <div class="sector-icon"><i class="fas fa-utensils"></i></div>
+                <div class="sector-name">Restauração & Hotelaria</div>
+                <div class="sector-desc">Restaurantes, hotéis e espaços de eventos que precisam de aumentar reservas e notoriedade através de campanhas locais.</div>
+            </div>
+            <div class="sector-card" data-aos="fade-up" data-aos-delay="120">
+                <div class="sector-icon"><i class="fas fa-heartbeat"></i></div>
+                <div class="sector-name">Saúde & Bem-estar</div>
+                <div class="sector-desc">Clínicas, farmácias, academias e centros estéticos que querem atrair pacientes e clientes na sua área de actuação.</div>
+            </div>
+            <div class="sector-card" data-aos="fade-up" data-aos-delay="180">
+                <div class="sector-icon"><i class="fas fa-graduation-cap"></i></div>
+                <div class="sector-name">Educação & Formação</div>
+                <div class="sector-desc">Escolas, institutos e plataformas de cursos online que precisam de captar matrículas e inscrições com custo eficiente.</div>
+            </div>
+            <div class="sector-card" data-aos="fade-up" data-aos-delay="0">
+                <div class="sector-icon"><i class="fas fa-home"></i></div>
+                <div class="sector-name">Imobiliário</div>
+                <div class="sector-desc">Promotores, agências e construtoras que querem gerar leads qualificados de compradores e arrendatários em Angola.</div>
+            </div>
+            <div class="sector-card" data-aos="fade-up" data-aos-delay="60">
+                <div class="sector-icon"><i class="fas fa-car"></i></div>
+                <div class="sector-name">Automóvel</div>
+                <div class="sector-desc">Concessionárias, oficinas e stand de veículos usados que querem atrair clientes interessados e aumentar test-drives.</div>
+            </div>
+            <div class="sector-card" data-aos="fade-up" data-aos-delay="120">
+                <div class="sector-icon"><i class="fas fa-briefcase"></i></div>
+                <div class="sector-name">Serviços B2B</div>
+                <div class="sector-desc">Empresas de serviços que vendem para outras empresas e precisam de leads qualificados de decisores de compra.</div>
+            </div>
+            <div class="sector-card" data-aos="fade-up" data-aos-delay="180">
+                <div class="sector-icon"><i class="fas fa-tshirt"></i></div>
+                <div class="sector-name">Moda & Estilo de Vida</div>
+                <div class="sector-desc">Marcas de roupa, acessórios e lifestyle que querem crescer no digital angolano e alcançar consumidores jovens.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════ FAQ ══════════════════════ -->
+<section class="faq-section" id="faq">
+    <div class="faq-inner">
+        <div class="faq-header" data-aos="fade-up">
+            <div class="section-label">Perguntas Frequentes</div>
+            <h2 class="section-title">Tem <strong>dúvidas?</strong><br>Nós respondemos.</h2>
+        </div>
+        <div class="faq-list">
+            <div class="faq-item" data-aos="fade-up">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    O orçamento de publicidade está incluído no preço do plano?
+                    <div class="faq-icon"><i class="fas fa-plus"></i></div>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">Não. O valor do plano refere-se exclusivamente ao serviço de gestão das campanhas. O orçamento que investe nas plataformas (Google, Meta, TikTok) é separado e pago directamente pelo cliente nas plataformas. Recomendamos um mínimo de <strong>50.000 KZ/mês por plataforma</strong> para resultados consistentes — abaixo deste valor, os algoritmos não têm dados suficientes para optimizar.</div>
+                </div>
+            </div>
+            <div class="faq-item" data-aos="fade-up">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    Em quanto tempo começo a ver resultados?
+                    <div class="faq-icon"><i class="fas fa-plus"></i></div>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">As campanhas entram ao ar em <strong>5 a 8 dias úteis</strong> após o início (setup técnico + criação de criativos + aprovação). Os primeiros dados de performance surgem nos primeiros 7 dias. Resultados consistentes e optimizados geralmente estabilizam entre a <strong>3ª e 6ª semana</strong>, quando o algoritmo já tem dados suficientes para aprender. A fase de aprendizagem é normal em todas as plataformas.</div>
+                </div>
+            </div>
+            <div class="faq-item" data-aos="fade-up">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    Precisam de acesso às minhas contas de anúncios?
+                    <div class="faq-icon"><i class="fas fa-plus"></i></div>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">Sim. Trabalhamos dentro das suas próprias contas — nunca criamos contas em nosso nome. Isso significa que os seus dados históricos, audiências e pixels pertencem sempre a si. Em caso de término do serviço, mantém tudo. Precisamos de acesso como <strong>administrador</strong> para poder criar e gerir campanhas. Para o Pixel/GTM, precisamos de acesso ao website.</div>
+                </div>
+            </div>
+            <div class="faq-item" data-aos="fade-up">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    Qual o orçamento mínimo recomendado para começar?
+                    <div class="faq-icon"><i class="fas fa-plus"></i></div>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">Para o plano <strong>Starter</strong> (1 plataforma), recomendamos um budget de pelo menos <strong>50.000 a 80.000 KZ/mês</strong> em publicidade. Para o plano Pro (2 plataformas), idealmente <strong>100.000 a 150.000 KZ/mês</strong> divididos entre as duas. Para o Ultra, recomendamos a partir de <strong>200.000 KZ/mês</strong>. Estes são valores de publicidade — a gestão é cobrada à parte conforme o plano escolhido.</div>
+                </div>
+            </div>
+            <div class="faq-item" data-aos="fade-up">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    Vocês criam os criativos (imagens e vídeos) dos anúncios?
+                    <div class="faq-icon"><i class="fas fa-plus"></i></div>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">Sim. Todos os planos incluem criação de criativos (imagens, carrosséis e textos). Para vídeos profissionais com gravação em Angola, existe um orçamento adicional dependendo da complexidade. Para clientes que já têm materiais visuais próprios (fotos do produto, vídeos), adaptamos para os formatos de cada plataforma sem custo adicional.</div>
+                </div>
+            </div>
+            <div class="faq-item" data-aos="fade-up">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    O que acontece se os resultados não forem os esperados?
+                    <div class="faq-icon"><i class="fas fa-plus"></i></div>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">Trabalhamos com <strong>KPIs definidos antes do início</strong> do contrato. Se ao fim de 60 dias não houver melhoria mensurável face ao estado inicial, revisamos toda a estratégia sem custo adicional. Não garantimos resultados específicos (pois dependem de factores como produto, mercado e budget) mas garantimos <strong>transparência total, optimização contínua e comunicação honesta</strong> sobre o que está a funcionar e o que não está.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════ CTA FINAL ══════════════════════ -->
+<section class="urgency-section" id="contato">
+    <div class="urgency-inner">
+        <div class="urgency-label">
+            <div class="urgency-dot"></div>
+            Novas Contas — Vagas Limitadas Este Mês
+        </div>
+        <h2 class="urgency-title">
+            Cada dia que passa<br>
+            <strong>o seu concorrente cresce.</strong>
+        </h2>
+        <p class="urgency-text">
+            Aceitamos no máximo 6 novos clientes de tráfego por mês para garantir dedicação total a cada conta. Agende hoje a sua auditoria gratuita de 45 minutos — analisamos as suas campanhas actuais e identificamos exactamente onde está a perder dinheiro.
+        </p>
+        <div class="urgency-actions">
+            <a href="https://wa.me/244937341683?text=Olá!%20Quero%20agendar%20uma%20auditoria%20gratuita%20de%20Tráfego%20Pago." target="_blank" class="btn-primary" style="padding:1rem 2.5rem;font-size:0.95rem;">
+                <i class="fab fa-whatsapp"></i> Agendar Auditoria Gratuita
+            </a>
+            <a href="agendamento.html" class="btn-secondary" style="padding:1rem 2rem;font-size:0.9rem;">
+                <i class="fas fa-calendar-alt"></i> Ver Agenda Online
+            </a>
+        </div>
+        <div class="urgency-guarantee">
+            <i class="fas fa-shield-alt"></i>
+            Auditoria 100% gratuita &nbsp;·&nbsp; Sem compromisso &nbsp;·&nbsp; Resposta em até 2 horas
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════ FOOTER ══════════════════════ -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-top">
+            <div>
+                <div class="footer-brand-name">BmLev Services</div>
+                <p class="footer-tagline">Transformando empresas angolanas através de estratégia digital, tráfego pago e tecnologia orientada a resultados.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://wa.me/244937341683" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div>
+                <div class="footer-col-title">Serviços</div>
+                <ul class="footer-links">
+                    <li><a href="marketing-digital.html">Marketing Digital</a></li>
+                    <li><a href="consultoria-empresarial.html">Consultoria</a></li>
+                    <li><a href="branding-identidade.html">Branding</a></li>
+                    <li><a href="desenvolvimento-web.html">Desenvolvimento Web</a></li>
+                    <li><a href="trafego.html">Gestão de Tráfego</a></li>
+                    <li><a href="automacao.html">Automação & TI</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-col-title">Empresa</div>
+                <ul class="footer-links">
+                    <li><a href="index.html#about">Sobre Nós</a></li>
+                    <li><a href="index.html#team">Equipa</a></li>
+                    <li><a href="index.html#testimonials">Cases</a></li>
+                    <li><a href="loja.html">Loja</a></li>
+                    <li><a href="index.html#contact">Contacto</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-col-title">Suporte</div>
+                <ul class="footer-links">
+                    <li><a href="agendamento.html">Agendar Reunião</a></li>
+                    <li><a href="https://wa.me/244937341683" target="_blank">WhatsApp Directo</a></li>
+                    <li><a href="index.html#contact">Formulário de Contacto</a></li>
+                    <li><a href="loja.html">Ver Planos & Preços</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-copy">© 2025 BmLev Services — Gestão de Tráfego Pago em Angola</div>
+            <div class="footer-legal">
+                <a href="#">Privacidade</a>
+                <a href="#">Termos de Uso</a>
+                <a href="index.html">Início</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/244937341683?text=Olá!%20Tenho%20interesse%20na%20Gestão%20de%20Tráfego%20Pago." class="whatsapp-float" target="_blank" title="WhatsApp BmLev">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- SCRIPTS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+    AOS.init({ once: true, offset: 80, duration: 750, easing: 'ease-out-cubic' });
+
+    // Navbar scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 60));
+
+    // Mobile menu
+    function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
+    document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open')));
+
+    // Dropdown menu
+    const servicesMenu = document.getElementById('servicesMenu');
+    if (servicesMenu) {
+        const servicesToggle = servicesMenu.querySelector('a');
+        servicesToggle.addEventListener('click', (e) => {
+            e.preventDefault();
+            servicesMenu.classList.toggle('active');
+        });
+        // Allow dropdown items to navigate normally
+        const dropdownItems = servicesMenu.querySelectorAll('.dropdown-item');
+        dropdownItems.forEach(item => {
+            item.addEventListener('click', () => {
+                servicesMenu.classList.remove('active');
+            });
+        });
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!servicesMenu.contains(e.target)) {
+                servicesMenu.classList.remove('active');
+            }
+        });
+    }
+
+    // Counter animation
+    const counters = document.querySelectorAll('[data-count]');
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const target = parseFloat(el.getAttribute('data-count'));
+            const isDecimal = target % 1 !== 0;
+            let count = 0;
+            const duration = 1400;
+            const steps = 60;
+            const inc = target / steps;
+            const timer = setInterval(() => {
+                count += inc;
+                if (count >= target) {
+                    el.textContent = isDecimal ? target.toFixed(1) : Math.round(target);
+                    clearInterval(timer);
+                } else {
+                    el.textContent = isDecimal ? count.toFixed(1) : Math.floor(count);
+                }
+            }, duration / steps);
+            observer.unobserve(el);
+        });
+    }, { threshold: 0.5 });
+    counters.forEach(c => observer.observe(c));
+
+    // FAQ accordion
+    function toggleFaq(btn) {
+        const item = btn.parentElement;
+        const answer = item.querySelector('.faq-answer');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(i => {
+            i.classList.remove('open');
+            i.querySelector('.faq-answer').style.maxHeight = '0';
+        });
+        if (!isOpen) {
+            item.classList.add('open');
+            answer.style.maxHeight = answer.scrollHeight + 48 + 'px';
+        }
+    }
+</script>
+</body>
+</html>

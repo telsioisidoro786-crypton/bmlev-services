@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BmLev Services — Consultoria Empresarial estratégica que identifica gargalos, otimiza processos e acelera o crescimento do seu negócio.">
+    <title>Consultoria Empresarial — BmLev Services</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --black: #0a0a0a;
+            --white: #ffffff;
+            --gray-100: #f7f7f7;
+            --gray-200: #e8e8e8;
+            --gray-400: #a0a0a0;
+            --gray-600: #555555;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--black); overflow-x: hidden; }
+        h1,h2,h3,h4 { font-family: 'Cormorant Garamond', serif; }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--white); }
+        ::-webkit-scrollbar-thumb { background: var(--black); }
+
+        /* ===== NAVBAR ===== */
+        .navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 1.5rem 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); border-bottom: 1px solid transparent; transition: all 0.4s ease; }
+        .navbar.scrolled { padding: 1rem 0; border-bottom: 1px solid var(--gray-200); }
+        .nav-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; }
+        .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 700; color: var(--black); text-decoration: none; letter-spacing: -0.5px; }
+        .nav-logo span { font-weight: 300; }
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--gray-600); font-size: 0.875rem; font-weight: 500; transition: color 0.3s; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: var(--black); transition: width 0.3s ease; }
+        .nav-links a:hover { color: var(--black); }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-cta { background: var(--black); color: var(--white) !important; padding: 0.6rem 1.4rem; font-size: 0.85rem !important; font-weight: 500 !important; text-decoration: none; border: 1px solid var(--black); transition: all 0.3s ease; }
+        .nav-cta:hover { background: var(--white) !important; color: var(--black) !important; }
+        .nav-cta::after { display: none !important; }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+        .hamburger span { display: block; width: 22px; height: 1.5px; background: var(--black); transition: all 0.3s ease; }
+
+        /* ===== HERO ===== */
+        .hero { min-height: 100vh; background: var(--black); display: flex; align-items: center; position: relative; overflow: hidden; }
+        .hero-grid-bg { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 60px 60px; }
+        .hero-orb { position: absolute; border-radius: 50%; filter: blur(130px); pointer-events: none; }
+        .hero-orb-1 { width: 700px; height: 700px; background: rgba(255,255,255,0.03); top: -200px; right: -200px; animation: orbFloat 14s ease-in-out infinite; }
+        .hero-orb-2 { width: 400px; height: 400px; background: rgba(255,255,255,0.025); bottom: -100px; left: 0%; animation: orbFloat 18s ease-in-out infinite reverse; }
+        @keyframes orbFloat { 0%,100%{transform:translate(0,0);} 50%{transform:translate(25px,-35px);} }
+
+        .hero-inner { max-width: 1300px; margin: 0 auto; padding: 8rem 2rem 6rem; position: relative; z-index: 2; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 5rem; align-items: center; }
+
+        .hero-breadcrumb { font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.25); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 8px; }
+        .hero-breadcrumb a { color: rgba(255,255,255,0.25); text-decoration: none; transition: color 0.3s; }
+        .hero-breadcrumb a:hover { color: rgba(255,255,255,0.6); }
+
+        .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); padding: 0.4rem 1rem; font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 1.5rem; }
+        .hero-badge-dot { width: 6px; height: 6px; background: #fff; border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
+        @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+        .hero-title { font-size: clamp(3rem, 4.5vw, 5.5rem); font-weight: 300; color: var(--white); line-height: 1.05; letter-spacing: -2px; margin-bottom: 1.5rem; }
+        .hero-title strong { font-weight: 700; display: block; }
+        .hero-title em { font-style: italic; font-weight: 300; color: rgba(255,255,255,0.4); }
+        .hero-desc { font-size: 1.05rem; color: rgba(255,255,255,0.5); line-height: 1.85; max-width: 500px; margin-bottom: 2.5rem; font-weight: 300; }
+        .hero-desc strong { color: rgba(255,255,255,0.85); font-weight: 500; }
+
+        .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn-primary { background: var(--white); color: var(--black); padding: 0.9rem 2rem; font-size: 0.875rem; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; transition: all 0.3s ease; border: 1px solid var(--white); }
+        .btn-primary:hover { background: transparent; color: var(--white); }
+        .btn-secondary { background: transparent; color: rgba(255,255,255,0.65); padding: 0.9rem 2rem; font-size: 0.875rem; font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(255,255,255,0.2); transition: all 0.3s ease; }
+        .btn-secondary:hover { border-color: rgba(255,255,255,0.6); color: var(--white); }
+
+        /* Hero diagnostic widget */
+        .hero-widget { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); padding: 2.5rem; }
+        .widget-title { font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 2rem; }
+        .widget-items { display: flex; flex-direction: column; gap: 1.2rem; }
+        .widget-item { display: flex; align-items: center; gap: 1.2rem; padding: 1.2rem 1.5rem; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); transition: all 0.3s ease; cursor: default; }
+        .widget-item:hover { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.13); transform: translateX(5px); }
+        .widget-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+        .widget-dot.green { background: #4ade80; box-shadow: 0 0 8px rgba(74,222,128,0.4); }
+        .widget-dot.yellow { background: #fbbf24; box-shadow: 0 0 8px rgba(251,191,36,0.4); }
+        .widget-dot.red { background: #f87171; box-shadow: 0 0 8px rgba(248,113,113,0.4); }
+        .widget-text { font-size: 0.82rem; color: rgba(255,255,255,0.5); flex: 1; font-weight: 300; }
+        .widget-tag { font-size: 0.65rem; letter-spacing: 1px; text-transform: uppercase; padding: 2px 8px; border-radius: 2px; font-weight: 500; white-space: nowrap; }
+        .tag-ok { background: rgba(74,222,128,0.1); color: #4ade80; }
+        .tag-atencao { background: rgba(251,191,36,0.1); color: #fbbf24; }
+        .tag-critico { background: rgba(248,113,113,0.1); color: #f87171; }
+        .widget-footer { margin-top: 1.5rem; font-size: 0.75rem; color: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: space-between; }
+
+        /* Scroll */
+        .hero-scroll { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; color: rgba(255,255,255,0.25); font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; z-index: 3; }
+        .hero-scroll-line { width: 1px; height: 40px; background: rgba(255,255,255,0.12); animation: scrollLine 2s ease-in-out infinite; }
+        @keyframes scrollLine { 0%{transform:scaleY(0);transform-origin:top;} 50%{transform:scaleY(1);transform-origin:top;} 51%{transform:scaleY(1);transform-origin:bottom;} 100%{transform:scaleY(0);transform-origin:bottom;} }
+
+        /* ===== MARQUEE ===== */
+        .marquee-section { background: var(--black); border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06); padding: 1.2rem 0; overflow: hidden; }
+        .marquee-track { display: flex; white-space: nowrap; animation: marquee 24s linear infinite; }
+        .marquee-item { display: inline-flex; align-items: center; gap: 1.5rem; padding: 0 2rem; font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.22); font-weight: 500; }
+        .marquee-dot { width: 4px; height: 4px; background: rgba(255,255,255,0.18); border-radius: 50%; }
+        @keyframes marquee { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+        /* ===== GLOBAL HELPERS ===== */
+        .section-label { font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gray-400); font-weight: 600; margin-bottom: 0.8rem; }
+        .section-title { font-size: clamp(2.2rem, 3.5vw, 3.8rem); font-weight: 300; letter-spacing: -1.5px; line-height: 1.1; color: var(--black); }
+        .section-title strong { font-weight: 700; }
+
+        /* ===== DIAGNÓSTICO / DOR ===== */
+        .diagnosis-section { padding: 8rem 0; background: var(--gray-100); }
+        .diagnosis-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+        .diagnosis-header { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: end; margin-bottom: 5rem; }
+        .diagnosis-desc { font-size: 1rem; color: var(--gray-600); line-height: 1.85; font-weight: 300; }
+        .diagnosis-desc strong { color: var(--black); font-weight: 600; }
+        .checklist { display: flex; flex-direction: column; gap: 0; }
+        .check-item { display: flex; align-items: flex-start; gap: 1.5rem; padding: 1.8rem 0; border-bottom: 1px solid var(--gray-200); transition: all 0.3s ease; }
+        .check-item:last-child { border-bottom: none; }
+        .check-item:hover { padding-left: 0.5rem; }
+        .check-box { width: 28px; height: 28px; border: 1px solid var(--gray-200); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; color: var(--black); flex-shrink: 0; margin-top: 2px; background: var(--white); transition: all 0.3s; }
+        .check-item:hover .check-box { background: var(--black); color: var(--white); border-color: var(--black); }
+        .check-content {}
+        .check-title { font-size: 1rem; font-weight: 600; color: var(--black); margin-bottom: 0.35rem; }
+        .check-text { font-size: 0.85rem; color: var(--gray-600); line-height: 1.7; font-weight: 300; }
+        .diagnosis-cta-box { background: var(--black); padding: 3rem; margin-top: 4rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+        .dcta-text { font-size: 1.1rem; color: rgba(255,255,255,0.75); font-weight: 300; line-height: 1.6; }
+        .dcta-text strong { color: var(--white); font-weight: 600; }
+
+        /* ===== PILARES ===== */
+        .pillars-section { padding: 8rem 0; background: var(--white); }
+        .pillars-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+        .pillars-header { text-align: center; margin-bottom: 5rem; }
+        .pillars-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--gray-200); }
+        .pillar-card { padding: 3.5rem 3rem; border-right: 1px solid var(--gray-200); position: relative; overflow: hidden; transition: all 0.4s ease; }
+        .pillar-card:last-child { border-right: none; }
+        .pillar-card::before { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 0; background: var(--black); transition: height 0.4s ease; z-index: 0; }
+        .pillar-card:hover::before { height: 100%; }
+        .pillar-card * { position: relative; z-index: 1; }
+        .pillar-card:hover .pillar-num, .pillar-card:hover .pillar-icon, .pillar-card:hover .pillar-title, .pillar-card:hover .pillar-text { color: rgba(255,255,255,0.85) !important; }
+        .pillar-card:hover .pillar-icon-wrap { background: rgba(255,255,255,0.1); }
+        .pillar-num { font-family: 'Cormorant Garamond', serif; font-size: 0.82rem; color: var(--gray-400); letter-spacing: 2px; margin-bottom: 1.8rem; transition: color 0.4s; }
+        .pillar-icon-wrap { width: 56px; height: 56px; background: var(--gray-100); display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; transition: all 0.4s; }
+        .pillar-icon { font-size: 1.3rem; color: var(--black); transition: color 0.4s; }
+        .pillar-title { font-size: 1.5rem; font-weight: 600; color: var(--black); margin-bottom: 1rem; transition: color 0.4s; }
+        .pillar-text { font-size: 0.875rem; color: var(--gray-600); line-height: 1.8; font-weight: 300; transition: color 0.4s; }
+
+        /* ===== AREAS DE ATUAÇÃO ===== */
+        .areas-section { padding: 8rem 0; background: var(--black); position: relative; overflow: hidden; }
+        .areas-bg-text { position: absolute; font-family: 'Cormorant Garamond', serif; font-size: 20vw; font-weight: 700; color: rgba(255,255,255,0.02); top: 50%; left: 50%; transform: translate(-50%,-50%); white-space: nowrap; pointer-events: none; }
+        .areas-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 2; }
+        .areas-header { margin-bottom: 5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: end; }
+        .areas-header .section-label { color: rgba(255,255,255,0.3); }
+        .areas-header .section-title { color: var(--white); }
+        .areas-desc { font-size: 1rem; color: rgba(255,255,255,0.4); line-height: 1.85; font-weight: 300; }
+        .areas-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+        .area-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); padding: 2.5rem; display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: start; transition: all 0.3s ease; }
+        .area-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.15); transform: translateY(-4px); }
+        .area-icon-wrap { width: 50px; height: 50px; background: rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: rgba(255,255,255,0.6); flex-shrink: 0; }
+        .area-content {}
+        .area-title { font-size: 1.15rem; font-weight: 600; color: var(--white); margin-bottom: 0.6rem; }
+        .area-text { font-size: 0.85rem; color: rgba(255,255,255,0.4); line-height: 1.75; font-weight: 300; }
+        .area-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+        .area-tag { font-size: 0.65rem; letter-spacing: 1px; text-transform: uppercase; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.3); padding: 3px 10px; }
+
+        /* ===== RESULTADOS ===== */
+        .results-section { padding: 7rem 0; background: var(--white); }
+        .results-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+        .results-header { text-align: center; margin-bottom: 5rem; }
+        .results-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--gray-200); margin-bottom: 3rem; }
+        .result-item { padding: 3rem 2rem; text-align: center; border-right: 1px solid var(--gray-200); }
+        .result-item:last-child { border-right: none; }
+        .result-num { font-family: 'Cormorant Garamond', serif; font-size: 4.5rem; font-weight: 700; color: var(--black); letter-spacing: -3px; line-height: 1; margin-bottom: 0.5rem; }
+        .result-label { font-size: 0.78rem; color: var(--gray-400); letter-spacing: 1.5px; text-transform: uppercase; }
+        .cases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .case-card { background: var(--gray-100); border: 1px solid var(--gray-200); padding: 2.5rem; transition: all 0.3s ease; }
+        .case-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,0.06); }
+        .case-company { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gray-400); margin-bottom: 1rem; font-weight: 600; }
+        .case-challenge { font-size: 0.85rem; color: var(--gray-600); line-height: 1.7; font-weight: 300; margin-bottom: 1.5rem; font-style: italic; }
+        .case-results { display: flex; flex-direction: column; gap: 0.5rem; }
+        .case-result-item { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--black); font-weight: 500; }
+        .case-result-item::before { content: ''; width: 6px; height: 6px; background: var(--black); border-radius: 50%; flex-shrink: 0; }
+
+        /* ===== METODOLOGIA / PROCESSO ===== */
+        .process-section { padding: 8rem 0; background: var(--gray-100); }
+        .process-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+        .process-header { text-align: center; margin-bottom: 5rem; }
+        .process-timeline { display: flex; flex-direction: column; gap: 0; }
+        .timeline-item { display: grid; grid-template-columns: 100px 1fr; gap: 0; border-bottom: 1px solid var(--gray-200); }
+        .timeline-item:last-child { border-bottom: none; }
+        .timeline-item:hover .timeline-content { background: var(--white); }
+        .timeline-num { padding: 3rem 2rem; display: flex; align-items: flex-start; justify-content: center; border-right: 1px solid var(--gray-200); }
+        .tnum-inner { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 700; color: var(--gray-200); line-height: 1; }
+        .timeline-content { padding: 3rem 3.5rem; transition: background 0.3s; }
+        .timeline-phase { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gray-400); margin-bottom: 0.5rem; font-weight: 600; }
+        .timeline-title { font-size: 1.3rem; font-weight: 600; color: var(--black); margin-bottom: 0.8rem; }
+        .timeline-text { font-size: 0.875rem; color: var(--gray-600); line-height: 1.8; font-weight: 300; max-width: 700px; }
+        .timeline-duration { display: inline-block; margin-top: 1rem; font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase; background: var(--black); color: var(--white); padding: 3px 12px; font-weight: 500; }
+
+        /* ===== PERFIL DO CONSULTOR ===== */
+        .consultant-section { padding: 8rem 0; background: var(--white); }
+        .consultant-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+        .consultant-visual { position: relative; }
+        .consultant-box { background: var(--gray-100); border: 1px solid var(--gray-200); padding: 4rem 3rem; text-align: center; }
+        .consultant-avatar { width: 100px; height: 100px; background: var(--black); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 700; color: var(--white); margin: 0 auto 1.5rem; }
+        .consultant-name { font-size: 1.5rem; font-weight: 600; color: var(--black); margin-bottom: 0.3rem; }
+        .consultant-role { font-size: 0.8rem; color: var(--gray-400); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1.5rem; }
+        .consultant-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--gray-200); margin-top: 2rem; }
+        .cstat { background: var(--white); padding: 1.2rem; }
+        .cstat-num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700; color: var(--black); letter-spacing: -1px; }
+        .cstat-label { font-size: 0.72rem; color: var(--gray-400); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+        .credentials { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 2rem; }
+        .credential { display: flex; align-items: center; gap: 10px; font-size: 0.82rem; color: var(--gray-600); }
+        .credential i { color: var(--black); font-size: 0.75rem; }
+        .consultant-content {}
+        .consultant-content .section-title { margin-bottom: 1.5rem; }
+        .consultant-bio { font-size: 1rem; color: var(--gray-600); line-height: 1.9; font-weight: 300; margin-bottom: 2rem; }
+        .consultant-bio strong { color: var(--black); font-weight: 600; }
+        .values-list { display: flex; flex-direction: column; gap: 1.2rem; }
+        .value-item { display: flex; gap: 1.2rem; align-items: flex-start; }
+        .value-icon { width: 42px; height: 42px; background: var(--gray-100); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; color: var(--black); flex-shrink: 0; }
+        .value-title { font-size: 0.9rem; font-weight: 600; color: var(--black); margin-bottom: 0.2rem; }
+        .value-text { font-size: 0.82rem; color: var(--gray-600); line-height: 1.6; font-weight: 300; }
+
+        /* ===== PRICING ===== */
+        .pricing-section { padding: 8rem 0; background: var(--black); }
+        .pricing-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+        .pricing-header { text-align: center; margin-bottom: 1.5rem; }
+        .pricing-header .section-label { color: rgba(255,255,255,0.3); }
+        .pricing-header .section-title { color: var(--white); }
+        .pricing-subtitle { text-align: center; font-size: 0.95rem; color: rgba(255,255,255,0.35); max-width: 520px; margin: 0 auto 4rem; line-height: 1.7; font-weight: 300; }
+        .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .pricing-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); padding: 3rem 2.5rem; position: relative; transition: all 0.4s ease; }
+        .pricing-card:hover { border-color: rgba(255,255,255,0.2); transform: translateY(-4px); }
+        .pricing-card.featured { background: var(--white); border-color: var(--white); transform: translateY(-14px); box-shadow: 0 40px 80px rgba(0,0,0,0.4); }
+        .pricing-card.featured:hover { transform: translateY(-18px); }
+        .featured-badge { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--white); color: var(--black); font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; padding: 0.35rem 1rem; white-space: nowrap; font-weight: 600; }
+        .plan-name { font-size: 0.75rem; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 1rem; font-weight: 600; }
+        .pricing-card.featured .plan-name { color: var(--gray-400); }
+        .plan-price { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 700; color: var(--white); letter-spacing: -2px; line-height: 1; margin-bottom: 0.4rem; }
+        .pricing-card.featured .plan-price { color: var(--black); }
+        .plan-period { font-size: 0.78rem; color: rgba(255,255,255,0.25); margin-bottom: 0.5rem; }
+        .pricing-card.featured .plan-period { color: var(--gray-400); }
+        .plan-desc { font-size: 0.875rem; color: rgba(255,255,255,0.4); line-height: 1.6; font-weight: 300; margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .pricing-card.featured .plan-desc { color: var(--gray-600); border-color: var(--gray-200); }
+        .plan-features { list-style: none; display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 2.5rem; }
+        .plan-features li { font-size: 0.875rem; color: rgba(255,255,255,0.5); display: flex; align-items: flex-start; gap: 10px; line-height: 1.5; font-weight: 300; }
+        .pricing-card.featured .plan-features li { color: var(--gray-600); }
+        .plan-features li i { font-size: 0.75rem; margin-top: 3px; flex-shrink: 0; color: rgba(255,255,255,0.4); }
+        .pricing-card.featured .plan-features li i { color: var(--black); }
+        .plan-features li.unavailable { opacity: 0.3; }
+        .btn-plan { display: block; width: 100%; padding: 1rem; background: rgba(255,255,255,0.07); color: var(--white); border: 1px solid rgba(255,255,255,0.15); font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; text-align: center; text-decoration: none; }
+        .btn-plan:hover { background: var(--white); color: var(--black); border-color: var(--white); }
+        .btn-plan-featured { display: block; width: 100%; padding: 1rem; background: var(--black); color: var(--white); border: 1px solid var(--black); font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 700; cursor: pointer; transition: all 0.3s ease; text-align: center; text-decoration: none; }
+        .btn-plan-featured:hover { background: #222; }
+        .pricing-note { text-align: center; margin-top: 2.5rem; font-size: 0.82rem; color: rgba(255,255,255,0.2); font-weight: 300; }
+        .pricing-note strong { color: rgba(255,255,255,0.4); }
+
+        /* ===== FAQ ===== */
+        .faq-section { padding: 8rem 0; background: var(--white); }
+        .faq-inner { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+        .faq-header { text-align: center; margin-bottom: 4rem; }
+        .faq-item { border-bottom: 1px solid var(--gray-200); }
+        .faq-question { width: 100%; background: none; border: none; padding: 1.8rem 0; display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 500; color: var(--black); text-align: left; transition: color 0.3s; gap: 1rem; }
+        .faq-question:hover { color: var(--gray-600); }
+        .faq-icon { width: 32px; height: 32px; background: var(--gray-100); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; color: var(--black); flex-shrink: 0; transition: all 0.3s ease; }
+        .faq-item.open .faq-icon { background: var(--black); color: var(--white); transform: rotate(45deg); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+        .faq-answer-inner { padding: 0 0 1.5rem; font-size: 0.9rem; color: var(--gray-600); line-height: 1.85; font-weight: 300; max-width: 700px; }
+
+        /* ===== URGENCY / CTA ===== */
+        .urgency-section { padding: 6rem 0; background: var(--gray-100); }
+        .urgency-inner { max-width: 1000px; margin: 0 auto; padding: 0 2rem; }
+        .urgency-card { background: var(--black); padding: 5rem 4rem; position: relative; overflow: hidden; }
+        .urgency-card::before { content: ''; position: absolute; top: 0; right: 0; width: 400px; height: 400px; background: rgba(255,255,255,0.02); border-radius: 50%; transform: translate(100px,-150px); pointer-events: none; }
+        .urgency-content { position: relative; z-index: 1; text-align: center; }
+        .urgency-label { font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .urgency-dot { width: 6px; height: 6px; background: #fbbf24; border-radius: 50%; animation: urgencyPulse 1.5s ease-in-out infinite; }
+        @keyframes urgencyPulse { 0%,100%{transform:scale(1);opacity:1;} 50%{transform:scale(1.5);opacity:0.5;} }
+        .urgency-title { font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 300; color: var(--white); letter-spacing: -1px; line-height: 1.2; margin-bottom: 1.2rem; }
+        .urgency-title strong { font-weight: 700; }
+        .urgency-text { font-size: 1rem; color: rgba(255,255,255,0.45); line-height: 1.8; font-weight: 300; margin-bottom: 2.5rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .urgency-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.5rem; }
+        .urgency-guarantee { font-size: 0.78rem; color: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; gap: 6px; }
+
+        /* ===== FOOTER ===== */
+        footer { background: var(--black); padding: 4rem 0 2rem; border-top: 1px solid rgba(255,255,255,0.05); }
+        .footer-inner { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+        .footer-bottom { display: flex; align-items: center; justify-content: space-between; }
+        .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.2); }
+        .footer-links-row { display: flex; gap: 2rem; }
+        .footer-links-row a { font-size: 0.78rem; color: rgba(255,255,255,0.2); text-decoration: none; transition: color 0.3s; }
+        .footer-links-row a:hover { color: rgba(255,255,255,0.5); }
+
+        /* ===== WHATSAPP ===== */
+        .whatsapp-float { position: fixed; bottom: 2rem; right: 2rem; width: 52px; height: 52px; background: var(--black); border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 1.3rem; text-decoration: none; z-index: 999; transition: all 0.3s ease; box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+        .whatsapp-float:hover { transform: scale(1.1); background: #25D366; }
+
+        /* ===== RESPONSIVE ===== */
+        @media(max-width:1024px){
+            .hero-inner{grid-template-columns:1fr;gap:3rem;}
+            .diagnosis-header{grid-template-columns:1fr;gap:2rem;}
+            .pillars-grid{grid-template-columns:1fr 1fr;}
+            .pillar-card:nth-child(2){border-right:none;}
+            .pillar-card:nth-child(3){border-right:none;border-top:1px solid var(--gray-200);grid-column:span 2;}
+            .areas-header{grid-template-columns:1fr;gap:1.5rem;}
+            .results-grid{grid-template-columns:1fr 1fr;}
+            .result-item:nth-child(2){border-right:none;}
+            .result-item{border-bottom:1px solid var(--gray-200);}
+            .cases-grid{grid-template-columns:1fr 1fr;}
+            .consultant-inner{grid-template-columns:1fr;gap:3rem;}
+            .pricing-grid{grid-template-columns:1fr;max-width:460px;margin:0 auto;}
+            .pricing-card.featured{transform:none;}
+            .urgency-card{padding:3rem 2rem;}
+        }
+        @media(max-width:768px){
+            .nav-links{display:none;}
+            .hamburger{display:flex;}
+            .nav-links.open{display:flex;flex-direction:column;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--white);align-items:center;justify-content:center;gap:2rem;z-index:999;}
+            .nav-links.open a{font-size:1.5rem;}
+            .hero-title{font-size:2.8rem;}
+            .pillars-grid{grid-template-columns:1fr;}
+            .pillar-card{border-right:none !important;grid-column:auto !important;border-top:1px solid var(--gray-200);}
+            .pillar-card:first-child{border-top:none;}
+            .areas-grid{grid-template-columns:1fr;}
+            .cases-grid{grid-template-columns:1fr;}
+            .results-grid{grid-template-columns:1fr 1fr;}
+            .footer-bottom{flex-direction:column;gap:1rem;text-align:center;}
+            .diagnosis-cta-box{flex-direction:column;}
+            .timeline-item{grid-template-columns:60px 1fr;}
+            .timeline-content{padding:2rem 1.5rem;}
+        }
+    
+        /* ===== TOPNAV UNIVERSAL ===== */
+        .navbar { padding: 1.15rem 0; }
+        .nav-inner { max-width: 1320px; }
+        .nav-logo span { font-weight: 300; }
+        .nav-links { align-items: center; gap: 1.4rem; }
+        .nav-menu-item { position: relative; display: flex; align-items: center; }
+        .nav-dropdown-trigger {
+            display: inline-flex; align-items: center; gap: 0.45rem;
+            border: 0; background: transparent; color: var(--gray-600);
+            font: inherit; font-size: 0.875rem; font-weight: 500;
+            letter-spacing: 0.3px; cursor: pointer; padding: 0;
+            transition: color 0.3s ease;
+        }
+        .nav-dropdown-trigger:hover { color: var(--black); }
+        .nav-dropdown-trigger .dropdown-toggle { color: var(--gray-400); }
+        .nav-menu-item.active .nav-dropdown-trigger,
+        .nav-menu-item.active .dropdown-toggle { color: var(--black); }
+        .dropdown-menu {
+            position: absolute; top: calc(100% + 0.95rem); left: 0;
+            min-width: 260px; padding: 0.55rem; background: var(--white);
+            border: 1px solid var(--gray-200); border-radius: 8px;
+            box-shadow: 0 16px 42px rgba(0,0,0,0.09);
+            opacity: 0; visibility: hidden; transform: translateY(-8px);
+            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+            z-index: 1001;
+        }
+        .services-dropdown { min-width: 540px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.25rem; }
+        .areas-dropdown { min-width: 230px; }
+        .nav-menu-item.active .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-item {
+            display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 0.95rem;
+            color: var(--gray-600); text-decoration: none; border-radius: 6px;
+            font-size: 0.86rem; font-weight: 500; transition: background 0.25s ease, color 0.25s ease;
+        }
+        .dropdown-item::after { display: none !important; }
+        .dropdown-item i { width: 1rem; text-align: center; color: var(--gray-400); font-size: 0.9rem; }
+        .dropdown-item:hover { background: var(--gray-100); color: var(--black); }
+        .dropdown-item:hover i { color: var(--black); }
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .nav-links.open {
+                display: flex; flex-direction: column; position: fixed; inset: 0;
+                background: var(--white); align-items: stretch; justify-content: center;
+                gap: 0.75rem; z-index: 999; padding: 5rem 2rem;
+            }
+            .nav-links.open > li { width: min(100%, 360px); margin: 0 auto; }
+            .nav-links.open a,
+            .nav-links.open .nav-dropdown-trigger { font-size: 1.15rem; color: var(--black); width: 100%; justify-content: space-between; }
+            .nav-links.open .dropdown-menu { position: static; display: none; min-width: 0; width: 100%; box-shadow: none; border: 0; border-radius: 0; padding: 0.35rem 0 0 0; margin: 0; opacity: 1; visibility: visible; transform: none; }
+            .nav-links.open .nav-menu-item.active .dropdown-menu { display: grid; }
+            .nav-links.open .services-dropdown { grid-template-columns: 1fr; }
+            .nav-links.open .dropdown-item { font-size: 0.95rem; padding: 0.7rem 0.8rem; }
+            .nav-cta { display: inline-flex; justify-content: center; width: 100%; }
+        }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+    <div class="nav-inner">
+        <a href="index.html" class="nav-logo"><img src="assets/images/logo-principal.png" alt="BmLev"></a>
+        <ul class="nav-links" id="navLinks">
+            <li class="nav-menu-item" id="servicesMenu">
+                <a href="#services">
+                    Serviços
+                    <span class="dropdown-toggle"><i class="fas fa-chevron-down"></i></span>
+                </a>
+                <div class="dropdown-menu">
+                    <a href="marketing.html" class="dropdown-item">
+                        <i class="fas fa-bullseye"></i>
+                        <span>Marketing Digital</span>
+                    </a>
+                    <a href="consultoria.html" class="dropdown-item">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Consultoria Empresarial</span>
+                    </a>
+                    <a href="branding.html" class="dropdown-item">
+                        <i class="fas fa-palette"></i>
+                        <span>Branding & Identidade</span>
+                    </a>
+                    <a href="web.html" class="dropdown-item">
+                        <i class="fas fa-code"></i>
+                        <span>Desenvolvimento Web</span>
+                    </a>
+                    <a href="trafego.html" class="dropdown-item">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Gestão de Tráfego</span>
+                    </a>
+                    <a href="automacao.html" class="dropdown-item">
+                        <i class="fas fa-cogs"></i>
+                        <span>Automação & TI</span>
+                    </a>
+                </div>
+            </li>
+            <li><a href="#about">Sobre</a></li>
+            <li><a href="#team">Equipa</a></li>
+            <li><a href="#products">Produtos</a></li>
+            <li><a href="#process">Processo</a></li>
+            <li><a href="#testimonials">Clientes</a></li>
+            <li><a href="agendamento.html" class="nav-cta">Agendar Grátis</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-inner">
+        <div data-aos="fade-up" data-aos-duration="900">
+            <div class="hero-breadcrumb">
+                <a href="index.html">BmLev Services</a>
+                <span>/</span>
+                <span>Consultoria Empresarial</span>
+            </div>
+            <div class="hero-badge">
+                <div class="hero-badge-dot"></div>
+                Consultoria Estratégica
+            </div>
+            <h1 class="hero-title">
+                Seu negócio tem
+                <strong>potencial para mais.</strong>
+                <em>Muito mais.</em>
+            </h1>
+            <p class="hero-desc">
+                Todo negócio estagnado tem um <strong>gargalo oculto</strong> que impede o crescimento. Nossa consultoria encontra exatamente onde está o problema — e entrega o mapa para resolvê-lo de uma vez por todas.
+            </p>
+            <div class="hero-actions">
+                <a href="#contato" class="btn-primary">Quero um Diagnóstico Gratuito <i class="fas fa-arrow-right"></i></a>
+                <a href="#pilares" class="btn-secondary">Como Funciona <i class="fas fa-chevron-down"></i></a>
+            </div>
+        </div>
+        <div data-aos="fade-left" data-aos-delay="280" data-aos-duration="900">
+            <div class="hero-widget">
+                <div class="widget-title">Diagnóstico Rápido — Saúde Empresarial</div>
+                <div class="widget-items">
+                    <div class="widget-item">
+                        <div class="widget-dot green"></div>
+                        <div class="widget-text">Produto / Serviço validado no mercado</div>
+                        <span class="widget-tag tag-ok">OK</span>
+                    </div>
+                    <div class="widget-item">
+                        <div class="widget-dot yellow"></div>
+                        <div class="widget-text">Processos internos e fluxo de caixa</div>
+                        <span class="widget-tag tag-atencao">Atenção</span>
+                    </div>
+                    <div class="widget-item">
+                        <div class="widget-dot red"></div>
+                        <div class="widget-text">Estratégia de crescimento e escala</div>
+                        <span class="widget-tag tag-critico">Crítico</span>
+                    </div>
+                    <div class="widget-item">
+                        <div class="widget-dot red"></div>
+                        <div class="widget-text">Posicionamento e diferenciação</div>
+                        <span class="widget-tag tag-critico">Crítico</span>
+                    </div>
+                    <div class="widget-item">
+                        <div class="widget-dot yellow"></div>
+                        <div class="widget-text">Gestão de equipe e liderança</div>
+                        <span class="widget-tag tag-atencao">Atenção</span>
+                    </div>
+                </div>
+                <div class="widget-footer">
+                    <span>Esse é o cenário de 73% das empresas que nos procuram</span>
+                    <span>BmLev © 2025</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="hero-scroll">
+        <div class="hero-scroll-line"></div>
+        Scroll
+    </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+    <div class="marquee-track">
+        <span class="marquee-item">Planejamento Estratégico <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Gestão Financeira <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Reestruturação Operacional <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Expansão de Mercado <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Gestão de Pessoas <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Análise de Concorrência <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Modelo de Negócios <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Fusões & Aquisições <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Governança Corporativa <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Planejamento Estratégico <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Gestão Financeira <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Reestruturação Operacional <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Expansão de Mercado <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Gestão de Pessoas <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Análise de Concorrência <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Modelo de Negócios <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Fusões & Aquisições <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Governança Corporativa <span class="marquee-dot"></span></span>
+    </div>
+</div>
+
+<!-- DIAGNÓSTICO / DOR -->
+<section class="diagnosis-section" id="diagnostico">
+    <div class="diagnosis-inner">
+        <div class="diagnosis-header">
+            <div data-aos="fade-right">
+                <div class="section-label">O Problema Real</div>
+                <h2 class="section-title">Trabalha muito<br><strong>e cresce pouco?</strong></h2>
+            </div>
+            <div data-aos="fade-left">
+                <p class="diagnosis-desc">
+                    A maioria dos empresários que nos procura trabalha <strong>12, 14 horas por dia</strong> — mas o negócio não cresce proporcionalmente. O problema não é esforço. É a falta de uma <strong>estratégia clara e processos que sustentem o crescimento.</strong>
+                </p>
+            </div>
+        </div>
+        <div class="checklist" data-aos="fade-up">
+            <div class="check-item">
+                <div class="check-box"><i class="fas fa-check"></i></div>
+                <div class="check-content">
+                    <div class="check-title">Você sente que o negócio depende 100% de você</div>
+                    <div class="check-text">Se você parar, tudo para. Isso não é liderança — é armadilha. Um negócio saudável funciona com ou sem o dono presente todo dia.</div>
+                </div>
+            </div>
+            <div class="check-item">
+                <div class="check-box"><i class="fas fa-check"></i></div>
+                <div class="check-content">
+                    <div class="check-title">Seu faturamento cresceu, mas o lucro não</div>
+                    <div class="check-text">Vender mais sem gestão de margem é perigoso. Muitas empresas crescem e quebram porque o custo cresce mais que a receita — e ninguém percebeu a tempo.</div>
+                </div>
+            </div>
+            <div class="check-item">
+                <div class="check-box"><i class="fas fa-check"></i></div>
+                <div class="check-content">
+                    <div class="check-title">Não sabe para onde o negócio está indo nos próximos 2 anos</div>
+                    <div class="check-text">Sem planejamento estratégico, você está apenas reagindo ao mercado. Os que crescem com consistência são os que planejam com antecedência e executam com disciplina.</div>
+                </div>
+            </div>
+            <div class="check-item">
+                <div class="check-box"><i class="fas fa-check"></i></div>
+                <div class="check-content">
+                    <div class="check-title">Toma decisões importantes "no feeling"</div>
+                    <div class="check-text">Intuição é importante, mas não é suficiente para escalar. Decisões baseadas em dados e análise estruturada têm 3x mais chance de gerar resultado positivo.</div>
+                </div>
+            </div>
+            <div class="check-item">
+                <div class="check-box"><i class="fas fa-check"></i></div>
+                <div class="check-content">
+                    <div class="check-title">Já tentou resolver, mas os problemas voltam</div>
+                    <div class="check-text">Apagar incêndio todos os dias cansa e não resolve a causa raiz. Consultoria de verdade vai fundo nas causas — não nos sintomas — e estrutura soluções permanentes.</div>
+                </div>
+            </div>
+        </div>
+        <div class="diagnosis-cta-box" data-aos="fade-up">
+            <p class="dcta-text">Se você se identificou com <strong>2 ou mais situações acima</strong>, sua empresa precisa de um olhar estratégico externo. <strong>E nós fazemos isso de graça na primeira sessão.</strong></p>
+            <a href="#contato" class="btn-primary" style="background:var(--white);color:var(--black);border-color:var(--white);white-space:nowrap;">Agendar Diagnóstico Gratuito <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- PILARES -->
+<section class="pillars-section" id="pilares">
+    <div class="pillars-inner">
+        <div class="pillars-header" data-aos="fade-up">
+            <div class="section-label">Nossa Abordagem</div>
+            <h2 class="section-title">Consultoria que<br><strong>vai à raiz do problema</strong></h2>
+        </div>
+        <div class="pillars-grid">
+            <div class="pillar-card" data-aos="fade-up">
+                <div class="pillar-num">01</div>
+                <div class="pillar-icon-wrap"><i class="fas fa-microscope pillar-icon"></i></div>
+                <div class="pillar-title">Diagnóstico Profundo</div>
+                <div class="pillar-text">Antes de qualquer recomendação, mergulhamos no seu negócio. Analisamos finanças, processos, equipe, mercado e concorrência com metodologia própria e rigor técnico. Você recebe um raio-X completo da empresa.</div>
+            </div>
+            <div class="pillar-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="pillar-num">02</div>
+                <div class="pillar-icon-wrap"><i class="fas fa-map-marked-alt pillar-icon"></i></div>
+                <div class="pillar-title">Plano de Ação Concreto</div>
+                <div class="pillar-text">Nada de relatórios de 200 páginas que ficam na gaveta. Entregamos um plano de ação prático, priorizado e com responsáveis definidos. Cada decisão tem embasamento — e prazo para ser executada.</div>
+            </div>
+            <div class="pillar-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="pillar-num">03</div>
+                <div class="pillar-icon-wrap"><i class="fas fa-hands-helping pillar-icon"></i></div>
+                <div class="pillar-title">Implementação Conjunta</div>
+                <div class="pillar-text">Ficamos do seu lado durante a execução. Não terceirizamos responsabilidade. Acompanhamos indicadores, fazemos ajustes em tempo real e garantimos que a transformação aconteça de fato — não apenas no papel.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ÁREAS DE ATUAÇÃO -->
+<section class="areas-section" id="areas">
+    <div class="areas-bg-text">Estratégia</div>
+    <div class="areas-inner">
+        <div class="areas-header">
+            <div data-aos="fade-right">
+                <div class="section-label">Especialidades</div>
+                <h2 class="section-title">Onde atuamos<br><strong>com profundidade</strong></h2>
+            </div>
+            <div data-aos="fade-left">
+                <p class="areas-desc">Cada área de consultoria é conduzida por especialistas com histórico comprovado. Não trabalhamos com generalistas — cada projeto tem o especialista certo para o problema certo.</p>
+            </div>
+        </div>
+        <div class="areas-grid">
+            <div class="area-card" data-aos="fade-up">
+                <div class="area-icon-wrap"><i class="fas fa-chess"></i></div>
+                <div class="area-content">
+                    <div class="area-title">Planejamento Estratégico</div>
+                    <div class="area-text">Definição de visão, missão, metas de longo prazo e OKRs. Construção do roadmap de crescimento com marcos claros e indicadores de acompanhamento.</div>
+                    <div class="area-tags">
+                        <span class="area-tag">OKR</span>
+                        <span class="area-tag">BSC</span>
+                        <span class="area-tag">Canvas</span>
+                        <span class="area-tag">SWOT</span>
+                    </div>
+                </div>
+            </div>
+            <div class="area-card" data-aos="fade-up" data-aos-delay="80">
+                <div class="area-icon-wrap"><i class="fas fa-coins"></i></div>
+                <div class="area-content">
+                    <div class="area-title">Gestão Financeira</div>
+                    <div class="area-text">Reestruturação do fluxo de caixa, análise de margem, precificação estratégica e controle de custos. Fazemos seu dinheiro trabalhar a favor do crescimento.</div>
+                    <div class="area-tags">
+                        <span class="area-tag">DRE</span>
+                        <span class="area-tag">Fluxo de Caixa</span>
+                        <span class="area-tag">Precificação</span>
+                    </div>
+                </div>
+            </div>
+            <div class="area-card" data-aos="fade-up" data-aos-delay="0">
+                <div class="area-icon-wrap"><i class="fas fa-cog"></i></div>
+                <div class="area-content">
+                    <div class="area-title">Otimização de Processos</div>
+                    <div class="area-text">Mapeamento e redesenho dos processos internos para eliminar retrabalho, reduzir custos e aumentar a capacidade produtiva sem contratar mais pessoas.</div>
+                    <div class="area-tags">
+                        <span class="area-tag">Lean</span>
+                        <span class="area-tag">BPM</span>
+                        <span class="area-tag">Six Sigma</span>
+                    </div>
+                </div>
+            </div>
+            <div class="area-card" data-aos="fade-up" data-aos-delay="80">
+                <div class="area-icon-wrap"><i class="fas fa-users-cog"></i></div>
+                <div class="area-content">
+                    <div class="area-title">Gestão de Pessoas & Cultura</div>
+                    <div class="area-text">Estrutura organizacional, plano de cargos e salários, cultura de alta performance e liderança. Um time engajado é o ativo mais valioso de qualquer empresa.</div>
+                    <div class="area-tags">
+                        <span class="area-tag">People Analytics</span>
+                        <span class="area-tag">Cultura</span>
+                        <span class="area-tag">Liderança</span>
+                    </div>
+                </div>
+            </div>
+            <div class="area-card" data-aos="fade-up" data-aos-delay="0">
+                <div class="area-icon-wrap"><i class="fas fa-expand-arrows-alt"></i></div>
+                <div class="area-content">
+                    <div class="area-title">Expansão & Novos Mercados</div>
+                    <div class="area-text">Análise de viabilidade para novas regiões, segmentos ou canais. Estratégia de entrada com mínimo de risco e máximo de velocidade de penetração.</div>
+                    <div class="area-tags">
+                        <span class="area-tag">Go-to-Market</span>
+                        <span class="area-tag">Franchising</span>
+                        <span class="area-tag">M&A</span>
+                    </div>
+                </div>
+            </div>
+            <div class="area-card" data-aos="fade-up" data-aos-delay="80">
+                <div class="area-icon-wrap"><i class="fas fa-chart-pie"></i></div>
+                <div class="area-content">
+                    <div class="area-title">Inteligência Competitiva</div>
+                    <div class="area-text">Análise profunda do mercado e concorrentes para identificar oportunidades inexploradas e ameaças antes que elas impactem seu negócio.</div>
+                    <div class="area-tags">
+                        <span class="area-tag">Benchmarking</span>
+                        <span class="area-tag">Análise Setorial</span>
+                        <span class="area-tag">Tendências</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- RESULTADOS -->
+<section class="results-section" id="resultados">
+    <div class="results-inner">
+        <div class="results-header" data-aos="fade-up">
+            <div class="section-label">Impacto Real</div>
+            <h2 class="section-title">O que acontece quando<br><strong>a estratégia encontra a execução</strong></h2>
+        </div>
+        <div class="results-grid">
+            <div class="result-item" data-aos="fade-up">
+                <div class="result-num" data-count="67">0<span>%</span></div>
+                <div class="result-label">Aumento médio de lucro</div>
+            </div>
+            <div class="result-item" data-aos="fade-up" data-aos-delay="100">
+                <div class="result-num" data-count="4">0<span>x</span></div>
+                <div class="result-label">Retorno sobre o investimento</div>
+            </div>
+            <div class="result-item" data-aos="fade-up" data-aos-delay="200">
+                <div class="result-num" data-count="90">0<span>d</span></div>
+                <div class="result-label">Para primeiros resultados</div>
+            </div>
+            <div class="result-item" data-aos="fade-up" data-aos-delay="300">
+                <div class="result-num" data-count="200">0<span>+</span></div>
+                <div class="result-label">Empresas transformadas</div>
+            </div>
+        </div>
+        <div class="cases-grid" data-aos="fade-up">
+            <div class="case-card">
+                <div class="case-company">Distribuidora — Setor Alimentício</div>
+                <div class="case-challenge">"Faturávamos 140.000.000 AOA/ano mas tínhamos caixa negativo todo mês. Não entendíamos por quê."</div>
+                <div class="case-results">
+                    <div class="case-result-item">Margem líquida saiu de -2% para +14%</div>
+                    <div class="case-result-item">Caixa positivo em 60 dias</div>
+                    <div class="case-result-item">3 SKUs não rentáveis eliminados</div>
+                </div>
+            </div>
+            <div class="case-card">
+                <div class="case-company">Clínica Médica — Saúde</div>
+                <div class="case-challenge">"Tinha lista de espera de 3 meses, mas não conseguia abrir a segunda unidade. Dinheiro nunca sobrava."</div>
+                <div class="case-results">
+                    <div class="case-result-item">Segunda unidade aberta em 5 meses</div>
+                    <div class="case-result-item">Ticket médio cresceu 38%</div>
+                    <div class="case-result-item">Equipe de 4 para 11 pessoas</div>
+                </div>
+            </div>
+            <div class="case-card">
+                <div class="case-company">SaaS B2B — Tecnologia</div>
+                <div class="case-challenge">"Produto ótimo, mas churn altíssimo. A cada 3 clientes que entravam, 2 saíam em 90 dias."</div>
+                <div class="case-results">
+                    <div class="case-result-item">Churn caiu de 67% para 12% ao ano</div>
+                    <div class="case-result-item">NPS saiu de 22 para 71</div>
+                    <div class="case-result-item">MRR cresceu 3x em 8 meses</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROCESSO / METODOLOGIA -->
+<section class="process-section" id="processo">
+    <div class="process-inner">
+        <div class="process-header" data-aos="fade-up">
+            <div class="section-label">Metodologia</div>
+            <h2 class="section-title">O caminho da<br><strong>transformação real</strong></h2>
+        </div>
+        <div class="process-timeline">
+            <div class="timeline-item" data-aos="fade-up">
+                <div class="timeline-num"><div class="tnum-inner">01</div></div>
+                <div class="timeline-content">
+                    <div class="timeline-phase">Fase Inicial</div>
+                    <div class="timeline-title">Sessão de Diagnóstico Gratuita</div>
+                    <div class="timeline-text">Uma conversa estratégica de 60 minutos com nosso consultor sênior. Mapeamos os principais desafios, objetivos e o cenário atual do negócio. Ao final, você já sai com clareza sobre os 3 maiores pontos de melhoria — mesmo que não continue conosco. Zero compromisso.</div>
+                    <span class="timeline-duration">Sem custo • 60 minutos</span>
+                </div>
+            </div>
+            <div class="timeline-item" data-aos="fade-up" data-aos-delay="80">
+                <div class="timeline-num"><div class="tnum-inner">02</div></div>
+                <div class="timeline-content">
+                    <div class="timeline-phase">Semanas 1–3</div>
+                    <div class="timeline-title">Imersão & Diagnóstico Completo</div>
+                    <div class="timeline-text">Mergulhamos fundo no seu negócio: entrevistas com a equipe, análise de dados financeiros, mapeamento de processos, benchmarking com o mercado. Cada detalhe é investigado. Nenhuma hipótese é descartada sem evidência.</div>
+                    <span class="timeline-duration">3 semanas de análise</span>
+                </div>
+            </div>
+            <div class="timeline-item" data-aos="fade-up" data-aos-delay="160">
+                <div class="timeline-num"><div class="tnum-inner">03</div></div>
+                <div class="timeline-content">
+                    <div class="timeline-phase">Semana 4</div>
+                    <div class="timeline-title">Apresentação do Plano Estratégico</div>
+                    <div class="timeline-text">Apresentamos o diagnóstico completo e o plano de ação detalhado: iniciativas priorizadas por impacto e viabilidade, metas numéricas, responsáveis e cronograma. Nada vago — cada item tem dono, prazo e métrica de sucesso.</div>
+                    <span class="timeline-duration">Entrega do plano completo</span>
+                </div>
+            </div>
+            <div class="timeline-item" data-aos="fade-up" data-aos-delay="240">
+                <div class="timeline-num"><div class="tnum-inner">04</div></div>
+                <div class="timeline-content">
+                    <div class="timeline-phase">Meses 2–6</div>
+                    <div class="timeline-title">Implementação Guiada & Acompanhamento</div>
+                    <div class="timeline-text">Não abandonamos no papel. Ficamos junto à sua equipe durante a implementação, com reuniões semanais de acompanhamento, ajustes táticos e suporte direto. A transformação acontece de forma estruturada, sem deixar o dia a dia do negócio parar.</div>
+                    <span class="timeline-duration">Acompanhamento contínuo</span>
+                </div>
+            </div>
+            <div class="timeline-item" data-aos="fade-up" data-aos-delay="320">
+                <div class="timeline-num"><div class="tnum-inner">05</div></div>
+                <div class="timeline-content">
+                    <div class="timeline-phase">Mês 6+</div>
+                    <div class="timeline-title">Revisão, Consolidação & Próximos Ciclos</div>
+                    <div class="timeline-text">Revisão completa dos resultados alcançados vs. metas projetadas. Identificação do próximo ciclo de crescimento e ajuste da estratégia para o novo patamar. Empresas que ficam conosco após os 6 meses crescem em média 2,3x mais que as que saem.</div>
+                    <span class="timeline-duration">Avaliação e renovação</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="planos">
+    <div class="pricing-inner">
+        <div class="pricing-header" data-aos="fade-up">
+            <div class="section-label">Investimento</div>
+            <h2 class="section-title">Planos de <strong>consultoria</strong></h2>
+        </div>
+        <p class="pricing-subtitle" data-aos="fade-up">Uma empresa que fatura 25.000.000 AOA/ano e tem margem de 10% — com a consultoria certa, pode passar para 25% de margem. São 3.750.000 AOA a mais por ano. Qualquer plano abaixo paga a si mesmo.</p>
+        <div class="pricing-grid">
+            <div class="pricing-card" data-aos="fade-up">
+                <div class="plan-name">Essencial</div>
+                <div class="plan-price">140.000 AOA</div>
+                <div class="plan-period">/ mês • mínimo 3 meses</div>
+                <p class="plan-desc">Para pequenas empresas que precisam de direção estratégica clara e suporte para as primeiras transformações estruturais.</p>
+                <ul class="plan-features">
+                    <li><i class="fas fa-check"></i> Diagnóstico inicial completo</li>
+                    <li><i class="fas fa-check"></i> 2 sessões mensais (2h cada)</li>
+                    <li><i class="fas fa-check"></i> Plano de ação 90 dias</li>
+                    <li><i class="fas fa-check"></i> Análise financeira básica</li>
+                    <li><i class="fas fa-check"></i> Suporte por email e WhatsApp</li>
+                    <li class="unavailable"><i class="fas fa-times"></i> Implementação acompanhada</li>
+                    <li class="unavailable"><i class="fas fa-times"></i> Acesso a especialistas externos</li>
+                </ul>
+                <a href="#contato" class="btn-plan">Começar com Essencial</a>
+            </div>
+            <div class="pricing-card featured" data-aos="fade-up" data-aos-delay="100">
+                <div class="featured-badge">Melhor Custo-Benefício</div>
+                <div class="plan-name">Transformação</div>
+                <div class="plan-price">295.000 AOA</div>
+                <div class="plan-period">/ mês • mínimo 6 meses</div>
+                <p class="plan-desc">A solução completa para empresas prontas para dar um salto real. Consultoria profunda com implementação guiada e acompanhamento semanal.</p>
+                <ul class="plan-features">
+                    <li><i class="fas fa-check"></i> Diagnóstico completo + relatório</li>
+                    <li><i class="fas fa-check"></i> 4 sessões mensais + reuniões semanais</li>
+                    <li><i class="fas fa-check"></i> Plano estratégico 12 meses (OKRs)</li>
+                    <li><i class="fas fa-check"></i> Análise financeira e precificação</li>
+                    <li><i class="fas fa-check"></i> Mapeamento e otimização de processos</li>
+                    <li><i class="fas fa-check"></i> Acesso a rede de especialistas</li>
+                    <li><i class="fas fa-check"></i> Dashboard de indicadores ao vivo</li>
+                    <li><i class="fas fa-check"></i> Suporte prioritário 7 dias/semana</li>
+                </ul>
+                <a href="#contato" class="btn-plan-featured">Quero o Plano Transformação</a>
+            </div>
+            <div class="pricing-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="plan-name">Corporativo</div>
+                <div class="plan-price">Sob consulta</div>
+                <div class="plan-period">Contrato personalizado</div>
+                <p class="plan-desc">Para médias e grandes empresas com múltiplos desafios simultaneamente, que precisam de uma equipe dedicada de consultores especializados.</p>
+                <ul class="plan-features">
+                    <li><i class="fas fa-check"></i> Equipe multidisciplinar dedicada</li>
+                    <li><i class="fas fa-check"></i> Presença física na empresa</li>
+                    <li><i class="fas fa-check"></i> Consultoria em todas as áreas</li>
+                    <li><i class="fas fa-check"></i> Gestão de projetos de transformação</li>
+                    <li><i class="fas fa-check"></i> Board advisory mensal</li>
+                    <li><i class="fas fa-check"></i> Relatório executivo semanal</li>
+                    <li><i class="fas fa-check"></i> SLA garantido por contrato</li>
+                    <li><i class="fas fa-check"></i> Contato direto com sócios</li>
+                </ul>
+                <a href="#contato" class="btn-plan">Solicitar Proposta</a>
+            </div>
+        </div>
+        <p class="pricing-note" data-aos="fade-up"><strong>Todos os planos incluem a sessão de diagnóstico gratuita</strong> — e só avançamos se fizermos sentido para o seu negócio. Nenhuma pressão de venda.</p>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+    <div class="faq-inner">
+        <div class="faq-header" data-aos="fade-up">
+            <div class="section-label">Dúvidas Frequentes</div>
+            <h2 class="section-title">Antes de decidir,<br><strong>leia isso</strong></h2>
+        </div>
+        <div class="faq-item" data-aos="fade-up">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                Qual o tamanho mínimo de empresa para contratar?
+                <div class="faq-icon"><i class="fas fa-plus"></i></div>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">Não existe tamanho mínimo. Atendemos desde empreendedores individuais que faturam 750.000 AOA/mês até grupos empresariais com 2.500.000.000 AOA/ano. O critério não é tamanho — é o comprometimento do empresário com a transformação. Se você está pronto para mudar e crescer, nós estamos prontos para ajudar.</div>
+            </div>
+        </div>
+        <div class="faq-item" data-aos="fade-up">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                Consultoria não é caro demais para o meu momento?
+                <div class="faq-icon"><i class="fas fa-plus"></i></div>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">Entendemos essa preocupação. Por isso pedimos que você faça um cálculo simples: quanto você perde todo mês por não ter processos eficientes, precificação correta ou uma estratégia clara? Na maioria dos casos, o custo da inação é muito maior que o custo da consultoria. Além disso, nosso plano Essencial começa em 140.000 AOA/mês — menos que um funcionário de salário mínimo com encargos.</div>
+            </div>
+        </div>
+        <div class="faq-item" data-aos="fade-up">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                Vocês garantem resultado?
+                <div class="faq-icon"><i class="fas fa-plus"></i></div>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">Consultoria séria não vende promessa de resultado garantido — seria desonesto, porque o resultado depende da implementação, que envolve sua equipe e decisões do negócio. O que garantimos é: metodologia testada, dedicação total, transparência total e, se em 60 dias você não perceber valor claro no processo, devolvemos o investimento do período. Simples assim.</div>
+            </div>
+        </div>
+        <div class="faq-item" data-aos="fade-up">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                Como funciona a sessão de diagnóstico gratuita?
+                <div class="faq-icon"><i class="fas fa-plus"></i></div>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">É uma reunião online ou presencial de 60 minutos com um consultor sênior. Você apresenta o seu negócio, os desafios atuais e os objetivos. Ao final da sessão, você recebe um retorno honesto sobre quais são os 3 maiores pontos de atenção e como abordá-los. Mesmo que você não continue conosco, sai com algo concreto. Sem pitch de venda durante a sessão.</div>
+            </div>
+        </div>
+        <div class="faq-item" data-aos="fade-up">
+            <button class="faq-question" onclick="toggleFaq(this)">
+                Preciso dedicar muito tempo ao processo de consultoria?
+                <div class="faq-icon"><i class="fas fa-plus"></i></div>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">Adaptamos o processo à sua rotina. No Plano Essencial, são 2 reuniões mensais de 2 horas. No Plano Transformação, as reuniões semanais são de 1 hora e podem ser feitas remotamente. Sabemos que você não tem tempo sobrando — e por isso nosso processo é objetivo e focado no que realmente importa, sem reuniões desnecessárias.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- URGENCY / CTA FINAL -->
+<section class="urgency-section" id="contato">
+    <div class="urgency-inner">
+        <div class="urgency-card" data-aos="fade-up">
+            <div class="urgency-content">
+                <div class="urgency-label">
+                    <div class="urgency-dot"></div>
+                    Diagnósticos Disponíveis Este Mês
+                </div>
+                <h2 class="urgency-title">
+                    O melhor momento para<br>
+                    transformar seu negócio<br>
+                    <strong>foi ontem. O segundo melhor é agora.</strong>
+                </h2>
+                <p class="urgency-text">
+                    Fazemos apenas 6 novos diagnósticos por mês para garantir atenção total a cada empresa. Se você chegou até aqui, está a um passo de ter clareza sobre o que está travando seu crescimento — de graça.
+                </p>
+                <div class="urgency-actions">
+                    <a href="https://wa.me/5511999990000?text=Olá!%20Gostaria%20de%20agendar%20o%20diagnóstico%20gratuito%20de%20Consultoria%20Empresarial." target="_blank" class="btn-primary" style="padding:1rem 2.5rem;font-size:0.95rem;">
+                        <i class="fab fa-whatsapp"></i> Agendar Diagnóstico Gratuito
+                    </a>
+                    <a href="mailto:contato@bmlevservices.com.br" class="btn-secondary" style="padding:1rem 2rem;font-size:0.9rem;border-color:rgba(255,255,255,0.2);color:rgba(255,255,255,0.6);">
+                        <i class="fas fa-envelope"></i> Enviar Email
+                    </a>
+                </div>
+                <div class="urgency-guarantee">
+                    <i class="fas fa-shield-alt"></i>
+                    Diagnóstico 100% gratuito • Sem pressão de venda • Garantia de 60 dias
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-bottom">
+            <div class="footer-copy">© 2025 BmLev Services — Consultoria Empresarial</div>
+            <div class="footer-links-row">
+                <a href="index.html">Início</a>
+                <a href="index.html#services">Todos os Serviços</a>
+                <a href="index.html#contact">Contato</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/5511999990000?text=Olá!%20Tenho%20interesse%20em%20Consultoria%20Empresarial." class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+    AOS.init({ once: true, offset: 80, duration: 750, easing: 'ease-out-cubic' });
+
+    window.addEventListener('scroll', () => document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60));
+
+    function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
+    document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open')));
+
+    // Dropdown menu
+    const servicesMenu = document.getElementById('servicesMenu');
+    if (servicesMenu) {
+        const servicesToggle = servicesMenu.querySelector('a');
+        servicesToggle.addEventListener('click', (e) => {
+            e.preventDefault();
+            servicesMenu.classList.toggle('active');
+        });
+        // Allow dropdown items to navigate normally
+        const dropdownItems = servicesMenu.querySelectorAll('.dropdown-item');
+        dropdownItems.forEach(item => {
+            item.addEventListener('click', () => {
+                servicesMenu.classList.remove('active');
+            });
+        });
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!servicesMenu.contains(e.target)) {
+                servicesMenu.classList.remove('active');
+            }
+        });
+    }
+
+    // Counters
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const target = parseInt(el.getAttribute('data-count'));
+            const span = el.querySelector('span');
+            const suffix = span ? span.textContent : '';
+            let count = 0;
+            const inc = target / 55;
+            const t = setInterval(() => {
+                count += inc;
+                if (count >= target) {
+                    el.textContent = target;
+                    if (suffix) { const s = document.createElement('span'); s.textContent = suffix; el.appendChild(s); }
+                    clearInterval(t);
+                } else {
+                    el.textContent = Math.floor(count);
+                    if (suffix) { const s = document.createElement('span'); s.textContent = suffix; el.appendChild(s); }
+                }
+            }, 22);
+            observer.unobserve(el);
+        });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('[data-count]').forEach(c => observer.observe(c));
+
+    // FAQ
+    function toggleFaq(btn) {
+        const item = btn.parentElement;
+        const answer = item.querySelector('.faq-answer');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(i => {
+            i.classList.remove('open');
+            i.querySelector('.faq-answer').style.maxHeight = '0';
+        });
+        if (!isOpen) {
+            item.classList.add('open');
+            answer.style.maxHeight = answer.scrollHeight + 40 + 'px';
+        }
+    }
+</script>
+</body>
+</html>
